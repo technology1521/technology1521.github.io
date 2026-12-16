@@ -3,11 +3,21 @@
   <id>https://technology1521.github.io/experiments/</id>
   <title>technology1521 · Experiments</title>
   <subtitle>Change one thing, compare the results and take the files home. Each experiment comes with sample data and a way to check the result yourself.</subtitle>
-  <updated>2026-12-17T04:56:00+08:00</updated>
+  <updated>2026-12-17T05:27:00+08:00</updated>
   <author><name>technology1521</name><uri>https://technology1521.github.io/</uri></author>
   <icon>https://technology1521.github.io/icon.svg</icon>
   <link rel="self" type="application/atom+xml" href="https://technology1521.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://technology1521.github.io/experiments/"/>
+  <entry>
+    <id>https://technology1521.github.io/notes/eight-minutes/</id>
+    <title>Eight minutes plus one makes 81?</title>
+    <link rel="alternate" type="text/html" href="https://technology1521.github.io/notes/eight-minutes/"/>
+    <published>2026-12-17T05:27:00+08:00</published>
+    <updated>2026-12-17T05:27:00+08:00</updated>
+    <category term="JSON types"/>
+    <category term="Prompt Race + Stream Tape"/>
+    <summary>A queue display needs to add a minute for pickup. Switch between 8 and &quot;8&quot;, try adding zero and find the two quotes in a real test report.</summary>
+  </entry>
   <entry>
     <id>https://technology1521.github.io/notes/missing-citation/</id>
     <title>The missing [1]</title>

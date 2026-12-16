@@ -9,6 +9,7 @@ import { drift } from './drift.mjs'
 import { ferry } from './ferry.mjs'
 import { checks } from './checks.mjs'
 import { citation } from './citation.mjs'
+import { minutes } from './minutes.mjs'
 
 export const directory={
   id:'experiments',route:'experiments/',name:'technology1521',
@@ -21,6 +22,9 @@ export const directory={
 
 // Fixed publication dates keep a rebuild from resurfacing old entries.
 export const studies=[
+  {article:minutes,source:'Prompt Race + Stream Tape',published:'2026-12-17T05:27:00+08:00',topic:['JSON types','JSON 类型'],
+    summary:['A queue display needs to add a minute for pickup. Switch between 8 and "8", try adding zero and find the two quotes in a real test report.',
+      '排队还要等八分钟。把数字换成字符串，试试多留一分钟和零分钟，再去评测报告里找出那两个引号。']},
   {article:citation,source:'Stream Tape + Prompt Race',published:'2026-12-17T04:56:00+08:00',topic:['SSE parsing','SSE 解析'],
     summary:['A reply lost its footnote. Compare three recordings with two readers to find out where the marker disappeared.',
       '导出回答后，引用编号消失了。用两种方式读三份记录，看看脚注是在哪一步丢的。']},
@@ -50,7 +54,7 @@ export const studies=[
     '对照三个源码包里的 78 个文件。Frame Delta 的压缩包中，四张 PNG 就占了 84.6%。']}
 ]
 
-export const coverFor=(item,lang)=>[directory,calendar,chunk,orders,drift,ferry,checks,citation].includes(item)
+export const coverFor=(item,lang)=>[directory,calendar,chunk,orders,drift,ferry,checks,citation,minutes].includes(item)
   ?item.id+'-'+lang:item?.clip&&lang==='zh'?item.clip:item?.id||'collection'
 export const feedPath=lang=>(lang==='zh'?'zh/':'')+'feed.xml'
 export const feedTitle=lang=>'technology1521 · '+directory.title[Number(lang==='zh')]

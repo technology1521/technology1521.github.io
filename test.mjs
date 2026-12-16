@@ -191,6 +191,33 @@ test('the same missing footnote calls for review or a regression depending on th
   }
 })
 
+test('the replay reports score the same two queue replies in opposite orders',()=>{
+  const dir='data/eight-minutes/'
+  const kit=readFileSync(new URL(dir+'stream-replay-lab.zip',import.meta.url))
+  const digest=createHash('sha256').update(kit).digest('hex')
+  assert.equal(page(dir+'SHA256SUMS.txt').trim(),digest+'  stream-replay-lab.zip')
+  for(const [name,state,scores,values] of [['regression','regression',[3,2],[8,'8']],['fixed','improved',[2,3],['8',8]]]){
+    const report=JSON.parse(page(dir+name+'.html').match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)[1])
+    const i=report.suite.cases.findIndex(c=>c.id==='queue-status')
+    assert.equal(i,1)
+    assert.deepEqual(report.suite.cases[i].checks,[{pointer:'/minutes',is:8}])
+    assert.deepEqual(report.comparisons[0].states,['passed',state,'passed'])
+    assert.equal(report.blocked,name==='regression')
+    assert.deepEqual(report.runs.map(r=>r.summary.passed),scores)
+    const pair=report.runs.map(r=>JSON.parse(r.rows[i].output))
+    assert.deepEqual(pair.map(p=>p.minutes),values)
+    assert.equal(pair[0].reply,pair[1].reply)
+    for(const lang of ['en','zh']){
+      const prefix=lang==='zh'?'zh/':''
+      const lab=page(prefix+'notes/eight-minutes/index.html')
+      assert(lab.includes(dir+name+'.html?lang='+lang+'"'))
+      assert(lab.includes(pair[0].reply))
+      assert(lab.includes('href="../missing-citation/index.html"'))
+      assert(lab.includes('stream-tape/#sample=split&amp;event=2&amp;lang='+lang))
+    }
+  }
+})
+
 test('both rule experiments link to the exact public demo and explain the control group',()=>{
   for(const prefix of ['','zh/']){
     const html=page(prefix+'notes/check-the-checks/index.html')

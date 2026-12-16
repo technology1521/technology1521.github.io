@@ -2,7 +2,7 @@
 
 [English](https://technology1521.github.io/) · [简体中文](https://technology1521.github.io/zh/) · [MIT license](LICENSE)
 
-Try 12 open-source browser tools, 15 worked examples and nine experiments in English and Chinese. All run in your browser. The catalogue has no external dependencies, analytics or service worker.
+Try 12 open-source browser tools, 15 worked examples and ten experiments in English and Chinese. All run in your browser. The catalogue has no external dependencies, analytics or service worker.
 
 **[Six debugging puzzles](https://technology1521.github.io/challenge/) · [六道排错题](https://technology1521.github.io/zh/challenge/)** — Why do two order sheets with the same total hide four changes? Answer first, then check the original files and save a personal review sheet.
 
@@ -10,6 +10,7 @@ Try 12 open-source browser tools, 15 worked examples and nine experiments in Eng
 
 [Browse experiments](https://technology1521.github.io/experiments/) · [动手实测](https://technology1521.github.io/zh/experiments/) · [English Atom feed](https://technology1521.github.io/feed.xml) · [订阅中文实测](https://technology1521.github.io/zh/feed.xml)
 
+- [Eight minutes plus one makes 81?](https://technology1521.github.io/notes/eight-minutes/) · [八分钟加一分钟，怎么变成了 81？](https://technology1521.github.io/zh/notes/eight-minutes/) · [Both reports · 离线练习包](https://technology1521.github.io/data/eight-minutes/stream-replay-lab.zip)
 - [The missing footnote](https://technology1521.github.io/notes/missing-citation/) · [消失的引用编号](https://technology1521.github.io/zh/notes/missing-citation/) · [Offline kit · 离线实验包](https://technology1521.github.io/data/missing-citation/missing-citation.zip)
 - [Three wrong answers, full marks](https://technology1521.github.io/notes/check-the-checks/) · [三条回答全错，怎么都通过了？](https://technology1521.github.io/zh/notes/check-the-checks/)
 - [Spot four changes on a ferry ticket](https://technology1521.github.io/notes/ferry-changes/) · [渡轮班次卡找不同](https://technology1521.github.io/zh/notes/ferry-changes/)
@@ -79,7 +80,7 @@ The generator writes both languages, canonical links, alternate links and the si
 
 [27 秒看三个例子](https://technology1521.github.io/zh/watch/)。给时钟补个零，找出 AI 回复里 820 毫秒的停顿，给播客标一章。点片段旁的「看操作结果」就能直接看到这一步的画面。
 
-作品集里有 12 款工具、15 篇中文案例和九篇实测。切换时区，看看[跨年提交](https://technology1521.github.io/zh/notes/git-year-count/)去了哪一年。拖动[截图遮挡框](https://technology1521.github.io/zh/notes/mask-check/)，看第几列开始露出字迹。用 [Repo Loom](https://technology1521.github.io/repo-loom/#zh) 打开源码 ZIP，复核[四张图片占了压缩包的 84.6%](https://technology1521.github.io/zh/notes/source-zip-vs-html/)。
+作品集里有 12 款工具、15 篇中文案例和十篇实测。切换时区，看看[跨年提交](https://technology1521.github.io/zh/notes/git-year-count/)去了哪一年。拖动[截图遮挡框](https://technology1521.github.io/zh/notes/mask-check/)，看第几列开始露出字迹。用 [Repo Loom](https://technology1521.github.io/repo-loom/#zh) 打开源码 ZIP，复核[四张图片占了压缩包的 84.6%](https://technology1521.github.io/zh/notes/source-zip-vs-html/)。
 
 [挑战六道排错题](https://technology1521.github.io/zh/challenge/)，先自己推算，再对照原始样本，最后保存复习笔记。[下载离线工作坊](https://technology1521.github.io/data/challenge/debugging-workshop-v1.zip)，完整解压后打开 `zh/index.html`。带团队练习时，可打开 `workshop.html` 投屏，用 A4 纸按原尺寸单面打印 `workshop-cards-zh.pdf`，先发前两页，讲完再发答案。
 

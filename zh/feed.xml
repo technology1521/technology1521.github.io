@@ -3,11 +3,21 @@
   <id>https://technology1521.github.io/zh/experiments/</id>
   <title>technology1521 · 动手实测</title>
   <subtitle>动手改一个条件，看看结果怎么变。每篇都有样本和复现步骤，下载后就能自己验证。</subtitle>
-  <updated>2026-12-17T04:56:00+08:00</updated>
+  <updated>2026-12-17T05:27:00+08:00</updated>
   <author><name>technology1521</name><uri>https://technology1521.github.io/</uri></author>
   <icon>https://technology1521.github.io/icon.svg</icon>
   <link rel="self" type="application/atom+xml" href="https://technology1521.github.io/zh/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://technology1521.github.io/zh/experiments/"/>
+  <entry>
+    <id>https://technology1521.github.io/zh/notes/eight-minutes/</id>
+    <title>八分钟加一分钟，怎么变成了 81？</title>
+    <link rel="alternate" type="text/html" href="https://technology1521.github.io/zh/notes/eight-minutes/"/>
+    <published>2026-12-17T05:27:00+08:00</published>
+    <updated>2026-12-17T05:27:00+08:00</updated>
+    <category term="JSON 类型"/>
+    <category term="Prompt Race + Stream Tape"/>
+    <summary>排队还要等八分钟。把数字换成字符串，试试多留一分钟和零分钟，再去评测报告里找出那两个引号。</summary>
+  </entry>
   <entry>
     <id>https://technology1521.github.io/zh/notes/missing-citation/</id>
     <title>消失的 [1]</title>

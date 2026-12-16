@@ -1,0 +1,1930 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Prompt Race</title>
+<style>* { box-sizing: border-box }
+:root {
+  --paper: #f5f4ee;
+  --white: #fffefa;
+  --ink: #1b2523;
+  --dull: #52605e;
+  --line: #d5d8d0;
+  --red: #ad3621;
+  --mint: #146956;
+  --serif: Georgia, 'Times New Roman', 'Noto Serif CJK SC', SimSun, serif;
+  --sans: 'Segoe UI', 'Aptos', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+}
+body { margin: 0; color: var(--ink); font: 15px/1.45 var(--sans); background: var(--paper) }
+.wrap { width: min(1220px, 92%); margin-inline: auto }
+button, select, input { font: inherit; color: inherit; background: transparent; border: none; min-width: 0 }
+button, select { cursor: pointer }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #297edb; outline-offset: 2px }
+select { padding: 7px; border: 1px solid #b3bcb5; border-radius: 5px; background: var(--white) }
+button, input, select { -webkit-tap-highlight-color: transparent }
+svg { flex: none }
+header { background: var(--ink); color: var(--white) }
+.mast, .brand, .intro, .section, .filters, .search, .case-head, .pair-head, .controls, footer, .legend { display: flex; align-items: center }
+.mast { min-height: 66px; gap: 22px }
+.brand { gap: 10px; font: bold 24px/1 var(--sans); letter-spacing: -1px; white-space: nowrap }
+.brand svg { margin-top: 2px }
+.edition { color: #d1d8d3; border-left: 1px solid #757e7b; padding-left: 21px; font-size: 14px }
+.sample { margin-left: auto; color: #fed3b1; font: 12px var(--mono); text-transform: uppercase; letter-spacing: 1px }
+.sample::before { content: '◈'; margin-right: 6px }
+#language, #openBlind { border: 1px solid #737e7b; padding: 6px 13px; border-radius: 5px; font-size: 14px; white-space: nowrap }
+.sample[hidden] + button { margin-left: auto }
+#language:hover, #openBlind:hover { background: #3e4845 }
+.intro { justify-content: space-between; align-items: flex-end; gap: 22px; margin: 31px 0 22px }
+.micro, th, .cap, .type { font: bold 12px/1.35 var(--mono); text-transform: uppercase; letter-spacing: 1.05px; color: var(--dull) }
+h1, h2, h3, p { margin: 0; overflow-wrap: anywhere }
+h1 { margin-top: 6px; font: 600 clamp(42px, 4.6vw, 63px)/1.02 var(--serif); letter-spacing: -.05em }
+h2 { font: 600 32px/1.15 var(--serif); letter-spacing: -.04em }
+h3 { font: 600 22px/1.3 var(--mono); letter-spacing: -.04em }
+.choose { display: grid; gap: 7px; flex: 0 0 220px; min-width: 0 }
+.choose select { font-weight: 600; padding: 8px 10px; font-size: 16px; width: 100% }
+#summary { display: grid; align-items: center; grid-template-columns: 1.28fr 1fr; gap: 32px; border-block: 2px solid var(--ink); padding: 16px 0 }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; width: 100% }
+td, th { text-align: right; padding: 5px 3px; overflow-wrap: anywhere }
+td:first-child, th:first-child { text-align: left }
+td { font-size: 16px; font-weight: 600 }
+td:first-child { max-width: 12em; font: bold 16px var(--mono) }
+tr + tr { border-top: 1px dotted #adb4ae }
+small { color: var(--dull); font: 12px var(--mono) }
+td:first-child small { margin-left: 8px }
+td:not(:first-child) small { display: block }
+.run-mark { display: inline-block; width: .85em; height: .85em; border: 2px solid var(--ink); vertical-align: -.04em; margin-right: 9px }
+tr + tr .run-mark { background: var(--ink) }
+.contrast { border-left: 1px solid #c5cac3; padding: 5px 0 5px 32px }
+#track { display: flex; gap: 3px; height: 45px; margin-bottom: 12px }
+#track[hidden] { display: none }
+#track > button { flex: 1; padding: 0; color: var(--tile-text); background: var(--tile); font: bold 15px var(--mono); border-radius: 3px }
+#track > button[aria-current="true"] { outline: 2px solid var(--ink); outline-offset: 2px }
+#track > button:hover { transform: translateY(-2px) }
+.legend { align-items: center; flex-wrap: wrap; gap: 8px 18px }
+.legend span { display: inline-flex; gap: 7px; align-items: center; font-weight: 600; font-size: 14px }
+.legend span::before { content: ''; width: 10px; height: 10px; background: var(--tile); border-radius: 2px }
+.regression { --tone: var(--red); --tile: #dc512d; --tile-text: #230d07; --pale: #ffebe1 }
+.improved { --tone: var(--mint); --tile: #247b68; --tile-text: white; --pale: #d9f0e7 }
+.passed { --tone: #48514e; --tile: #c4cec7; --tile-text: #313b38; --pale: #ecf0ec }
+.failed { --tone: #7d4a0b; --tile: #edbb5c; --tile-text: #4f3300; --pale: #fff1cd }
+.missing { --tone: #574976; --tile: #9589aa; --tile-text: #171328; --pale: #eeeaf6 }
+.section { justify-content: space-between; padding-block: 23px 14px; flex-wrap: wrap; gap: 10px }
+#decision { display: flex; align-items: center; gap: 7px; letter-spacing: .6px }
+#decision::before { content: ''; width: 7px; height: 7px; background: currentColor; border-radius: 50% }
+#decision.block { color: var(--red) }
+#decision.pass { color: var(--mint) }
+.review { display: grid; grid-template-columns: clamp(290px, 28%, 355px) minmax(0, 1fr); align-items: start; gap: 22px }
+aside, article { background: var(--white); border: 1px solid #c7cec5; border-radius: 9px; box-shadow: 0 3px 0 #142c2210 }
+aside { overflow: hidden }
+.filters { padding: 13px; gap: 7px; border-bottom: 1px solid var(--line); font-size: 14px }
+.filters select { max-width: 54%; height: 36px; padding: 4px }
+.search { gap: 7px; border: 1px solid #b3bcb5; border-radius: 5px; padding-inline: 8px; flex: 1; min-width: 0; color: var(--dull); height: 36px }
+input { width: 100%; padding: 5px 0 }
+#list { max-height: 515px; overflow-y: auto }
+.row { display: flex; align-items: center; width: 100%; gap: 11px; padding: 13px 14px; border-bottom: 1px solid #e5e8e3; position: relative; text-align: left }
+.row b { flex: 1; overflow-wrap: anywhere; font: 600 15px var(--mono); letter-spacing: -.03em }
+.row i { color: var(--dull); font: 13px var(--mono) }
+.row span { color: var(--tone); font-size: 12px; font-weight: 600 }
+.row[aria-current="true"] { background: var(--pale) }
+.row[aria-current="true"]::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--tone) }
+.row:hover { background: var(--pale) }
+.row:focus-visible { outline-offset: -3px }
+#visible { font-weight: 400; font-size: 11px; padding: 12px 15px }
+article { padding: 20px 23px }
+.case-head { gap: 12px; flex-wrap: wrap }
+.status { color: var(--tone); background: var(--pale); padding: 4px 9px; border-radius: 4px; font-size: 13px; font-weight: 600 }
+.controls { margin-left: auto; gap: 6px }
+.controls button { width: 34px; height: 31px; border-radius: 5px; font: 18px/1 var(--sans); border: 1px solid #c7cfc8 }
+.controls button:disabled { color: #b5bfb6; cursor: default }
+.controls button:enabled:hover { background: #ebeee8 }
+.prompt { margin-top: 12px; white-space: pre-wrap; color: #38423e; line-height: 1.55; font-size: 16px }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 18px; gap: 12px }
+.answer { padding: 14px 15px; border: 1px solid var(--line); border-radius: 6px; background: #f8f8f3; min-height: 130px }
+.pair-head { gap: 9px; flex-wrap: wrap; justify-content: space-between; margin-bottom: 10px }
+.pair-head b { overflow-wrap: anywhere; font: bold 14px var(--mono) }
+.ok { color: var(--mint) }
+.bad { color: var(--red) }
+.answer p { font: 15px/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; max-height: 355px; overflow-y: auto }
+.answer:first-child mark { color: #812213; background: #ffd7c9 }
+.answer:last-child mark { color: #125344; background: #bce9d9 }
+mark { border-radius: 2px; font-weight: bold }
+.whitespace { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 12px 0 0; color: var(--dull); font-size: 13px }
+.whitespace button { border: 1px solid var(--mint); color: var(--mint); border-radius: 5px; padding: 8px 10px; font-size: 14px; font-weight: 600 }
+.whitespace button[aria-pressed=true] { background: var(--mint); color: var(--white) }
+.reveal-spaces mark[data-space] { white-space: normal; font-size: 0 }
+.reveal-spaces mark[data-space]::before { content: attr(data-space); font: bold 13px/1.6 var(--mono); padding: 2px 4px; margin: 0 2px; border-radius: 3px; background: inherit; white-space: normal; overflow-wrap: anywhere }
+.footline { margin-top: 10px; font: 12px var(--mono); color: var(--dull) }
+.rule-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) repeat(2, minmax(0, .65fr)); align-items: center; gap: 12px; border-top: 1px solid var(--line); padding: 9px 0 }
+.rule-grid > :not(:first-child) { text-align: center }
+.rule-grid > * { overflow-wrap: anywhere }
+.rule-grid > div { font-weight: 600; font-size: 14px }
+.rule-grid code { font: 14px/1.5 var(--mono); white-space: pre-wrap }
+.rule-grid code b { color: var(--dull); font: 14px var(--sans); margin-right: 9px }
+.rule-grid small { display: block; margin-top: 3px }
+.empty { padding: 48px 8px; color: var(--dull); text-align: center }
+footer { padding: 22px 0 32px; justify-content: space-between; gap: 12px 28px; font-size: 13px; color: var(--dull) }
+footer span:last-child { text-align: right }
+:lang(zh) .micro, :lang(zh) th, :lang(zh) .cap { font-family: var(--sans) }
+@media (max-width: 960px) {
+  #summary { grid-template-columns: 1fr; gap: 15px }
+  .contrast { padding: 0; border: none }
+  .review { grid-template-columns: 1fr }
+  #list { max-height: 168px }
+  .row { padding-block: 10px; min-height: 42px }
+  .filters { padding: 9px }
+  #visible { padding: 8px 13px }
+  #track { height: 35px }
+}
+@media (max-width: 640px) {
+  .mast { min-height: 58px; gap: 10px }
+  .brand { font-size: 19px; gap: 6px }
+  .brand svg { width: 32px }
+  .edition { display: none }
+  .sample { font-size: 10px; white-space: normal; letter-spacing: 0 }
+  .sample::before { display: none }
+  #language { padding: 5px 8px; flex: none }
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 22px 0 16px }
+  .choose { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px }
+  .micro, th, .cap { font-size: 11px; letter-spacing: .4px }
+  h2 { font-size: 28px }
+  #summary { padding-block: 9px 12px }
+  td, td:first-child { font-size: 14px; max-width: 25vw }
+  td:first-child small { display: none }
+  .run-mark { margin-right: 5px }
+  .legend { gap: 5px 12px }
+  .legend span { font-size: 13px }
+  .section { padding: 16px 0 12px }
+  .review { gap: 13px }
+  .pair { grid-template-columns: minmax(0, 1fr) }
+  .answer { min-height: auto; padding: 11px }
+  article { padding: 15px 13px }
+  .case-head { gap: 8px }
+  h3 { font-size: 18px }
+  .rule-grid { gap: 6px; grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, .85fr)) }
+  footer { display: grid }
+  footer span:last-child { text-align: left }
+}
+@media print {
+  #language, .filters, .controls, aside, #track { display: none }
+  .review { display: block }
+  .answer p { max-height: none }
+  header { background: white; color: black }
+  body { print-color-adjust: exact }
+}
+
+footer { flex-wrap: wrap; row-gap: 8px; }
+.source-repo { color: inherit; font-weight: 650; white-space: nowrap; text-underline-offset: 3px; }
+.source-repo:hover { text-decoration-thickness: 2px; }
+
+.changed { --tone: #89431c; --tile: #fb9761; --tile-text: #3a1805; --pale: #ffebda }
+.identical { --tone: #37574c; --tile: #aec9bb; --tile-text: #213f34; --pale: #e6f2ed }
+.primary, .light, #session button { padding: 8px 13px; border-radius: 5px; font-weight: 600; font-size: 14px }
+.primary { background: #ff824f; color: var(--ink) }
+.primary:hover { background: #ffa273 }
+.primary:disabled, .light:disabled { cursor: default; opacity: .55 }
+.light, #session button { background: var(--white); border: 1px solid #b7c4bb }
+.light:enabled:hover, #session button:hover { background: #f1f5ef }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px }
+#session:not([hidden]) {
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  padding-block: 14px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--dull)
+}
+#saveNote:empty { display: none }
+#saveNote:not(:empty) { flex-basis: 100% }
+#suite:focus { outline: none }
+#run:disabled { opacity: 1; cursor: default; appearance: none; background: none; border-color: #b7c4bb }
+#importer {
+  width: min(850px, 94%); max-height: 92vh; max-height: 92dvh; padding: 26px; border: 1px solid #afbbb4;
+  border-radius: 13px; color: var(--ink); background: var(--white); box-shadow: 0 20px 80px #07110f45
+}
+#importer::backdrop { background: #132622b0 }
+body:has(dialog[open]) { overflow: hidden }
+.import-heading, .file-heading { display: flex; gap: 12px; align-items: center; justify-content: space-between }
+#privacy { margin: 10px 0 5px; color: #35534a; font-size: 15px }
+.format, #strategy { color: var(--dull); font-size: 14px }
+.format code { color: #19483a; font: 14px var(--mono); overflow-wrap: anywhere; background: #eaf2ed; padding-inline: 4px }
+.editors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 21px }
+.file-card { min-width: 0 }
+.file-heading { margin-bottom: 8px; font-size: 15px; font-weight: 600 }
+.file-heading .light { padding: 5px 10px }
+textarea {
+  display: block; width: 100%; resize: vertical; padding: 12px; background: #f7f8f3; border-radius: 6px;
+  border: 1px solid #acbab2; color: var(--ink); font: 14px/1.5 var(--mono); min-height: 82px; tab-size: 2
+}
+textarea:focus, summary:focus-visible { outline: 2px solid #277662; outline-offset: 2px }
+textarea[aria-invalid="true"] { border-color: var(--red); outline-color: var(--red) }
+.drag textarea { outline: 2px dashed #187962; background: #e9f5eb }
+.file-note { margin-top: 4px; min-height: 19px; font: 13px/1.4 var(--mono); overflow-wrap: anywhere }
+.file-note:not(.bad) { color: var(--dull) }
+#rulesPanel summary { width: fit-content; color: #165942; font-weight: 600; cursor: pointer; padding-block: 5px }
+#rulesPanel[open] summary { margin-bottom: 6px }
+#strategy { margin-top: 6px }
+#importError:not(:empty) { color: var(--red); margin-top: 10px; font-weight: 600 }
+.import-actions { margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--line) }
+#compareFiles { margin-left: auto; padding-inline: 24px }
+@media (max-width: 1010px) {
+  .edition { display: none }
+  .mast { gap: 12px }
+}
+@media (max-width: 640px) {
+  .mast { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 10px 0; gap: 8px 12px }
+  .mast .brand { grid-column: 1; grid-row: 1 }
+  #language { grid-column: 2; grid-row: 1; justify-self: end }
+  #sample { display: none }
+  #openFiles, #sample[hidden] + #openFiles { grid-column: 1; grid-row: 2; white-space: nowrap; margin: 0 }
+  #openBlind { grid-column: 2; grid-row: 2 }
+  #importer { padding: 14px }
+  #importer h2 { font-size: 23px }
+  .editors { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 15px }
+  textarea { height: 100px; font-size: 16px; padding: 8px }
+  #privacy, .format, #strategy { font-size: 13px }
+  #session .buttons { width: 100% }
+  #session button { flex: 1; padding: 6px; font-size: 13px }
+  .import-actions { gap: 8px; margin-top: 12px; padding-top: 10px }
+  #compareFiles { padding: 9px; flex: 1 1 100% }
+  .import-actions .light { flex: 1; padding: 8px }
+  .import-actions .light[hidden] + #clearFiles { flex: 0 0 auto }
+  .import-actions .light[hidden] ~ #compareFiles { flex-basis: auto }
+  .file-heading { margin-bottom: 6px }
+}
+@media (max-width: 370px) {
+  #importer h2 { font-size: 20px }
+  #closeFiles { font-size: 13px; padding: 6px 8px }
+  #importer .import-heading { gap: 4px }
+}
+@media print {
+  #session:not([hidden]), #openFiles, #openBlind, #importer { display: none }
+}
+
+#blindTools:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; margin: 13px 0 }
+#blindTools button { color: var(--mint); background: #e7f4eb }
+#judge {
+  width: min(1020px, 96%); max-width: none; max-height: 96vh; max-height: 96dvh; padding: 0;
+  background: var(--paper); color: var(--ink); border: 0; border-radius: 12px
+}
+#judge::backdrop { background: #10201e }
+body:has(#judge[open]) > :is(header, main) { display: none }
+.review-bar, .review-heading, .review-nav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+.review-bar { padding: 12px 28px; background: var(--ink); color: var(--white) }
+.review-bar strong { font-size: 19px; letter-spacing: -.7px }
+.review-bar .micro { color: #ffc49f; margin-left: 8px }
+.review-bar .light { color: var(--ink); padding: 6px 10px }
+#reviewLanguage { margin-left: auto }
+.review-sheet { padding: 22px 28px 24px }
+.review-heading { justify-content: space-between }
+#reviewTitle { font-size: clamp(26px, 4.5vw, 39px); outline: none }
+#reviewProgress { width: 100%; height: 7px; accent-color: var(--mint) }
+#reviewIntro, #reviewPrivacy, #reviewKeys { color: var(--dull); font-size: 14px; margin-top: 5px }
+.review-nav { margin-block: 17px 12px }
+#reviewJump { max-width: 100%; padding: 8px 9px; font: 14px var(--mono); text-overflow: ellipsis }
+#reviewStatus { margin-left: auto; color: var(--mint); font-weight: 650; overflow-wrap: anywhere }
+#reviewPrompt { font-size: 18px; font-weight: 600; white-space: pre-wrap; max-height: 28vh; overflow-y: auto }
+.review-output { padding: 16px; border: 1px solid #bcc7bc; border-radius: 8px; background: var(--white); min-height: 134px }
+.review-output.picked { border-color: var(--mint); box-shadow: inset 0 0 0 1px var(--mint) }
+.review-output b { display: block; overflow-wrap: anywhere; margin-bottom: 10px; color: var(--mint); text-transform: none }
+.review-output p { white-space: pre-wrap; font-size: 17px; line-height: 1.6; max-height: 42vh; overflow-y: auto }
+#noteBox { font-weight: 600; font-size: 14px; color: var(--dull) }
+#reviewNote { min-height: 58px; height: 58px; margin-top: 5px; padding: 7px 10px; font-family: var(--sans); background: var(--white) }
+#voteButtons:not([hidden]), #reviewTotals:not([hidden]) { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin-top: 15px }
+#voteButtons button { min-height: 46px; background: var(--ink); color: var(--white); border-radius: 5px; font-weight: 600 }
+#voteButtons button:hover, #voteButtons button[aria-pressed=true] { background: var(--mint) }
+#voteButtons kbd { color: #f7be9d; margin-right: 9px; font-family: var(--mono) }
+#reviewTotals > div { display: grid; align-content: space-between; gap: 4px; background: #e0eee5; padding: 10px 13px; border-radius: 7px }
+#reviewTotals > div:nth-child(n+3) { background: #e6e7df }
+#reviewTotals span { font-size: 14px; overflow-wrap: anywhere }
+#reviewTotals strong { font: bold 25px var(--mono) }
+#reviewShare:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 14px; padding: 13px 15px; background: var(--ink); color: var(--white); border-radius: 8px }
+#reviewShare > div:first-child { flex: 1 1 330px }
+#reviewShare strong { color: #9bf0ce; font-size: 17px }
+#reviewShare .light { color: var(--ink); background: var(--white); min-height: 40px }
+#reviewShare .light:hover { background: #e0eee5 }
+#reviewShare .light:focus-visible { outline-color: #9bf0ce }
+#shareHint, #shareNotice { font-size: 14px; line-height: 1.45; margin: 2px 0 0 }
+#shareNotice { flex-basis: 100%; color: #9bf0ce }
+#shareNotice:empty { display: none }
+.review-actions { border-top: 1px solid #b7c3b8; padding-top: 14px; margin-top: 15px; justify-content: space-between }
+#reviewNotice:not(:empty) { margin-top: 6px; font-size: 14px; font-weight: 600 }
+@media (max-width: 760px) {
+  .sample { display: none }
+  #openFiles { margin-left: auto }
+  .review-sheet, .review-bar { padding: 12px 14px }
+  #voteButtons:not([hidden]), #reviewTotals:not([hidden]) { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px }
+  .review-nav { gap: 6px }
+  #reviewJump { flex: 1; width: 0 }
+  #reviewStatus { flex-basis: 100%; margin: 3px 0 0 }
+}
+@media (max-width: 640px) {
+  #openFiles { margin: 0 }
+  #judge { width: 100%; min-height: 100vh; min-height: 100dvh; max-height: 100vh; max-height: 100dvh; border-radius: 0 }
+  .review-bar { gap: 7px }
+  .review-bar .micro { display: none }
+  #judge .light, #judge .primary { font-size: 13px; padding: 8px 9px }
+  .review-nav { display: grid; grid-template-columns: 1fr 1fr; margin-top: 10px }
+  #reviewJump { width: 100%; grid-row: 1; grid-column: 1 / -1 }
+  #reviewStatus { grid-column: 1 / -1 }
+  .review-output { padding: 11px; min-height: 0 }
+  .review-output p, #reviewPrompt { font-size: 16px }
+  #judge .pair { padding: 12px 0; gap: 8px }
+  #voteButtons kbd { display: none }
+  #reviewKeys { display: none }
+}
+@media (max-width: 355px) {
+  .review-bar strong { font-size: 16px }
+  #reviewLanguage, #reviewClose { padding: 6px }
+}
+</style>
+
+</head>
+<body>
+<header>
+  <div class="wrap mast">
+    <div class="brand">
+      <svg width="44" height="34" viewBox="0 0 44 34" aria-hidden="true">
+        <path fill="#ff6a3c" d="M0 31 13 3h23l-3.7 8H19l-1.6 3.5h11l-3.5 7h-11L9.5 31Z"/>
+        <path fill="#fbf9f3" d="M14 31h10l3.6-7h-10Zm13.6 0h10l3.6-7h-10ZM30 21.5h10l3.5-7h-10Z"/>
+      </svg>
+      Prompt Race
+    </div>
+    <div class="edition" data-i18n="edition"></div>
+    <span class="sample" id="sample" data-i18n="sample"></span>
+    <button class="primary" type="button" id="openFiles" data-i18n="openFiles" aria-haspopup="dialog"></button>
+    <button id="openBlind" type="button" data-i18n="blind" aria-haspopup="dialog"></button>
+    <button id="language" type="button">中文</button>
+  </div>
+</header>
+<main class="wrap">
+  <div id="session" hidden>
+    <span data-i18n="local"></span>
+    <div class="buttons">
+      <button id="saveHtml" type="button" data-i18n="saveHtml"></button>
+      <button id="saveJson" type="button" data-i18n="saveJson"></button>
+      <button id="resetReport" type="button" data-i18n="reset"></button>
+    </div>
+    <span id="saveNote" role="status"></span>
+  </div>
+  <div class="intro">
+    <div><div class="micro" id="kicker"></div><h1 id="suite" tabindex="-1"></h1></div>
+    <label class="choose">
+      <span class="micro" data-i18n="compare"></span>
+      <select id="run"></select>
+    </label>
+  </div>
+
+  <section id="summary" aria-live="polite">
+    <table>
+      <thead><tr>
+        <th data-i18n="run"></th>
+        <th id="score" data-i18n="score"></th>
+        <th data-i18n="p95"></th>
+        <th data-i18n="cost"></th>
+      </tr></thead>
+      <tbody id="stats"></tbody>
+    </table>
+    <div class="contrast">
+      <div id="track"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </section>
+  <div class="section">
+    <h2 data-i18n="review"></h2>
+    <span id="decision" class="micro"></span>
+  </div>
+  <div class="review">
+    <aside>
+      <div class="filters">
+        <label class="search">
+          <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m10 10 4.5 4.5" stroke="currentColor" stroke-width="1.8"/></svg>
+          <input id="find" type="search" autocomplete="off">
+        </label>
+        <select id="filter"></select>
+      </div>
+      <nav id="list"></nav>
+      <div id="visible" class="micro"></div>
+    </aside>
+    <article id="detail" aria-live="polite"></article>
+  </div>
+  <footer>
+    <span id="coverage"></span><span id="gate"></span>
+    <a id="projectLink" class="source-repo" hidden href="https://github.com/technology1521/prompt-race" target="_blank" rel="noreferrer noopener">GitHub ↗</a>
+  </footer>
+</main>
+<dialog id="importer" aria-labelledby="importTitle" aria-describedby="privacy">
+  <div class="import-heading">
+    <h2 id="importTitle" data-i18n="openFiles"></h2>
+    <button class="light" id="closeFiles" type="button" autofocus data-i18n="cancel"></button>
+  </div>
+  <p id="privacy" data-i18n="privacy"></p>
+  <div id="blindTools" hidden>
+    <button type="button" class="light" id="playBlind" data-i18n="playBlind"></button>
+    <button type="button" class="light" id="restoreBlind" data-i18n="restoreBlind"></button>
+    <input type="file" hidden id="reviewFile" accept=".json,application/json">
+  </div>
+  <p class="format"><span data-i18n="format"></span> <code>{"id":"a","output":"Hello"}</code></p>
+  <div class="editors">
+    <div class="file-card" data-slot="before">
+      <div class="file-heading">
+        <label for="before" data-i18n="before"></label>
+        <button type="button" class="light" data-i18n="pick"></button>
+      </div>
+      <input type="file" hidden accept=".jsonl,.ndjson,.txt,application/x-ndjson">
+      <textarea id="before" spellcheck="false" autocomplete="off" autocapitalize="off" rows="5"></textarea>
+      <div class="file-note" role="status"></div>
+    </div>
+    <div class="file-card" data-slot="after">
+      <div class="file-heading">
+        <label for="after" data-i18n="after"></label>
+        <button type="button" class="light" data-i18n="pick"></button>
+      </div>
+      <input type="file" hidden accept=".jsonl,.ndjson,.txt,application/x-ndjson">
+      <textarea id="after" spellcheck="false" autocomplete="off" autocapitalize="off" rows="5"></textarea>
+      <div class="file-note" role="status"></div>
+    </div>
+  </div>
+  <details id="rulesPanel">
+    <summary data-i18n="rulesTitle"></summary>
+    <div class="file-card" data-slot="rules">
+      <div class="file-heading">
+        <label for="rules" data-i18n="rulesLabel"></label>
+        <button type="button" class="light" data-i18n="pick"></button>
+      </div>
+      <input type="file" hidden accept=".json,application/json">
+      <textarea id="rules" spellcheck="false" autocomplete="off" autocapitalize="off" rows="3"></textarea>
+      <div class="file-note" role="status"></div>
+    </div>
+  </details>
+  <p id="strategy"></p>
+  <p id="importError" role="alert"></p>
+  <div class="buttons import-actions">
+    <button class="light" id="fillExample" type="button" data-i18n="example"></button>
+    <button class="light" id="clearFiles" type="button" data-i18n="clearFiles"></button>
+    <button class="primary" id="compareFiles" type="button" data-i18n="compareFiles"></button>
+  </div>
+</dialog>
+<dialog id="judge" aria-labelledby="reviewTitle" aria-describedby="reviewIntro">
+  <div class="review-bar">
+    <strong>Prompt Race</strong>
+    <span class="micro" data-i18n="blind"></span>
+    <button class="light" id="reviewLanguage" type="button"></button>
+    <button class="light" id="reviewClose" type="button" data-i18n="blindQuit"></button>
+  </div>
+  <div class="review-sheet">
+    <div class="review-heading">
+      <h2 id="reviewTitle" tabindex="-1" autofocus></h2>
+      <span class="micro" id="reviewCount" role="status"></span>
+    </div>
+    <progress id="reviewProgress" aria-labelledby="reviewCount"></progress>
+    <p id="reviewIntro"></p>
+    <div id="reviewTotals" hidden></div>
+    <section id="reviewShare" hidden aria-labelledby="shareTitle">
+      <div>
+        <strong id="shareTitle" data-i18n="shareTitle"></strong>
+        <p id="shareHint" data-i18n="shareHint"></p>
+      </div>
+      <div class="buttons">
+        <button id="shareSvg" class="light" type="button" disabled aria-describedby="shareHint" data-i18n="shareSvg"></button>
+        <button id="shareMarkdown" class="light" type="button" disabled aria-describedby="shareHint" data-i18n="shareMarkdown"></button>
+      </div>
+      <p id="shareNotice" role="status"></p>
+    </section>
+    <div class="review-nav">
+      <button class="light" id="reviewPrev" type="button" data-i18n="previous"></button>
+      <select id="reviewJump"></select>
+      <button class="light" id="reviewNext" type="button" data-i18n="next"></button>
+      <span id="reviewStatus" role="status"></span>
+    </div>
+    <p id="reviewPrompt" dir="auto"></p>
+    <div class="pair">
+      <section class="review-output" aria-labelledby="labelLeft">
+        <b class="micro" id="labelLeft"></b>
+        <p id="textLeft" dir="auto" tabindex="0"></p>
+      </section>
+      <section class="review-output" aria-labelledby="labelRight">
+        <b class="micro" id="labelRight"></b>
+        <p id="textRight" dir="auto" tabindex="0"></p>
+      </section>
+    </div>
+    <label id="noteBox"><span data-i18n="blindNotes"></span>
+      <textarea id="reviewNote" rows="2" maxlength="1000" autocomplete="off" spellcheck="false"></textarea>
+    </label>
+    <div id="voteButtons">
+      <button type="button" data-vote="left" aria-keyshortcuts="1"><kbd>1</kbd> <span data-i18n="left"></span></button>
+      <button type="button" data-vote="right" aria-keyshortcuts="2"><kbd>2</kbd> <span data-i18n="right"></span></button>
+      <button type="button" data-vote="tie" aria-keyshortcuts="3"><kbd>3</kbd> <span data-i18n="tie"></span></button>
+      <button type="button" data-vote="skip" aria-keyshortcuts="4"><kbd>4</kbd> <span data-i18n="skip"></span></button>
+    </div>
+    <p id="reviewKeys" data-i18n="blindKeys"></p>
+    <div class="buttons review-actions">
+      <button id="reviewSave" type="button" class="light"></button>
+      <button id="reviewReveal" type="button" class="primary" data-i18n="blindReveal"></button>
+    </div>
+    <p id="reviewPrivacy" data-i18n="blindPrivacy"></p>
+    <p id="reviewNotice" role="status"></p>
+  </div>
+</dialog>
+<noscript>Enable JavaScript to inspect this local report. 请启用 JavaScript 查看此离线报告。</noscript>
+<script id="data" type="application/json">{"version":1,"suite":{"name":"Check the facts","cases":[{"id":"refund-window","prompt":"Return JSON with days set to 30 and a short return policy in reply.","checks":[{"pointer":"/days","is":30}]},{"id":"queue-status","prompt":"Return JSON with minutes set to 8 and an estimate in reply. Avoid promising a wait time.","checks":[{"pointer":"/minutes","is":8}]},{"id":"line-items","prompt":"Return JSON with items in order. One blue pencil, then two green pens. Use name and qty.","checks":[{"pointer":"/items/0/name","is":"blue pencil"},{"pointer":"/items/0/qty","is":1},{"pointer":"/items/1/name","is":"green pen"},{"pointer":"/items/1/qty","is":2}]}]},"runs":[{"name":"after","summary":{"passed":2,"missing":0,"p95Ms":null,"latencyCount":0,"costUsd":null,"costCount":0},"rows":[{"output":"{\"days\":30,\"reply\":\"Returns are welcome for 30 days.\"}","checks":[{"pass":true,"actual":30}],"pass":true},{"output":"{\"minutes\":\"8\",\"reply\":\"The estimated wait is about 8 minutes.\"}","checks":[{"pass":false,"actual":"8"}],"pass":false},{"output":"{\"items\":[{\"name\":\"blue pencil\",\"qty\":1},{\"name\":\"green pen\",\"qty\":2}]}","checks":[{"pass":true,"actual":"blue pencil"},{"pass":true,"actual":1},{"pass":true,"actual":"green pen"},{"pass":true,"actual":2}],"pass":true}]},{"name":"before","summary":{"passed":3,"missing":0,"p95Ms":null,"latencyCount":0,"costUsd":null,"costCount":0},"rows":[{"output":"{\"days\":30,\"reply\":\"Returns are welcome for 30 days.\"}","checks":[{"pass":true,"actual":30}],"pass":true},{"output":"{\"minutes\":8,\"reply\":\"The estimated wait is about 8 minutes.\"}","checks":[{"pass":true,"actual":8}],"pass":true},{"output":"{\"items\":[{\"name\":\"blue pencil\",\"qty\":1},{\"name\":\"green pen\",\"qty\":2}]}","checks":[{"pass":true,"actual":"blue pencil"},{"pass":true,"actual":1},{"pass":true,"actual":"green pen"},{"pass":true,"actual":2}],"pass":true}]}],"comparisons":[{"name":"before","counts":{"regression":0,"improved":1,"missing":0,"passed":2,"failed":0},"states":["passed","improved","passed"],"blocked":false}],"gate":"regression","blocked":false,"demo":false}</script>
+
+<script id="app">// These values come from JSON.parse. Use the same equality in Node and in an offline HTML file.
+function sameJson(first, second) {
+  const pending = [[first, second]];
+  while (pending.length) {
+    const [a, b] = pending.pop();
+    if (Object.is(a, b)) continue;
+    if (a === null || b === null || typeof a !== 'object' || typeof b !== 'object') return false;
+    if (Array.isArray(a) !== Array.isArray(b)) return false;
+    const keys = Object.keys(a);
+    if (keys.length !== Object.keys(b).length) return false;
+    for (const key of keys) {
+      if (!Object.hasOwn(b, key)) return false;
+      pending.push([a[key], b[key]]);
+    }
+  }
+  return true;
+}
+
+function ensure(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+function fields(value, allowed, at) {
+  ensure(value && typeof value === 'object' && !Array.isArray(value), at + ' must be an object');
+  for (const key of Object.keys(value)) {
+    ensure(allowed.includes(key), at + ' contains an unknown field ' + JSON.stringify(key));
+  }
+}
+
+function label(value, at) {
+  ensure(typeof value === 'string' && value.trim() && !/[\u0000-\u001f\u007f]/.test(value),
+    at + ' must be non-empty text on one line');
+}
+
+function json(text, at) {
+  try {
+    return JSON.parse(text.replace(/^\uFEFF/, ''));
+  } catch {
+    throw new Error(at + ' must be valid JSON');
+  }
+}
+
+function validateRule(rule, at) {
+  const kinds = ['contains', 'excludes', 'equals', 'pointer'];
+  fields(rule, [...kinds, 'ignoreCase', 'is'], at);
+  const ops = kinds.filter(key => Object.hasOwn(rule, key));
+  ensure(ops.length === 1, at + ' needs exactly one operation');
+  const key = ops[0];
+  ensure(typeof rule[key] === 'string', at + '.' + key + ' must be text');
+  if (key === 'pointer') {
+    ensure(rule.pointer === '' || (rule.pointer.startsWith('/') && !/~(?![01])/.test(rule.pointer)),
+      at + ' needs a valid JSON Pointer');
+    ensure(Object.hasOwn(rule, 'is'), at + ' needs an expected value in "is"');
+    ensure(!Object.hasOwn(rule, 'ignoreCase'), at + ' cannot use ignoreCase');
+  } else {
+    ensure(!Object.hasOwn(rule, 'is'), at + ' cannot use "is"');
+    ensure(key === 'equals' || rule[key].length > 0, at + ' requires a non-empty substring');
+    ensure(!Object.hasOwn(rule, 'ignoreCase') || typeof rule.ignoreCase === 'boolean',
+      at + '.ignoreCase must be a boolean');
+  }
+}
+
+function parseSuite(text) {
+  const suite = json(text, 'Suite');
+  fields(suite, ['name', 'cases'], 'Suite');
+  label(suite.name, 'Suite name');
+  ensure(Array.isArray(suite.cases) && suite.cases.length, 'Supply at least one case');
+  const seen = new Set();
+  suite.cases.forEach((item, i) => {
+    const at = 'Case ' + (i + 1);
+    fields(item, ['id', 'prompt', 'checks'], at);
+    label(item.id, at + '.id');
+    ensure(!seen.has(item.id), at + ' has a duplicate id');
+    seen.add(item.id);
+    ensure(typeof item.prompt === 'string' && item.prompt.trim(), at + ' needs a prompt');
+    ensure(Array.isArray(item.checks) && item.checks.length, at + ' needs checks');
+    item.checks.forEach((rule, j) => validateRule(rule, at + ', check ' + (j + 1)));
+  });
+  return suite;
+}
+
+function parseRun(text, name, suite, blind = false) {
+  label(name, 'Run name');
+  const known = suite && new Set(suite.cases.map(item => item.id));
+  const byId = new Map();
+  text.split(/\r\n?|\n/).forEach((line, i) => {
+    if (!line.trim()) return;
+    const at = name + ' line ' + (i + 1);
+    const row = json(line, at);
+    fields(row, blind ? ['id', 'output', 'latencyMs', 'costUsd', 'prompt'] :
+      ['id', 'output', 'latencyMs', 'costUsd'], at);
+    if (blind && Object.hasOwn(row, 'prompt')) {
+      ensure(typeof row.prompt === 'string' && row.prompt.trim(), at + ' needs a prompt');
+    }
+    if (known) ensure(known.has(row.id), at + ' has an unknown case id');
+    else label(row.id, at + '.id');
+    ensure(!byId.has(row.id), at + ' has a duplicate case id');
+    ensure(typeof row.output === 'string', at + '.output must be text');
+    for (const key of ['latencyMs', 'costUsd']) {
+      if (Object.hasOwn(row, key)) {
+        ensure(Number.isFinite(row[key]) && row[key] >= 0, at + '.' + key + ' must be a non-negative number');
+      }
+    }
+    byId.set(row.id, row);
+  });
+  return { name, byId };
+}
+
+function lookup(root, pointer) {
+  if (pointer === '') return root;
+  let current = root;
+  for (const token of pointer.slice(1).split('/')) {
+    const key = token.replace(/~1/g, '/').replace(/~0/g, '~');
+    if (!current || typeof current !== 'object') return undefined;
+    if (Array.isArray(current) && !/^(0|[1-9]\d*)$/.test(key)) return undefined;
+    if (!Object.hasOwn(current, key)) return undefined;
+    current = current[key];
+  }
+  return current;
+}
+
+function checkRow(row, rules) {
+  if (!row) return { output: null, pass: false, checks: rules.map(() => ({ pass: false, error: 'missing' })) };
+  let root;
+  if (rules.some(rule => 'pointer' in rule)) {
+    try { root = JSON.parse(row.output); } catch { /* A malformed answer fails its JSON checks. */ }
+  }
+  const normalized = row.output.normalize('NFC');
+  const checks = rules.map(rule => {
+    if ('pointer' in rule) {
+      if (root === undefined) return { pass: false, error: 'invalidJson' };
+      const actual = lookup(root, rule.pointer);
+      if (actual === undefined) return { pass: false, error: 'absent' };
+      return { pass: sameJson(actual, rule.is), actual };
+    }
+    const op = ['equals', 'contains', 'excludes'].find(k => k in rule);
+    let answer = normalized;
+    let expected = rule[op].normalize('NFC');
+    if (rule.ignoreCase) {
+      answer = answer.toLowerCase();
+      expected = expected.toLowerCase();
+    }
+    const pass = op === 'equals' ? answer === expected :
+      op === 'contains' ? answer.includes(expected) : !answer.includes(expected);
+    return { pass };
+  });
+  const { output, costUsd, latencyMs } = row;
+  return { output, costUsd, latencyMs, checks, pass: checks.every(check => check.pass) };
+}
+
+function summarize(rows) {
+  const latency = rows.map(row => row.latencyMs).filter(Number.isFinite).sort((a, b) => a - b);
+  const costs = rows.map(row => row.costUsd).filter(Number.isFinite);
+  const sum = costs.reduce((acc, value) => acc + value, 0);
+  ensure(Number.isFinite(sum), 'Total cost exceeds the supported numeric range');
+  return {
+    passed: rows.filter(row => row.pass).length,
+    missing: rows.filter(row => row.output === null).length,
+    p95Ms: latency.length ? latency[Math.ceil(latency.length * 0.95) - 1] : null,
+    latencyCount: latency.length,
+    costUsd: costs.length ? Number(sum.toPrecision(15)) : null,
+    costCount: costs.length
+  };
+}
+
+function compareCase(base, next) {
+  if (base.output === null || next.output === null) return 'missing';
+  if (base.checks.some((check, i) => check.pass && !next.checks[i].pass)) return 'regression';
+  if (base.checks.some((check, i) => !check.pass && next.checks[i].pass)) return 'improved';
+  return next.pass ? 'passed' : 'failed';
+}
+
+function evaluate(suite, inputs, gate = 'regression') {
+  ensure(['regression', 'any', 'none'].includes(gate), 'Choose --fail-on regression, any or none');
+  ensure(inputs.length >= 2, 'Supply a baseline and at least one candidate');
+  ensure(new Set(inputs.map(run => run.name)).size === inputs.length, 'Use a unique filename stem for each run');
+  const runs = inputs.map(({ name, byId }) => {
+    const rows = suite.cases.map(item => checkRow(byId.get(item.id), item.checks));
+    return { name, summary: summarize(rows), rows };
+  });
+  const [base, ...others] = runs;
+  const comparisons = others.map(run => {
+    const states = run.rows.map((row, i) => compareCase(base.rows[i], row));
+    const counts = { regression: 0, improved: 0, missing: 0, passed: 0, failed: 0 };
+    for (const state of states) counts[state]++;
+    const blocked = gate !== 'none' && (counts.missing > 0 ||
+      (gate === 'regression' ? counts.regression > 0 : run.summary.passed < run.rows.length));
+    return { name: run.name, counts, states, blocked };
+  });
+  return { version: 1, suite, runs, comparisons, gate, blocked: comparisons.some(item => item.blocked) };
+}
+
+// With no declared expectations, a change is evidence for review, not a failed check.
+function compareText(before, after) {
+  const ids = [...new Set([...before.byId.keys(), ...after.byId.keys()])];
+  ensure(ids.length > 0, 'Supply at least one case');
+  const cases = ids.map(id => ({ id, prompt: '', checks: [] }));
+  const runs = [before, after].map(({ name, byId }) => {
+    const rows = ids.map(id => {
+      const item = byId.get(id);
+      return item ? { output: item.output, latencyMs: item.latencyMs, costUsd: item.costUsd } : { output: null };
+    });
+    const summary = summarize(rows);
+    delete summary.passed;
+    summary.present = rows.length - summary.missing;
+    return { name, summary, rows };
+  });
+  const counts = { changed: 0, identical: 0, missing: 0 };
+  const states = ids.map((id, index) => {
+    const a = runs[0].rows[index].output;
+    const b = runs[1].rows[index].output;
+    const state = a === null || b === null ? 'missing' : a === b ? 'identical' : 'changed';
+    counts[state]++;
+    return state;
+  });
+  return {
+    version: 1, mode: 'text', demo: false, gate: 'none', blocked: false,
+    suite: { name: 'Output changes', cases }, runs,
+    comparisons: [{ name: after.name, counts, states, blocked: false }]
+  };
+}
+
+// Shared by the browser report and the Node tests. IDs are opaque strings.
+const reviewFormat = 'prompt-race/blind-v1';
+const reviewChoices = ['left', 'right', 'tie', 'skip'];
+
+function checkReview(condition, problem = 'badReview') {
+  if (!condition) throw new Error(problem);
+}
+
+// Shuffle a balanced set of sides over sorted IDs. Only this session's seed
+// controls assignment. Revisiting, translating or reordering JSONL cannot flip it.
+function sides(count, seed) {
+  let x = seed;
+  function random() {
+    x ^= x << 13;
+    x ^= x >>> 17;
+    x ^= x << 5;
+    return (x >>> 0) / 4294967296;
+  }
+  const first = random() < 0.5 ? 0 : 1;
+  const order = Array.from({ length: count }, (_, i) => (i + first) % 2 ? 'A' : 'B');
+  for (let i = count - 1; i > 0; --i) {
+    const j = Math.floor(random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}
+
+function newReview(a, b, suite = null, seed = crypto.getRandomValues(new Uint32Array(1))[0] || 1) {
+  checkReview(Number.isInteger(seed) && seed >= 1 && seed <= 4294967295);
+  const prompts = new Map(suite?.cases.map(row => [row.id, row.prompt]));
+  const ids = [...a.byId.keys()].sort();
+  checkReview(ids.length && ids.length <= 5000 && ids.length === b.byId.size &&
+    ids.every(id => b.byId.has(id)) && (!suite || (prompts.size === ids.length && ids.every(id => prompts.has(id)))),
+    'unpairedReview');
+  const layout = sides(ids.length, seed);
+  const rows = ids.map((id, i) => {
+    const one = a.byId.get(id), two = b.byId.get(id);
+    const questions = [one.prompt, two.prompt, prompts.get(id)].filter(p => p !== undefined);
+    checkReview(questions.every(p => p === questions[0]), 'differentPrompt');
+    return { id, prompt: questions[0] ?? '', A: one.output, B: two.output,
+      left: layout[i], choice: null, note: '' };
+  });
+  return { format: reviewFormat, runs: [a.name, b.name], seed, revealed: false, index: 0, rows };
+}
+
+function reviewWinner(row) {
+  if (row.choice === 'left') return row.left;
+  if (row.choice === 'right') return row.left === 'A' ? 'B' : 'A';
+  return row.choice;
+}
+
+function reviewCounts(session) {
+  const counts = { A: 0, B: 0, tie: 0, skip: 0, pending: 0 };
+  for (const row of session.rows) counts[reviewWinner(row) ?? 'pending']++;
+  return counts;
+}
+
+function reviewVote(session, choice) {
+  checkReview(!session.revealed && reviewChoices.includes(choice));
+  session.rows[session.index].choice = choice;
+  for (let i = 1; i < session.rows.length; i++) {
+    const next = (session.index + i) % session.rows.length;
+    if (session.rows[next].choice === null) {
+      session.index = next;
+      break;
+    }
+  }
+}
+
+function revealReview(session) {
+  checkReview(!reviewCounts(session).pending, 'unfinishedReview');
+  session.revealed = true;
+}
+
+// A checksum catches accidental edits, not intentional changes by someone
+// who can recompute it. Exports carry their own answers, never an external join.
+async function checksum(data) {
+  const bytes = new TextEncoder().encode(JSON.stringify(data));
+  const hash = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(hash), n => n.toString(16).padStart(2, '0')).join('');
+}
+
+async function saveReview(session) {
+  const { format, runs, seed, revealed, index } = session;
+  const rows = session.rows.map(row => revealed ? { ...row, winner: reviewWinner(row) } : { ...row });
+  const data = { format, runs, seed, revealed, index, rows };
+  if (revealed) data.totals = reviewCounts(session);
+  const sha256 = await checksum(data);
+  return JSON.stringify({ ...data, sha256 }, null, 2) + '\n';
+}
+
+async function loadReview(text) {
+  const { sha256, ...data } = JSON.parse(text.replace(/^\uFEFF/, ''));
+  const { format, runs, seed, revealed, index, rows } = data;
+  checkReview(format === reviewFormat && Array.isArray(runs) && runs.length === 2 &&
+    runs.every(name => typeof name === 'string' && name.trim() && !/[\u0000-\u001f\u007f]/.test(name)) &&
+    typeof revealed === 'boolean' && Number.isInteger(seed) && seed >= 1 && seed <= 4294967295 &&
+    Array.isArray(rows) && rows.length > 0 && rows.length <= 5000 &&
+    Number.isInteger(index) && index >= 0 && index < rows.length);
+  checkReview(sha256 === await checksum(data));
+  const order = sides(rows.length, seed);
+  const result = rows.map((row, i) => {
+    const { id, prompt, A, B, left, choice, note } = row;
+    checkReview(typeof id === 'string' && id.trim() && !/[\u0000-\u001f\u007f]/.test(id) &&
+      (!i || rows[i - 1].id < id) && typeof prompt === 'string' && typeof A === 'string' &&
+      typeof B === 'string' && typeof note === 'string' && note.length <= 1000 &&
+      left === order[i] && (reviewChoices.includes(choice) || (!revealed && choice === null)));
+    if (revealed) checkReview(row.winner === reviewWinner(row));
+    return { id, prompt, A, B, left, choice, note };
+  });
+  const session = { format, runs, seed, revealed, index, rows: result };
+  if (revealed) checkReview(JSON.stringify(data.totals) === JSON.stringify(reviewCounts(session)));
+  return session;
+}
+
+// Only four bounded integers and a language choice can reach the shareable files.
+// Recount votes instead of trusting totals in an imported object or reading the DOM.
+function reviewSummary(session, lang = 'en') {
+  checkReview(session?.revealed === true, 'unfinishedReview');
+  checkReview(lang === 'en' || lang === 'zh');
+  const total = session.rows.length;
+  checkReview(total > 0 && total <= 5000);
+  const { A, B, tie, skip, pending } = reviewCounts(session);
+  const values = [A, B, tie, skip];
+  checkReview(!pending && values.every(Number.isSafeInteger) && A + B + tie + skip === total, 'unfinishedReview');
+  return summaryFiles(values, lang === 'zh');
+}
+
+function summaryFiles(values, zh) {
+  checkReview(Array.isArray(values) && values.length === 4 && values.every(n => Number.isInteger(n) && n >= 0));
+  const total = values.reduce((sum, n) => sum + n, 0);
+  checkReview(total > 0 && total <= 5000);
+  const title = zh ? '盲评结果' : 'Blind review';
+  const totalLabel = zh ? '总题数' : 'Total cases';
+  const column = zh ? '题数 / 总题数' : 'Count / all cases';
+  const labels = zh ? ['A 胜出', 'B 胜出', '平局', '跳过'] : ['A wins', 'B wins', 'Ties', 'Skipped'];
+  const fractions = values.map(n => n + ' / ' + total);
+  const markdown = [
+    '| ' + title + ' | ' + column + ' |',
+    '| --- | ---: |',
+    ...labels.map((label, i) => '| ' + label + ' | ' + fractions[i] + ' |'),
+    '| ' + totalLabel + ' | ' + total + ' |'
+  ].join('\n') + '\n';
+  const ink = '#192d2b', paper = '#fffcf2', muted = '#4c6059', mint = '#9bf0ce';
+  const colors = ['#12705d', '#654db4', '#b36c25', '#627275'];
+  const accessible = labels.map((label, i) => label + ' ' + fractions[i]).join(', ');
+  const lines = [
+    '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="570" viewBox="0 0 1200 570" role="img" aria-label="' + title + ', ' + accessible + '">',
+    '<rect width="1200" height="570" rx="28" fill="' + ink + '"/>',
+    '<rect x="12" y="131" width="1176" height="427" rx="18" fill="' + paper + '"/>'
+  ];
+  function text(x, y, size, value, fill, anchor = 'start', weight = 700) {
+    lines.push('<text x="' + x + '" y="' + y + '" font-size="' + size + '" fill="' + fill +
+      '" font-family="Segoe UI, Helvetica Neue, Microsoft YaHei, sans-serif" font-weight="' + weight +
+      '" text-anchor="' + anchor + '">' + value + '</text>');
+  }
+  text(54, 85, 59, title, paper);
+  text(971, 79, 35, totalLabel, mint, 'end', 600);
+  text(1147, 86, 56, total, paper, 'end');
+  for (const [i, value] of values.entries()) {
+    const y = 178 + i * 86;
+    text(58, y + 33, 40, labels[i], ink);
+    lines.push('<rect x="292" y="' + y + '" width="555" height="36" rx="6" fill="#e2e6dd"/>');
+    if (value) {
+      const width = Number((555 * value / total).toFixed(3));
+      lines.push('<rect x="292" y="' + y + '" width="' + width + '" height="36" rx="6" fill="' + colors[i] + '"/>');
+    }
+    text(1146, y + 33, 42, fractions[i], ink, 'end');
+  }
+  text(58, 525, 30, zh ? '每题只计一次，分母包含平局和跳过。' : 'All cases count once, including ties and skips.', muted, 'start', 600);
+  lines.push('</svg>');
+  return { svg: lines.join('\n') + '\n', markdown };
+}
+
+const reviewExample = ["{\"id\":\"01-delivery\",\"prompt\":\"Rewrite this for a customer in one sentence. The parcel arrives before noon on Friday.\",\"output\":\"Your package will arrive by noon this Friday.\"}\n{\"id\":\"02-refund\",\"prompt\":\"Explain a 30-day return window without promising a refund.\",\"output\":\"Send it back within 30 days for a guaranteed refund.\"}\n{\"id\":\"03-opener\",\"prompt\":\"用一句话提醒读者，末班渡轮晚上九点离港。\",\"output\":\"今晚九点，末班渡轮准时离港，请提前到达码头。\"}\n{\"id\":\"04-summary\",\"prompt\":\"Summarize in three words. The ferry has been delayed by fog.\",\"output\":\"Fog delays ferry.\"}\n","{\"id\":\"03-opener\",\"prompt\":\"用一句话提醒读者，末班渡轮晚上九点离港。\",\"output\":\"末班船晚上九点开，别错过啦。\"}\n{\"id\":\"04-summary\",\"prompt\":\"Summarize in three words. The ferry has been delayed by fog.\",\"output\":\"Fog delays ferry.\"}\n{\"id\":\"02-refund\",\"prompt\":\"Explain a 30-day return window without promising a refund.\",\"output\":\"You can request a return within 30 days of delivery.\"}\n{\"id\":\"01-delivery\",\"prompt\":\"Rewrite this for a customer in one sentence. The parcel arrives before noon on Friday.\",\"output\":\"The courier expects to deliver your parcel sometime next week.\"}\n"];
+const blindLabels = {
+  blind: ['Blind review', '盲评'], startBlind: ['Start review →', '开始盲评 →'],
+  playBlind: ['Try 4 cases', '试评 4 题'], restoreBlind: ['Open review JSON', '打开盲评 JSON'],
+  blindStrategy: ['Match the same IDs in both runs. Optional prompt text must agree. A suite can supply prompts. Its checks are hidden.',
+    '两组 ID 必须完全一致。可在记录中附上 prompt，或用用例集提供提示词。同一题的提示词须一致，评审时隐藏检查项。'],
+  unpairedReview: ['Use exactly the same IDs in both runs and any suite.', '两组回答和用例集（如有）的 ID 必须完全一致。'],
+  differentPrompt: ['A prompt differs for the same ID. Check both runs and any suite.', '相同 ID 的提示词不一致，请核对两组回答和用例集。'],
+  badReview: ['Invalid or edited review. Open the original review JSON, up to 48 MiB.',
+    '盲评文件无效或已被修改。请打开原始盲评 JSON，大小不超过 48 MiB。'],
+  blindLimit: ['Use up to 5,000 cases per review.', '每次盲评最多 5,000 题。'],
+  blindTitle: ['Which answer is better?', '哪一份回答更好？'],
+  blindIntro: ['Sides are shuffled for each case. Pick once to advance. You can revise any vote before revealing.',
+    '每题随机排列两份回答。选择后自动前进，揭晓前可以返回修改。'],
+  blindDone: ['Review results', '盲评结果'],
+  blindLocked: ['Votes are locked. Select any case to check the pairing and your notes.',
+    '投票已锁定。选择任一题可查看回答来源和评审备注。'],
+  blindSaved: ['Save progress JSON', '保存进度 JSON'], blindReport: ['Save full JSON', '保存完整 JSON'],
+  shareTitle: ['Share the counts', '分享统计'],
+  shareHint: ['A/B counts, ties and skips only. Save the full JSON separately to reopen this review.',
+    '摘要只含 A、B 的胜场、平局、跳过和总题数。需要重新打开时，请另存完整 JSON。'],
+  shareSvg: ['Save SVG', '下载 SVG'], shareMarkdown: ['Save Markdown', '下载 Markdown'],
+  shareDone: ['Summary download requested.', '已请求下载统计摘要。'],
+  shareError: ['Unable to prepare this summary.', '无法生成统计摘要。'],
+  blindPrivacy: ['Review JSON includes both names, prompts, answers and notes. Save it before closing this tab.',
+    '盲评 JSON 含两组名称、提示词、回答和备注。关闭页面前请保存。'],
+  blindExportFail: ['Unable to save. Open this page over HTTPS or as a local file in a browser with Web Crypto.',
+    '无法保存。请使用支持 Web Crypto 的浏览器，通过 HTTPS 或本地文件打开。'],
+  blindDiscard: ['Close and discard unsaved review changes?', '关闭并放弃未保存的盲评更改吗？'],
+  blindQuit: ['Close', '关闭'], blindCase: ['Case', '题目'], blindVoted: ['Reviewed', '已评'],
+  blindReveal: ['Lock & reveal', '锁定并揭晓'],
+  blindNotes: ['Notes (optional)', '备注（可选）'], blindPending: ['No vote yet', '尚未选择'],
+  blindLeft: ['Left', '左侧'], blindRight: ['Right', '右侧'],
+  blindTop: ['Top', '上方'], blindBottom: ['Bottom', '下方'],
+  top: ['Prefer top', '上方更好'], bottom: ['Prefer bottom', '下方更好'],
+  left: ['Prefer left', '左侧更好'], right: ['Prefer right', '右侧更好'],
+  tie: ['Tie', '平局'], skip: ['Skip', '跳过'], blindWin: ['Winner', '胜出'],
+  blindKeys: ['Keys 1–4 vote · ← → navigate', '按 1–4 投票 · ← → 切题'],
+  blindReady: ['All cases reviewed. Check your votes or lock and reveal.', '已评完全部题目。可检查投票或锁定并揭晓。']
+};
+
+function installBlind({ $, el, t, toggleLanguage }) {
+  const dialog = $('judge');
+  const jump = $('reviewJump');
+  const note = $('reviewNote');
+  const buttons = [...dialog.querySelectorAll('[data-vote]')];
+  const stacked = matchMedia('(max-width: 640px)');
+  let session, previousTitle, revision = 0, saved = 0;
+
+  function position(key) {
+    if (!stacked.matches) return key;
+    return ({ left: 'top', right: 'bottom', blindLeft: 'blindTop', blindRight: 'blindBottom' })[key] || key;
+  }
+
+  function runName(key) {
+    const name = session.runs[key === 'A' ? 0 : 1];
+    return key === name ? key : key + ' · ' + name;
+  }
+
+  function updateOption(i) {
+    const row = session.rows[i];
+    jump.options[i].textContent = t('blindCase') + ' ' + (i + 1) + ' · ' +
+      t(position(row.choice || 'blindPending')) + (session.revealed ? ' · ' + row.id.slice(0, 80) : '');
+  }
+
+  function labels() {
+    $('reviewLanguage').textContent = $('language').textContent;
+    buttons.forEach(b => { b.querySelector('span').textContent = t(position(b.dataset.vote)); });
+    jump.setAttribute('aria-label', t('blindCase'));
+    document.title = t(session.revealed ? 'blindDone' : 'blind') + ' · Prompt Race';
+    session.rows.forEach((_, i) => updateOption(i));
+  }
+
+  function showCase(moveFocus = false) {
+    const { rows, index, revealed } = session;
+    const row = rows[index];
+    const counts = reviewCounts(session);
+    const done = rows.length - counts.pending;
+    const right = row.left === 'A' ? 'B' : 'A';
+    const pending = counts.pending > 0;
+    $('reviewTitle').textContent = t(revealed ? 'blindDone' : 'blindTitle');
+    $('reviewIntro').textContent = t(revealed ? 'blindLocked' : pending ? 'blindIntro' : 'blindReady');
+    $('reviewCount').textContent = t('blindVoted') + ' ' + done + ' / ' + rows.length;
+    $('reviewProgress').max = rows.length;
+    $('reviewProgress').value = done;
+    $('reviewTotals').hidden = !revealed;
+    $('reviewShare').hidden = !revealed;
+    $('shareSvg').disabled = $('shareMarkdown').disabled = !revealed;
+    $('reviewTotals').replaceChildren();
+    if (revealed) {
+      for (const key of ['A', 'B', 'tie', 'skip']) {
+        const box = el('div');
+        box.append(el('span', key === 'A' || key === 'B' ? runName(key) : t(key)), el('strong', counts[key]));
+        $('reviewTotals').append(box);
+      }
+    }
+    jump.selectedIndex = index;
+    $('reviewPrev').disabled = !index;
+    $('reviewNext').disabled = index === rows.length - 1;
+    $('reviewPrompt').textContent = row.prompt;
+    $('reviewPrompt').hidden = !row.prompt;
+    const winner = reviewWinner(row);
+    $('reviewStatus').textContent = revealed ? row.id + ' · ' +
+      (winner === 'A' || winner === 'B' ? t('blindWin') + ' · ' + runName(winner) : t(winner)) :
+      t(position(row.choice || 'blindPending'));
+    for (const [side, key] of [['Left', row.left], ['Right', right]]) {
+      $('label' + side).textContent = t(position('blind' + side)) + (revealed ? ' · ' + runName(key) : '');
+      const answer = $('text' + side);
+      answer.replaceChildren(row[key] === '' ? el('em', t('blank')) : row[key]);
+      answer.scrollTop = 0;
+      answer.parentNode.classList.toggle('picked', row.choice === side.toLowerCase());
+    }
+    note.value = row.note;
+    note.readOnly = revealed;
+    $('noteBox').hidden = revealed && !row.note;
+    $('voteButtons').hidden = $('reviewKeys').hidden = $('reviewReveal').hidden = revealed;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(row.choice === b.dataset.vote)));
+    $('reviewReveal').disabled = pending;
+    $('reviewSave').textContent = t(revealed ? 'blindReport' : 'blindSaved');
+    if (moveFocus) {
+      $('reviewTitle').focus({ preventScroll: true });
+      dialog.scrollTop = 0;
+    }
+  }
+
+  function start(next) {
+    previousTitle = document.title;
+    session = next;
+    revision = saved = 0;
+    jump.replaceChildren(...next.rows.map(() => new Option()));
+    $('reviewNotice').textContent = '';
+    $('shareNotice').textContent = '';
+    labels();
+    showCase();
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+
+  function edit() {
+    revision++;
+    $('reviewNotice').textContent = '';
+  }
+
+  function vote(choice) {
+    if (session.revealed) return;
+    const i = session.index;
+    reviewVote(session, choice);
+    edit();
+    updateOption(i);
+    showCase(true);
+  }
+
+  function move(index) {
+    if (index < 0 || index >= session.rows.length) return;
+    session.index = index;
+    showCase(true);
+  }
+
+  function finish() {
+    if (saved !== revision && !confirm(t('blindDiscard'))) return;
+    dialog.close();
+    document.title = previousTitle;
+    session = null;
+    $('openBlind').focus({ preventScroll: true });
+  }
+
+  buttons.forEach(b => b.addEventListener('click', () => vote(b.dataset.vote)));
+  stacked.addEventListener('change', () => {
+    if (!session) return;
+    labels();
+    showCase();
+  });
+  jump.addEventListener('change', () => move(jump.selectedIndex));
+  $('reviewPrev').addEventListener('click', () => move(session.index - 1));
+  $('reviewNext').addEventListener('click', () => move(session.index + 1));
+  note.addEventListener('input', () => {
+    session.rows[session.index].note = note.value;
+    edit();
+  });
+  $('reviewLanguage').addEventListener('click', () => {
+    toggleLanguage();
+    $('shareNotice').textContent = '';
+    previousTitle = document.title;
+    labels();
+    showCase();
+  });
+  $('reviewReveal').addEventListener('click', () => {
+    revealReview(session);
+    edit();
+    labels();
+    showCase(true);
+  });
+  function share(asSvg) {
+    if (!session?.revealed) return;
+    try {
+      const { svg, markdown } = reviewSummary(session, document.documentElement.lang);
+      if (asSvg) downloadText(svg, 'blind-summary.svg', 'image/svg+xml');
+      else downloadText(markdown, 'blind-summary.md', 'text/markdown');
+      // A summary cannot restore a review. Keep the full JSON save state separate.
+      $('shareNotice').textContent = t('shareDone');
+    } catch {
+      $('shareNotice').textContent = t('shareError');
+    }
+  }
+  $('shareSvg').addEventListener('click', () => share(true));
+  $('shareMarkdown').addEventListener('click', () => share(false));
+  $('reviewSave').addEventListener('click', async () => {
+    const current = session, at = revision, final = current.revealed;
+    try {
+      const data = await saveReview(current);
+      if (session !== current) return;
+      downloadText(data, 'prompt-race-' + (final ? 'results' : 'progress') + '.json', 'application/json');
+      if (revision === at) {
+        saved = at;
+        $('reviewNotice').textContent = t('exported');
+      }
+    } catch {
+      if (session === current) $('reviewNotice').textContent = t('blindExportFail');
+    }
+  });
+  $('reviewClose').addEventListener('click', finish);
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    finish();
+  });
+  window.addEventListener('beforeunload', event => {
+    if (session && revision !== saved) {
+      event.preventDefault();
+      event.returnValue = true;
+    }
+  });
+  dialog.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing ||
+        event.repeat || event.target === note || event.target === jump) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      move(session.index + (event.key === 'ArrowRight' ? 1 : -1));
+    } else if (/^[1-4]$/.test(event.key) && !session.revealed) {
+      event.preventDefault();
+      vote(reviewChoices[Number(event.key) - 1]);
+    }
+  });
+
+  function example() {
+    const runs = reviewExample.map((text, i) => parseRun(text, i ? 'Birch' : 'Alder', null, true));
+    start(newReview(...runs));
+  }
+  return { start, example };
+}
+
+const importLabels = {
+  openFiles: ['Compare JSONL', '对比 JSONL'],
+  cancel: ['Cancel', '取消'],
+  local: ['Local files · Exports include the full text.', '本地数据 · 下载文件包含全部原文。'],
+  saveHtml: ['Save HTML', '下载 HTML'], saveJson: ['Save JSON', '下载 JSON'],
+  reset: ['Restore original', '恢复原报告'],
+  format: ['Use one object per line, for example', '每行一个 JSON 对象，例如'],
+  privacy: ['Drop one file on each side or paste text. Files stay in this tab. Up to 5 MiB per input.',
+    '分别拖入文件或粘贴文本。数据只在此页面处理，每份输入最多 5 MiB。'],
+  before: ['A · Baseline', 'A · 基线组'], after: ['B · Candidate', 'B · 候选组'],
+  rulesTitle: ['Add optional checks', '添加用例规则（可选）'],
+  rulesLabel: ['Suite · JSON', '用例 · JSON'],
+  pick: ['Choose file', '选择文件'], example: ['Try example', '填入示例'],
+  clearFiles: ['Clear', '清空'], compareFiles: ['Compare →', '开始对比 →'],
+  plain: ['Match by ID and show exact text changes. Add a suite to test for regressions.',
+    '按 ID 对齐，逐字比较回答。添加用例规则后可检查回归。'],
+  checked: ['Use the suite to check for regressions and missing answers.',
+    '使用用例规则检查回归与缺失的回答。'],
+  reading: ['Reading…', '正在读取…'], fileFail: ['Cannot read this file as UTF-8.', '无法按 UTF-8 读取文件。'],
+  size: ['Use a file or text up to 5 MiB.', '文件或粘贴内容不能超过 5 MiB。'],
+  many: ['Drop one file in each box.', '每个输入框一次只放一个文件。'],
+  emptyFile: ['Supply at least one record.', '请至少提供一条记录。'],
+  limit: ['Use the CLI for more than 5,000 case IDs.', '超过 5,000 个用例 ID 时请使用命令行。'],
+  rows: ['records', '条记录'], row: ['record', '条记录'],
+  paste: ['Drop or paste JSONL', '拖入或粘贴 JSONL'],
+  changed: ['Changed', '有变化'], identical: ['Identical', '相同'],
+  present: ['Present', '有记录'], textTitle: ['Output changes', '回答变化'],
+  textMode: ['Text comparison', '文本对比'], sameText: ['Exact text match', '文本完全一致'],
+  reviewText: ['Review the two outputs. Add checks to score them.', '当前仅比较两份回答。如需判定对错，请添加用例规则。'],
+  changedOnly: ['Text differs. A change alone does not indicate a regression.', '回答文本有变化。仅凭差异无法判断是否回归。'],
+  noDetails: ['Highlighting is unavailable for this pair. Full outputs appear below.', '本组暂不支持逐词高亮，下方保留完整原文。'],
+  exported: ['Download requested. Review the text before sharing.', '已请求下载。分享前请核对文件中的原文。'],
+  exportFail: ['Could not prepare this report. Try a smaller input.', '无法生成报告，请尝试缩小输入。'],
+  compareFail: ['Could not compare these records. Check the input format.', '无法对比，请检查输入格式。'],
+  exampleLabel: ['Example', '示例']
+};
+
+function explainInput(message, chinese) {
+  if (!chinese) return message;
+  return message
+    .replace(/^Suite name/, '用例集名称').replace(/^Suite/, '用例集')
+    .replace(/^Case (\d+)/, '第 $1 条用例').replace(/, check (\d+)/, '，第 $1 条检查')
+    .replace(/^Supply at least one case$/, '请至少提供一条用例')
+    .replace(/^Total cost exceeds the supported numeric range$/, '费用总和超出可用数值范围')
+    .replace(/^(A|B) line (\d+)/, '$1 第 $2 行')
+    .replace(' must be valid JSON', ' 的 JSON 格式有误')
+    .replace(' must be an object', ' 必须是对象')
+    .replace(' contains an unknown field ', ' 出现未知字段 ')
+    .replace(' must be non-empty text on one line', ' 必须是非空单行字符串')
+    .replace(' must be text', ' 必须是字符串')
+    .replace(' must be a boolean', ' 必须是布尔值')
+    .replace(' has an unknown case id', ' 的 ID 不在用例集中')
+    .replace(' has a duplicate case id', ' 的 ID 重复')
+    .replace(' has a duplicate id', ' 的 ID 重复')
+    .replace(' must be a non-negative number', ' 必须是非负数')
+    .replace(' needs exactly one operation', ' 需要且只能有一个操作')
+    .replace(' needs a valid JSON Pointer', ' 需要有效的 JSON Pointer')
+    .replace(' needs an expected value in "is"', ' 的 is 字段缺少预期值')
+    .replace(' cannot use ', ' 不支持 ')
+    .replace(' requires a non-empty substring', ' 需要非空的子串')
+    .replace(' needs checks', ' 需要至少一个检查项')
+    .replace(' needs a prompt', ' 需要非空提示词');
+}
+
+function downloadText(data, filename, type) {
+  const url = URL.createObjectURL(new Blob([data], { type: type + ';charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+function installImporter({ $, t, current, display, restore, cleanPage, blindUI }) {
+  const dialog = $('importer');
+  const limit = 5 * 1024 * 1024;
+  const cards = Array.from(dialog.querySelectorAll('.file-card'));
+  const slots = cards.map(card => {
+    const key = card.dataset.slot;
+    return {
+      key, card, text: $(key), input: card.querySelector('input'), picker: card.querySelector('button'),
+      note: card.querySelector('.file-note'), name: '', generation: 0, busy: false, error: ''
+    };
+  });
+  let formError = null, blind = false, version = 0, loading = false;
+  function update() {
+    let hasText = false;
+    for (const slot of slots) {
+      const { key, text, name, busy, note, picker } = slot;
+      hasText ||= Boolean(text.value);
+      picker.setAttribute('aria-label', t(key === 'rules' ? 'rulesLabel' : key) + ' · ' + t('pick'));
+      text.placeholder = key === 'rules' ?
+        '{"name":"Test","cases":[{"id":"a","prompt":"Greet","checks":[{"contains":"Hello"}]}]}' : t('paste');
+      const count = key === 'rules' ? 0 : text.value.split('\n').filter(line => line.trim()).length;
+      const caption = count ? count + ' ' + t(count === 1 ? 'row' : 'rows') : '';
+      note.textContent = busy ? t('reading') : [name, caption].filter(Boolean).join(' · ');
+      if (slot.error) note.textContent = t(slot.error);
+      note.classList.toggle('bad', Boolean(slot.error));
+      text.setAttribute('aria-invalid', String(Boolean(slot.error || formError?.slot === slot)));
+    }
+    const busy = loading || slots.some(slot => slot.busy);
+    $('compareFiles').disabled = busy;
+    $('fillExample').hidden = blind || hasText || busy;
+    $('blindTools').hidden = !blind;
+    $('playBlind').disabled = $('restoreBlind').disabled = busy;
+    $('compareFiles').textContent = t(blind ? 'startBlind' : 'compareFiles');
+    $('importTitle').textContent = t(blind ? 'blind' : 'openFiles');
+    $('strategy').textContent = t(blind ? 'blindStrategy' : $('rules').value.trim() ? 'checked' : 'plain');
+    $('importError').textContent = loading ? t('reading') : formError ? formError.message : '';
+  }
+
+  function cancelRestore() {
+    version++;
+    loading = false;
+  }
+
+  function resetSlot(slot, value = '') {
+    slot.generation++;
+    slot.text.value = value;
+    slot.input.value = '';
+    slot.error = slot.name = '';
+    slot.busy = false;
+    formError = null;
+  }
+
+  function clear() {
+    cancelRestore();
+    slots.forEach(slot => resetSlot(slot));
+    $('rulesPanel').open = false;
+    update();
+  }
+
+  function flag(slot, message, line) {
+    if (slot.key === 'rules') $('rulesPanel').open = true;
+    formError = { slot, message };
+    update();
+    slot.text.focus();
+    if (line) {
+      const lines = slot.text.value.split('\n');
+      const start = lines.slice(0, line - 1).reduce((acc, item) => acc + item.length + 1, 0);
+      slot.text.setSelectionRange(start, start + lines[line - 1].length);
+    }
+  }
+
+  async function read(slot, files) {
+    if (!files.length) return;
+    cancelRestore();
+    const file = files[0];
+    const generation = ++slot.generation;
+    formError = null;
+    slot.busy = true;
+    slot.error = '';
+    update();
+    try {
+      if (files.length !== 1) throw Error('many');
+      if (file.size > limit) throw Error('size');
+      const source = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer());
+      if (slot.generation !== generation) return;
+      if (!source.trim()) throw Error('emptyFile');
+      slot.text.value = source;
+      slot.name = file.name;
+    } catch (error) {
+      if (slot.generation !== generation) return;
+      slot.error = ['many', 'size', 'emptyFile'].includes(error.message) ? error.message : 'fileFail';
+    } finally {
+      if (slot.generation === generation) {
+        slot.busy = false;
+        update();
+      }
+    }
+  }
+
+  for (const slot of slots) {
+    slot.text.setAttribute('aria-describedby', 'importError ' + slot.key + 'Note');
+    slot.note.id = slot.key + 'Note';
+    slot.picker.addEventListener('click', () => slot.input.click());
+    slot.input.addEventListener('change', () => {
+      read(slot, [...slot.input.files]);
+      slot.input.value = '';
+    });
+    slot.text.addEventListener('input', () => {
+      cancelRestore();
+      slot.generation++;
+      slot.busy = false;
+      slot.name = slot.error = '';
+      formError = null;
+      update();
+    });
+    slot.card.addEventListener('dragover', e => {
+      if (!e.dataTransfer.types.includes('Files')) return;
+      e.preventDefault();
+      slot.card.classList.add('drag');
+    });
+    slot.card.addEventListener('dragleave', () => slot.card.classList.remove('drag'));
+    slot.card.addEventListener('drop', e => {
+      if (!e.dataTransfer.files.length) return;
+      e.preventDefault();
+      slot.card.classList.remove('drag');
+      read(slot, [...e.dataTransfer.files]);
+    });
+  }
+
+  function compare() {
+    if (loading || slots.some(slot => slot.busy)) return;
+    let active = slots[0];
+    try {
+      for (const slot of slots) {
+        active = slot;
+        const value = slot.text.value;
+        if (slot.error) return flag(slot, t(slot.error));
+        if (slot.key !== 'rules' && !value.trim()) return flag(slot, t('emptyFile'));
+        if (value.length > limit || new Blob([value]).size > limit) return flag(slot, t('size'));
+      }
+      active = slots[2];
+      const suite = active.text.value.trim() ? parseSuite(active.text.value) : null;
+      if (suite?.cases.length > 5000) return flag(active, t(blind ? 'blindLimit' : 'limit'));
+      const inputs = slots.slice(0, 2).map((slot, i) => {
+        active = slot;
+        const parsed = parseRun(slot.text.value, i ? 'B' : 'A', suite, blind);
+        const stem = slot.name.replace(/\.[^.]*$/, '').replace(/[\u0000-\u001f\u007f]/g, '').trim();
+        parsed.name = stem || (i ? 'B' : 'A');
+        return parsed;
+      });
+      if (inputs[0].name === inputs[1].name) {
+        inputs.forEach((run, i) => { run.name = (i ? 'B · ' : 'A · ') + run.name; });
+      }
+      const ids = new Set([...inputs[0].byId.keys(), ...inputs[1].byId.keys()]);
+      if (ids.size > 5000) return flag(active, t(blind ? 'blindLimit' : 'limit'));
+      if (blind) {
+        const session = newReview(...inputs, suite);
+        dialog.close();
+        blindUI.start(session);
+        return;
+      }
+      const result = suite ? { ...evaluate(suite, inputs), demo: false } : compareText(...inputs);
+      display(result);
+      dialog.close();
+      $('suite').focus({ preventScroll: true });
+    } catch (error) {
+      if (['differentPrompt', 'unpairedReview'].includes(error.message)) return flag(active, t(error.message));
+      const message = error instanceof RangeError ? t('compareFail') :
+        explainInput(error.message, document.documentElement.lang === 'zh');
+      flag(active, message, Number(error.message.match(/^[AB] line (\d+)/)?.[1]));
+    }
+  }
+
+  function save(html) {
+    try {
+      const payload = JSON.stringify(current());
+      let data = payload + '\n';
+      if (html) {
+        // Always copy the pristine shell. Never include the editor, prior data, or a live DOM snapshot.
+        const root = cleanPage.cloneNode(true);
+        root.lang = document.documentElement.lang;
+        root.querySelector('#data').textContent = payload.replace(/</g, '\\u003c');
+        data = '<!doctype html>\n' + root.outerHTML + '\n';
+      }
+      const type = html ? 'text/html' : 'application/json';
+      downloadText(data, 'prompt-race.' + (html ? 'html' : 'json'), type);
+      $('saveNote').textContent = t('exported');
+    } catch {
+      $('saveNote').textContent = t('exportFail');
+    }
+  }
+
+  function openEditor(useBlind) {
+    cancelRestore();
+    blind = useBlind;
+    formError = null;
+    update();
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+  $('openFiles').addEventListener('click', () => openEditor(false));
+  $('openBlind').addEventListener('click', () => openEditor(true));
+  $('playBlind').addEventListener('click', () => {
+    dialog.close();
+    blindUI.example();
+  });
+  $('restoreBlind').addEventListener('click', () => $('reviewFile').click());
+  $('reviewFile').addEventListener('change', async event => {
+    const [file] = event.target.files;
+    event.target.value = '';
+    if (!file || !blind || !dialog.open) return;
+    const request = ++version;
+    loading = true;
+    formError = null;
+    update();
+    try {
+      if (file.size > 48 * 1024 * 1024) throw Error('badReview');
+      const text = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer());
+      const session = await loadReview(text);
+      if (request !== version || !dialog.open) return;
+      dialog.close();
+      blindUI.start(session);
+    } catch {
+      if (request === version) formError = { message: t('badReview') };
+    } finally {
+      if (request === version) {
+        loading = false;
+        update();
+      }
+    }
+  });
+  $('closeFiles').addEventListener('click', () => dialog.close());
+  $('clearFiles').addEventListener('click', () => {
+    clear();
+    $('before').focus();
+  });
+  $('fillExample').addEventListener('click', () => {
+    const sample = output => JSON.stringify({ id: 'returns', output }) + '\n' +
+      JSON.stringify({ id: 'café', output: 'Café ☕' });
+    resetSlot(slots[0], sample('Return within 30 days.'));
+    resetSlot(slots[1], sample('Return within 14 days.'));
+    slots[0].name = t('exampleLabel') + ' A';
+    slots[1].name = t('exampleLabel') + ' B';
+    update();
+    $('compareFiles').focus();
+  });
+  $('compareFiles').addEventListener('click', compare);
+  dialog.addEventListener('keydown', e => {
+    if (!e.isComposing && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault();
+      compare();
+    }
+  });
+  $('resetReport').addEventListener('click', () => {
+    clear();
+    restore();
+  });
+  $('saveHtml').addEventListener('click', () => save(true));
+  $('saveJson').addEventListener('click', () => save(false));
+  return update;
+}
+
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const original = JSON.parse($('data').textContent);
+  const cleanPage = document.documentElement.cloneNode(true);
+  cleanPage.querySelector('#data').textContent = '';
+  cleanPage.querySelectorAll('[data-check-lab]').forEach(node => node.remove());
+  let report, suite, runs, comparisons, gate, demo, baseline, textMode;
+  const dictionary = {
+    ...importLabels,
+    ...blindLabels,
+    edition: ['Offline evaluation', '离线评测'], sample: ['Synthetic demo', '模拟数据'],
+    compare: ['Compare against', '选择候选组'], run: ['Run', '运行组'], score: ['Passed', '通过'],
+    p95: ['p95 latency', 'p95 时延'], cost: ['Cost · USD', '费用 · 美元'],
+    review: ['Case review', '逐题审阅'], regression: ['Regressed', '回归'], improved: ['Improved', '改善'],
+    missing: ['Missing', '缺失'], passed: ['Both pass', '均通过'], failed: ['Still failing', '仍失败'],
+    all: ['All cases', '所有用例'], search: ['Find a case', '搜索用例'], filter: ['Filter cases', '筛选用例'],
+    candidates: ['candidates', '个候选组'], cases: ['cases', '条用例'], baseline: ['base', '基线'],
+    empty: ['No matches. Try another filter or search.', '没有匹配的结果，请调整筛选条件或搜索词。'],
+    previous: ['Previous case', '上一题'], next: ['Next case', '下一题'],
+    contains: ['Contains', '包含'], excludes: ['Excludes', '不含'], equals: ['Equals', '等于'],
+    ignore: ['ignore case', '忽略大小写'], checks: ['Checks', '检查项'], actual: ['Got', '实际'],
+    info: ['Report only', '仅报告'], pass: ['Gate passed', '检查通过'], block: ['Gate blocked', '检查未通过'],
+    absent: ['Path absent', '路径缺失'], invalidJson: ['Invalid JSON', 'JSON 无效'],
+    spaces: ['Show changed whitespace', '标出变化的空白字符'],
+    marks: ['SP space · TAB tab · LF line feed · CR carriage return', 'SP 空格 · TAB 制表符 · LF 换行 · CR 回车'],
+    unavailable: ['No saved answer', '没有保存的回答'], blank: ['Empty string', '空字符串'],
+    coverage: ['A dash means no data. Fractions below metrics show partial coverage.', '横线表示没有数据，指标下方的分数表示部分用例有记录。'],
+    focus: ['Inspect', '查看'], ok: ['Pass', '通过'], fail: ['Fail', '失败'], root: ['Root', '根节点'],
+    unchanged: ['Showing', '显示'], compared: ['Selected candidate', '当前候选组'],
+    single: ['candidate', '个候选组'], oneCase: ['case', '条用例']
+  };
+  const requested = new URLSearchParams(location.search).get('lang');
+  let chinese = ['en','zh'].includes(requested) ? requested === 'zh' : document.documentElement.lang === 'zh';
+  let showWhitespace = true;
+  let choice = 0;
+  let selected = 0;
+  let active = [];
+  let ruleText = [];
+  const t = key => dictionary[key][chinese ? 1 : 0];
+  const el = (tag, content, cls) => {
+    const element = document.createElement(tag);
+    if (content !== undefined) element.textContent = content;
+    if (cls) element.className = cls;
+    return element;
+  };
+  const btn = (label, title, listener, style) => {
+    const b = el('button', label, style);
+    b.type = 'button';
+    b.title = title;
+    b.setAttribute('aria-label', title);
+    b.addEventListener('click', listener);
+    return b;
+  };
+  const pad = i => String(i + 1).padStart(2, '0');
+  const normalize = value => value.normalize('NFC').toLowerCase();
+  const money = value => '$' + value;
+  let groups;
+
+  function translate() {
+    document.documentElement.lang = chinese ? 'zh' : 'en';
+    document.querySelectorAll('[data-i18n]').forEach(n => { n.textContent = t(n.dataset.i18n); });
+    $('language').textContent = chinese ? 'English' : '中文';
+    $('sample').hidden = !demo;
+    $('projectLink').hidden = !demo;
+    const title = checkLab?.render(report) || (textMode ? t('textTitle') : suite.name);
+    document.title = title + ' · Prompt Race';
+    $('suite').textContent = title;
+    $('score').textContent = t(textMode ? 'present' : 'score');
+    $('kicker').textContent = suite.cases.length + ' ' + t(suite.cases.length === 1 ? 'oneCase' : 'cases') + '  /  ' +
+      comparisons.length + ' ' + t(comparisons.length === 1 ? 'single' : 'candidates');
+    $('find').placeholder = t('search');
+    $('find').setAttribute('aria-label', t('search'));
+    $('find').title = textMode ? t('search') : (chinese ?
+      '搜索用例、提示词、回答或规则，例如 /minutes' :
+      'Search cases, prompts, answers or checks such as /minutes');
+    $('filter').setAttribute('aria-label', t('filter'));
+    $('list').setAttribute('aria-label', t('review'));
+    $('coverage').textContent = t('coverage');
+    $('gate').textContent = textMode ? t('textMode') : t('compared') + '  ·  --fail-on ' + gate;
+    updateImport();
+    const filter = $('filter').value || 'all';
+    $('filter').replaceChildren(...['all', ...groups].map(key => new Option(t(key), key)));
+    $('filter').value = filter;
+    refresh();
+  }
+
+  function metric(value, count, format) {
+    const cell = el('td', value === null ? '—' : format(value));
+    if (count > 0 && count !== suite.cases.length) cell.append(el('small', count + '/' + suite.cases.length));
+    return cell;
+  }
+
+  function drawSummary() {
+    const comp = comparisons[choice];
+    const candidate = runs[choice + 1];
+    const decision = gate === 'none' ? 'info' : comp.blocked ? 'block' : 'pass';
+    $('decision').className = 'micro ' + decision;
+    $('decision').textContent = t(textMode ? 'textMode' : decision);
+    const rows = [baseline, candidate].map(({ summary: s, name }, index) => {
+      const row = el('tr');
+      const run = el('td');
+      run.append(el('span', '', 'run-mark'), name);
+      if (!index) run.append(el('small', t('baseline')));
+      row.append(run, el('td', (textMode ? s.present : s.passed) + ' / ' + suite.cases.length),
+        metric(s.p95Ms, s.latencyCount, v => v + ' ms'), metric(s.costUsd, s.costCount, money));
+      return row;
+    });
+    $('stats').replaceChildren(...rows);
+    $('legend').replaceChildren(...groups.filter(key => comp.counts[key])
+      .map(key => el('span', comp.counts[key] + ' ' + t(key), key)));
+    const track = $('track');
+    track.replaceChildren();
+    track.hidden = suite.cases.length > 40;
+    if (track.hidden) return;
+    comp.states.forEach((state, i) => {
+      const title = t('focus') + ' ' + suite.cases[i].id + ' · ' + t(state);
+      const tab = btn(suite.cases.length > 12 ? '' : pad(i), title, () => {
+        $('filter').value = 'all';
+        $('find').value = '';
+        selected = i;
+        updateCases();
+        focusDetail();
+      }, state);
+      tab.dataset.index = i;
+      track.append(tab);
+    });
+  }
+
+  function focusDetail() {
+    const heading = $('detail').querySelector('h3');
+    if (!heading) return;
+    heading.focus({ preventScroll: true });
+    if (window.innerWidth < 961 || heading.getBoundingClientRect().bottom > innerHeight - 140) {
+      $('detail').scrollIntoView({ block: 'start' });
+    }
+  }
+
+  function updateCases() {
+    const { states } = comparisons[choice];
+    const filter = $('filter').value;
+    const term = normalize($('find').value.trim());
+    active = [];
+    const list = document.createDocumentFragment();
+    suite.cases.forEach(({ id, prompt }, i) => {
+      const state = states[i];
+      if (filter !== 'all' && state !== filter) return;
+      if (term && !ruleText[i].some(value => value.includes(term)) &&
+        ![id, prompt, baseline.rows[i].output, runs[choice + 1].rows[i].output]
+          .some(text => text && normalize(text).includes(term))) return;
+      active.push(i);
+      const b = el('button', undefined, 'row ' + state);
+      b.type = 'button';
+      b.dataset.index = i;
+      b.append(el('i', pad(i)), el('b', id), el('span', t(state)));
+      b.addEventListener('click', () => {
+        selected = i;
+        drawCase();
+        if (window.innerWidth < 961) focusDetail();
+      });
+      list.append(b);
+    });
+    $('visible').textContent = t('unchanged') + ' ' + active.length + ' / ' + suite.cases.length;
+    if (!active.includes(selected)) selected = active[0] ?? -1;
+    $('list').replaceChildren(list);
+    drawCase();
+  }
+
+  // A generated label makes changed whitespace visible without replacing the text.
+  const invisible = /^[\s\u200B-\u200D\u2060]+$/u;
+  const names = { ' ': 'SP', '\t': 'TAB', '\r': 'CR', '\n': 'LF', '\u00A0': 'NBSP' };
+  function markChange(value) {
+    const mark = el('mark', value);
+    if (!invisible.test(value)) return mark;
+    const tags = [];
+    for (const match of value.matchAll(/(.)\1*/gsu)) {
+      const char = match[1];
+      const tag = names[char] || 'U+' + char.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
+      const count = match[0].length / char.length;
+      tags.push(tag + (count > 1 ? ' × ' + count : ''));
+    }
+    mark.dataset.space = tags.join(' ');
+    return mark;
+  }
+  // A long common prefix can put even a one-character edit above the LCS limit.
+  function whitespaceFallback(left, right) {
+    let start = 0, a = left.length, b = right.length;
+    while (start < a && start < b && left[start] === right[start]) start++;
+    while (a > start && b > start && left[a - 1] === right[b - 1]) { a--; b--; }
+    const change = (value, end) => {
+      const edit = value.slice(start, end);
+      if (!edit || edit.length > 16000 || !invisible.test(edit)) return [value];
+      return [value.slice(0, start), markChange(edit), value.slice(end)];
+    };
+    return [change(left, a), change(right, b)];
+  }
+
+  // Align words by their longest common subsequence. Bound memory on long responses.
+  function diff(left, right) {
+    if (left === null || right === null || left === right) return [[left], [right]];
+    const segments = text => Array.from(new Intl.Segmenter('en', { granularity: 'word' }).segment(text), s => s.segment);
+    if (!left || !right || !Intl.Segmenter || left.length + right.length > 16000) return whitespaceFallback(left, right);
+    const a = segments(left);
+    const b = segments(right);
+    if (a.length * b.length > 450000) return whitespaceFallback(left, right);
+    const grid = Array.from({ length: a.length + 1 }, () => new Uint16Array(b.length + 1));
+    for (let i = a.length - 1; i >= 0; i--) {
+      for (let j = b.length - 1; j >= 0; j--) {
+        grid[i][j] = a[i] === b[j] ? 1 + grid[i + 1][j + 1] : Math.max(grid[i + 1][j], grid[i][j + 1]);
+      }
+    }
+    const old = [];
+    const fresh = [];
+    let i = 0, j = 0;
+    while (i < a.length || j < b.length) {
+      if (a[i] === b[j]) {
+        old.push(a[i++]);
+        fresh.push(b[j++]);
+      } else if (j === b.length || (i < a.length && grid[i + 1][j] >= grid[i][j + 1])) {
+        old.push(markChange(a[i++]));
+      } else {
+        fresh.push(markChange(b[j++]));
+      }
+    }
+    return [old, fresh];
+  }
+
+  function answer(run, content) {
+    const row = run.rows[selected];
+    const card = el('section', undefined, 'answer');
+    const head = el('div', undefined, 'pair-head');
+    const metrics = [];
+    if (row.latencyMs !== undefined) metrics.push(row.latencyMs + ' ms');
+    if (row.costUsd !== undefined) metrics.push(money(row.costUsd));
+    head.append(el('b', run.name));
+    if (row.output === null) head.append(el('strong', t('missing'), 'bad'));
+    else if (!textMode) head.append(el('strong', row.pass ? '✓ ' + t('ok') : '× ' + t('fail'), row.pass ? 'ok' : 'bad'));
+    const body = el('p');
+    body.dir = 'auto';
+    if (!row.output) body.append(el('em', row.output === null ? t('unavailable') : t('blank')));
+    else body.append(...content);
+    card.append(head, body);
+    if (metrics.length) card.append(el('div', metrics.join('  ·  '), 'footline'));
+    return card;
+  }
+
+  function ruleValue(rule) {
+    return rule.pointer + ' = ' + JSON.stringify(rule.is);
+  }
+
+  function searchableCheck(rule) {
+    if ('pointer' in rule) return normalize(ruleValue(rule));
+    return normalize(rule.equals ?? rule.contains ?? rule.excludes);
+  }
+
+  function describe(rule) {
+    const node = el('code');
+    if ('pointer' in rule) node.textContent = (rule.pointer ? '' : t('root')) + ruleValue(rule);
+    else {
+      const kind = ['equals', 'contains', 'excludes'].find(k => k in rule);
+      node.append(el('b', t(kind)), JSON.stringify(rule[kind]));
+      if (rule.ignoreCase) node.append(el('small', t('ignore')));
+    }
+    return node;
+  }
+
+  function result(check) {
+    const node = el('div', check.pass ? '✓ ' + t('ok') : '× ' + t('fail'), check.pass ? 'ok' : 'bad');
+    if (check.error) node.append(el('small', t(check.error)));
+    if (!check.pass && Object.hasOwn(check, 'actual')) node.append(el('small', t('actual') + ' ' + JSON.stringify(check.actual)));
+    return node;
+  }
+
+  function drawCase(focus = '') {
+    document.querySelectorAll('[data-index]').forEach(n => {
+      n.setAttribute('aria-current', String(Number(n.dataset.index) === selected));
+    });
+    const container = $('detail');
+    container.replaceChildren();
+    if (selected === -1) {
+      container.append(el('p', t('empty'), 'empty'));
+      return;
+    }
+    const state = comparisons[choice].states[selected];
+    const item = suite.cases[selected];
+    const candidate = runs[choice + 1];
+    const head = el('div', undefined, 'case-head');
+    const title = el('h3', item.id);
+    title.tabIndex = -1;
+    head.append(title, el('span', t(state), 'status ' + state));
+    const controls = el('div', undefined, 'controls');
+    for (const [dir, offset, arrow] of [['previous', -1, '←'], ['next', 1, '→']]) {
+      const target = active[active.indexOf(selected) + offset];
+      const b = btn(arrow, t(dir), () => {
+        selected = target;
+        drawCase(dir);
+        const row = $('list').querySelector('[aria-current="true"]');
+        if (row) {
+          const list = $('list');
+          const offset = row.getBoundingClientRect().top - list.getBoundingClientRect().top;
+          if (offset < 0 || offset + row.offsetHeight > list.clientHeight) list.scrollTop += offset;
+        }
+      });
+      b.id = dir;
+      b.disabled = target === undefined;
+      controls.append(b);
+    }
+    head.append(controls);
+    const prompt = el('p', item.prompt, 'prompt');
+    prompt.dir = 'auto';
+    const pair = el('div', undefined, 'pair');
+    const [before, after] = diff(baseline.rows[selected].output, candidate.rows[selected].output);
+    pair.append(answer(baseline, before), answer(candidate, after));
+    const left = baseline.rows[selected].output;
+    const right = candidate.rows[selected].output;
+    const unmarked = left && right && left !== right && !pair.querySelector('mark');
+    if (textMode) prompt.textContent = t(state === 'identical' ? 'sameText' :
+      state === 'changed' ? 'changedOnly' : 'reviewText');
+    if (unmarked) prompt.append(' ', el('em', t('noDetails')));
+    const headers = el('div', undefined, 'rule-grid cap');
+    headers.append(el('span', t('checks')), el('span', baseline.name), el('span', candidate.name));
+    container.append(head, prompt);
+    if (pair.querySelector('[data-space]')) {
+      const note = el('div', undefined, 'whitespace');
+      const toggle = el('button', t('spaces'));
+      toggle.type = 'button';
+      const refreshMarks = () => {
+        pair.classList.toggle('reveal-spaces', showWhitespace);
+        toggle.setAttribute('aria-pressed', String(showWhitespace));
+        for (const mark of pair.querySelectorAll('[data-space]')) {
+          if (showWhitespace) mark.setAttribute('aria-label', mark.dataset.space);
+          else mark.removeAttribute('aria-label');
+        }
+      };
+      toggle.addEventListener('click', () => {
+        showWhitespace = !showWhitespace;
+        refreshMarks();
+      });
+      refreshMarks();
+      note.append(toggle, el('span', t('marks')));
+      container.append(note);
+    }
+    container.append(pair);
+    if (!textMode) container.append(headers);
+    item.checks.forEach((rule, j) => {
+      const row = el('div', undefined, 'rule-grid');
+      row.append(describe(rule), result(baseline.rows[selected].checks[j]), result(candidate.rows[selected].checks[j]));
+      container.append(row);
+    });
+    if (focus) ($(focus).disabled ? title : $(focus)).focus({ preventScroll: true });
+  }
+
+  function refresh() {
+    drawSummary();
+    updateCases();
+  }
+
+  function display(next, initial = false) {
+    report = next;
+    ({ suite, runs, comparisons, gate, demo } = report);
+    baseline = runs[0];
+    textMode = report.mode === 'text';
+    groups = textMode ? ['changed', 'missing', 'identical'] :
+      ['regression', 'improved', 'missing', 'failed', 'passed'];
+    choice = 0;
+    const checking = checkLab?.report === next;
+    ruleText = suite.cases.map(item => item.checks.map(searchableCheck));
+    if (!checking) {
+      const firstRegression = demo || textMode ? -1 : comparisons[choice].states.indexOf('regression');
+      selected = Math.max(0, firstRegression);
+    } else if (selected < 0) selected = 0;
+    $('run').replaceChildren(...comparisons.map(({ name }, i) => new Option(name, String(i))));
+    $('run').disabled = comparisons.length < 2;
+    $('filter').replaceChildren();
+    $('find').value = '';
+    $('session').hidden = next === original || checking;
+    $('saveNote').textContent = '';
+    translate();
+    if (!initial) {
+      $('suite').focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+  }
+
+  const blindUI = installBlind({ $, el, t, toggleLanguage });
+  const updateImport = installImporter({ $, t, current: () => report, display, blindUI,
+    restore: () => display(original), cleanPage });
+  $('run').addEventListener('change', () => {
+    choice = Number($('run').value);
+    refresh();
+  });
+  function toggleLanguage() {
+    chinese = !chinese;
+    translate();
+  }
+  $('language').addEventListener('click', toggleLanguage);
+  $('filter').addEventListener('change', updateCases);
+  $('find').addEventListener('input', updateCases);
+  function openLinkedExample() {
+    if (!demo || document.querySelector('dialog[open]')) return;
+    if (!['#blind', '#blind-zh'].includes(location.hash)) return;
+    if (location.hash === '#blind-zh' && !chinese) toggleLanguage();
+    blindUI.example();
+  }
+  let checkLab;
+  if (original.demo && $('checkLab') && ['#checks', '#checks-zh'].includes(location.hash)) {
+    chinese = location.hash === '#checks-zh';
+    checkLab = installCheckLab({ $, el, t, display, restore: () => display(original),
+      inspect: i => $('track').children[i].click() });
+    checkLab.run();
+  } else display(original, true);
+  window.addEventListener('hashchange', openLinkedExample);
+  openLinkedExample();
+})();
+</script>
+</body>
+</html>
