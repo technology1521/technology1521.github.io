@@ -16,7 +16,23 @@ export const commits=JSON.parse(read('fixture.json'))
 export const results=JSON.parse(read('result.json'))
 const inputs={author:read('author.txt'),committer:read('committer.txt'),plain:read('no-merges.txt')}
 
-export function calendarPage({lang,index,tool,link,open,next,save}) {
+export const yearFilm={
+  id:'git-year', name:'Commit Vinyl', portrait:true, music:true, duration:36,
+  scenes:[
+    [0.0, "Why did four commits in 2025 turn into zero in the same Git history?", "2025 年的提交，怎么从 4 次变成了 0 次？"],
+    [3.6, "Let’s run Git on five fictional commits.", "用这五条虚构记录，在 Git 里实际跑一遍。"],
+    [7.2, "Use each author’s local date. B, C, D and E all fall in 2025.", "先按作者当地日期算，B、C、D、E 都在 2025 年。"],
+    [10.8, "B was written at 00:01 on Jan 1, UTC+8. Subtract eight hours to get UTC.", "东八区元旦零点零一分，换成 UTC，要往回拨八小时。"],
+    [14.4, "In UTC it was still 16:01 on December 31 of the previous year.", "按 UTC 算，还是上一年 12 月 31 日下午四点零一分。"],
+    [18.0, "B, C and D move back to 2024. Only E remains in 2025.", "B、C、D 都算到 2024 年了。2025 年只剩 E。"],
+    [21.6, "E joins two branches. Add --no-merges to skip merge commits.", "E 合并了两条分支。加上 --no-merges，排除合并。"],
+    [25.2, "Count again in UTC without E. Now 2025 has zero commits.", "排除 E 再数一遍，2025 年就剩 0 次了。"],
+    [28.8, "All five commits are still there. Only the time zone and filter changed.", "五条提交一条没丢。变的是时区和筛选条件。"],
+    [32.4, "Scan for the sample data and commands to try it yourself.", "想试试？扫码就能拿到样例和复现命令。"]
+  ]
+}
+
+export function calendarPage({lang,index,tool,link,open,next,save,film}) {
   const i=Number(lang==='zh')
   const t=(a,b)=>i?b:a
   const file=(f,label)=>`<a href="${link(dir+f)}">${label}</a>`
@@ -74,6 +90,17 @@ export function calendarPage({lang,index,tool,link,open,next,save}) {
     </table>
     <p>${t('Each letter names one commit. The Git commands choose the timestamps and filter out merges when requested. The display groups those timestamps into years. A line like <code>2025-01-01</code> has lost its time and offset. All four January dates stay in 2025 if you paste dates alone.',
       '每个字母代表一次提交。Git 命令负责选取时间字段和筛掉合并记录，页面再按年份分组。只留下 <code>2025-01-01</code> 这样的日期，时间和时区就丢了。把日期单独贴进去，切到 UTC 后仍有 4 条归在 2025 年。')}</p>
+    <h2 id="film">${t('Watch the clock go back eight hours','36 秒看懂这八小时')}</h2>
+    <div class="edge-film">
+      ${film}
+      <div class="edge-copy">
+        <p>${t('Watch the same five commits move between years. The animation has Chinese labels and English subtitles.','短片里每一个圆点都是上表里的一条提交。试着先猜一猜，最后留在右边的是哪一个？')}</p>
+        <p><a href="#t=9.6">0:09.6</a> ${t('Start with the four January dates. Look for the orange dot, E.','先看一月的四条记录，记住橙色的 E。')}</p>
+        <p><a href="#t=12.6">0:12.6</a> ${t('Follow B as the hour hand moves from January back into December.','跟着 B 看时针往回走，从一月退回十二月。')}</p>
+        <p><a href="#t=20.6">0:20.6</a> ${t('Switch to UTC. B, C and D cross the line together.','切到 UTC，B、C、D 一起到了左边。')}</p>
+        <p><a href="#t=27.8">0:27.8</a> ${t('Skip the merge. E disappears from the count. The repository still holds all five commits.','排除合并，右边的 E 也不计入统计。仓库里的五条记录都还在。')}</p>
+      </div>
+    </div>
     <h2>${t('Try these five timestamps','复制这五行，自己试一次')}</h2>
     ${codeBlock(t('Author time · git log --format=%aI','作者时间 · git log --format=%aI'),inputs.author)}
     <p>${t('Paste the five lines into Commit Vinyl, select 2025 and turn on <strong>Group by UTC</strong>. Now try the four lines without the merge. In v1.3.0 a year with zero records disappears from the menu.',

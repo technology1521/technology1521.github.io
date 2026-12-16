@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.600
+Why did four commits in 2025 turn into zero in the same Git history?
+
+00:00:03.600 --> 00:00:07.200
+Let’s run Git on five fictional commits.
+
+00:00:07.200 --> 00:00:10.800
+Use each author’s local date. B, C, D and E all fall in 2025.
+
+00:00:10.800 --> 00:00:14.400
+B was written at 00:01 on Jan 1, UTC+8. Subtract eight hours to get UTC.
+
+00:00:14.400 --> 00:00:18.000
+In UTC it was still 16:01 on December 31 of the previous year.
+
+00:00:18.000 --> 00:00:21.600
+B, C and D move back to 2024. Only E remains in 2025.
+
+00:00:21.600 --> 00:00:25.200
+E joins two branches. Add --no-merges to skip merge commits.
+
+00:00:25.200 --> 00:00:28.800
+Count again in UTC without E. Now 2025 has zero commits.
+
+00:00:28.800 --> 00:00:32.400
+All five commits are still there. Only the time zone and filter changed.
+
+00:00:32.400 --> 00:00:36.000
+Scan for the sample data and commands to try it yourself.

@@ -7,7 +7,7 @@ import { labs, guides } from './labs.mjs'
 import { short, stops } from './short.mjs'
 import { report, rows } from './report.mjs'
 import { mask, fieldFilm, ink, full, gap } from './mask.mjs'
-import { calendar, commits, results } from './calendar.mjs'
+import { calendar, commits, results, yearFilm } from './calendar.mjs'
 import { createHash } from 'node:crypto'
 const page=path=>readFileSync(new URL('./'+path,import.meta.url),'utf8')
 const siteMap=[...page('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
@@ -130,7 +130,7 @@ test('the first stroke appears five columns in and both saved PNGs match the aud
 })
 test('captions cover each walkthrough continuously in both languages',()=>{
   const ms=s=>s.split(':').reduce((total,n)=>total*60+Number(n),0)
-  for(const lab of [...labs,short,fieldFilm])for(const lang of ['en','zh']){
+  for(const lab of [...labs,short,fieldFilm,yearFilm])for(const lang of ['en','zh']){
     const blocks=page('captions/'+(lab.clip||lab.id)+'.'+lang+'.vtt').trim().split('\n\n')
     assert.equal(blocks.shift(),'WEBVTT')
     let time=0

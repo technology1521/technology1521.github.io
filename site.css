@@ -204,14 +204,14 @@ summary:hover,.jump[open] summary{color:var(--deep)}
 .mask-table :is(td,th):not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
 .edge-film{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:34px;margin-top:25px}
 .edge-film video{aspect-ratio:9/16}
-.edge-film .row{justify-content:flex-start;gap:0 14px}
+.edge-film .clip .row{justify-content:flex-start;gap:7px 15px}
 .edge-film .row>span{flex-basis:100%}
 .edge-copy p:first-child{margin-top:0}
 .edge-film .transcript button{display:grid;grid-template-columns:80px 1fr}
 @media(max-width:670px){
   .edge-film{display:flex;flex-direction:column;gap:12px}
   .edge-film video{max-width:min(100%,320px,38svh);margin:auto}
-  .edge-film .row{justify-content:center;text-align:center}
+  .edge-film .clip .row{justify-content:center;text-align:center}
   .edge-film .transcript{margin-bottom:0}
   .mask-exports{grid-template-columns:1fr;gap:10px}
   .mask-presets button{flex:1;padding:3px 4px;font-size:13px}

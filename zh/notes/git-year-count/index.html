@@ -82,6 +82,25 @@
       <tbody><tr><th scope="row">作者日期</th><td>1 · A</td><td>4 · B C D E</td></tr><tr><th scope="row">作者 · UTC</th><td>4 · A B C D</td><td>1 · E</td></tr><tr><th scope="row">作者 · UTC，排除合并</th><td>4 · A B C D</td><td>0</td></tr><tr><th scope="row">作者日期，排除合并</th><td>1 · A</td><td>3 · B C D</td></tr><tr><th scope="row">提交者 · UTC</th><td>3 · A B D</td><td>2 · C E</td></tr></tbody>
     </table>
     <p>每个字母代表一次提交。Git 命令负责选取时间字段和筛掉合并记录，页面再按年份分组。只留下 <code>2025-01-01</code> 这样的日期，时间和时区就丢了。把日期单独贴进去，切到 UTC 后仍有 4 条归在 2025 年。</p>
+    <h2 id="film">36 秒看懂这八小时</h2>
+    <div class="edge-film">
+      <div class="clip">
+      <video width="1080" height="1920" preload="none" controls playsinline data-end="36" poster="../../../art/git-year.webp" src="../../../video/git-year.mp4" aria-label="Commit Vinyl 操作演示"></video>
+      <div class="row"><span>36 秒 · 配乐和音效 · 无人声</span>
+        <button type="button" class="copy-time" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M10 6l1.8-1.8a5.65 5.65 0 0 1 8 8L16 16a5.65 5.65 0 0 1-8 0M14 18l-1.8 1.8a5.65 5.65 0 0 1-8-8L8 8a5.65 5.65 0 0 1 8 0"/></svg><span>复制案例链接</span></button>
+        <a href="../../../captions/git-year.zh.vtt" download>中文字幕 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a><a href="../../../video/git-year.mp4" download>下载视频 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
+      </div>
+      <div class="link-result" role="status" aria-live="polite" aria-atomic="true"></div>
+      <input class="link-field" type="text" readonly hidden aria-label="公开案例链接">
+      <details class="transcript"><summary>逐步说明与分段跳转</summary><ol><li><span data-at="0">0:00</span> 2025 年的提交，怎么从 4 次变成了 0 次？</li><li><span data-at="3.6">0:03.6</span> 用这五条虚构记录，在 Git 里实际跑一遍。</li><li><span data-at="7.2">0:07.2</span> 先按作者当地日期算，B、C、D、E 都在 2025 年。</li><li><span data-at="10.8">0:10.8</span> 东八区元旦零点零一分，换成 UTC，要往回拨八小时。</li><li><span data-at="14.4">0:14.4</span> 按 UTC 算，还是上一年 12 月 31 日下午四点零一分。</li><li><span data-at="18">0:18</span> B、C、D 都算到 2024 年了。2025 年只剩 E。</li><li><span data-at="21.6">0:21.6</span> E 合并了两条分支。加上 --no-merges，排除合并。</li><li><span data-at="25.2">0:25.2</span> 排除 E 再数一遍，2025 年就剩 0 次了。</li><li><span data-at="28.8">0:28.8</span> 五条提交一条没丢。变的是时区和筛选条件。</li><li><span data-at="32.4">0:32.4</span> 想试试？扫码就能拿到样例和复现命令。</li></ol></details></div>
+      <div class="edge-copy">
+        <p>短片里每一个圆点都是上表里的一条提交。试着先猜一猜，最后留在右边的是哪一个？</p>
+        <p><a href="#t=9.6">0:09.6</a> 先看一月的四条记录，记住橙色的 E。</p>
+        <p><a href="#t=12.6">0:12.6</a> 跟着 B 看时针往回走，从一月退回十二月。</p>
+        <p><a href="#t=20.6">0:20.6</a> 切到 UTC，B、C、D 一起到了左边。</p>
+        <p><a href="#t=27.8">0:27.8</a> 排除合并，右边的 E 也不计入统计。仓库里的五条记录都还在。</p>
+      </div>
+    </div>
     <h2>复制这五行，自己试一次</h2>
     <figure><figcaption>作者时间 · git log --format=%aI<button data-copy hidden>复制</button></figcaption><pre><code>2025-01-01T00:04:00Z
 2025-01-01T00:03:00+08:00

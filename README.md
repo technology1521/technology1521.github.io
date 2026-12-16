@@ -6,6 +6,8 @@ Try 12 open-source browser tools with 15 worked examples in English and Chinese.
 
 [Why did four Git commits become one, then zero?](https://technology1521.github.io/notes/git-year-count/) · [中文实测](https://technology1521.github.io/zh/notes/git-year-count/) · Move five fictional Git records across a New Year boundary. Switch between author and committer time, change the time zone or exclude the merge.
 
+[Watch the clock rewind eight hours](https://technology1521.github.io/notes/git-year-count/#t=12.6) · [36 秒短片](https://technology1521.github.io/zh/notes/git-year-count/#t=0) · [排除合并后还剩几次？](https://technology1521.github.io/zh/notes/git-year-count/#t=27.8)
+
 [Watch three examples in 27 seconds](https://technology1521.github.io/watch/) · A missing zero on a clock, an 820 ms pause in an AI response and a three-second podcast chapter. Jump from any scene to the working example.
 
 [Why is the source ZIP 5.4 times the size of the HTML?](https://technology1521.github.io/notes/source-zip-vs-html/) · [中文实测](https://technology1521.github.io/zh/notes/source-zip-vs-html/) · Compare three tagged releases, inspect the 78 files and repeat the ZIP measurement with Python.

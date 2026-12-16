@@ -145,7 +145,15 @@ for (const outline of document.querySelectorAll('.transcript')) {
     const label=item.lastChild.textContent.trim()
     const start=Number(stamp.dataset.at)
     const end=Number(moments[i+1]?.dataset.at ?? video.dataset.end)
-    if (track) track.addCue(new VTTCue(start,end,label))
+    if (track) {
+      const cue=new VTTCue(start,end,label)
+      // The portrait Git film already has Chinese titles below the diagram.
+      if (outline.closest('.calendar') && !zh) {
+        cue.line=0
+        cue.size=94
+      }
+      track.addCue(cue)
+    }
     const jump=document.createElement('button')
     jump.type='button'
     jump.append(stamp,document.createTextNode(label))

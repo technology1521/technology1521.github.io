@@ -6,7 +6,7 @@ import { labs, guides, subtitles } from './labs.mjs'
 import { short, filmTrack, screening } from './short.mjs'
 import { report, study } from './report.mjs'
 import { mask, fieldFilm, experiment } from './mask.mjs'
-import { calendar, calendarPage } from './calendar.mjs'
+import { calendar, calendarPage, yearFilm } from './calendar.mjs'
 import { note, escape as e } from './notes.mjs'
 const root=dirname(fileURLToPath(import.meta.url))
 const check=process.argv.includes('--check')
@@ -108,9 +108,10 @@ function page(lang, current) {
     const caption=track?`<a href="${link('captions/'+track+'.'+lang+'.vtt')}" download>${t('English subtitles','中文字幕')} ${save}</a>`:''
     const size=portrait?'width="1080" height="1920"':'width="1920" height="1080"'
     const name=tool===short?short.title[i]:tool.name+' '+t('demonstration','操作演示')
+    const details=tool.music?t('seconds · Music and effects · No speech','秒 · 配乐和音效 · 无人声'):t('seconds · Sample data · No audio','秒 · 示例数据 · 静音')
     return `<div class="clip">
-      <video ${size} preload="none" controls playsinline muted${tool.scenes&&!track?' data-bilingual':''} data-end="${length}" poster="${poster}" src="${file}" aria-label="${e(name)}"></video>
-      <div class="row"><span>${length} ${t('seconds · Sample data · No audio','秒 · 示例数据 · 静音')}</span>
+      <video ${size} preload="none" controls playsinline${tool.music?'':' muted'}${tool.scenes&&!track?' data-bilingual':''} data-end="${length}" poster="${poster}" src="${file}" aria-label="${e(name)}"></video>
+      <div class="row"><span>${length} ${details}</span>
         <button type="button" class="copy-time" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M10 6l1.8-1.8a5.65 5.65 0 0 1 8 8L16 16a5.65 5.65 0 0 1-8 0M14 18l-1.8 1.8a5.65 5.65 0 0 1-8-8L8 8a5.65 5.65 0 0 1 8 0"/></svg><span>${t('Copy guide link','复制案例链接')}</span></button>
         ${caption}<a href="${file}" download>${t('Save video','下载视频')} ${save}</a>
       </div>
@@ -130,7 +131,7 @@ function page(lang, current) {
   const articleFor=id=>({lang,index,link,tool:tools.find(t=>t.id===id),next,save,open})
   function content(){
     if(current===report)return study(articleFor('repo-loom'))
-    if(current===calendar)return calendarPage(articleFor('commit-vinyl'))
+    if(current===calendar)return calendarPage({...articleFor('commit-vinyl'),film:clip(yearFilm)})
     if(current===mask)return experiment({...articleFor('inkveil'),film:clip(fieldFilm)})
     if(current===short)return screening({lang,index,film:clip(short),arrow,next})
     return current?article(current):start
@@ -182,6 +183,7 @@ for (const lang of langs) {
   for (const lab of labs) emit('captions/'+lab.clip+'.'+lang+'.vtt',subtitles(lab,lang))
   emit('captions/'+short.id+'.'+lang+'.vtt',filmTrack(lang))
   emit('captions/'+fieldFilm.id+'.'+lang+'.vtt',subtitles(fieldFilm,lang))
+  emit('captions/'+yearFilm.id+'.'+lang+'.vtt',subtitles(yearFilm,lang))
   for (const tool of [null,short,report,mask,calendar,...guides]) {
     const path=pathFor(lang,tool)
     pages.push(home+path)

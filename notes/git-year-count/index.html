@@ -82,6 +82,25 @@
       <tbody><tr><th scope="row">Author date</th><td>1 · A</td><td>4 · B C D E</td></tr><tr><th scope="row">Author · UTC</th><td>4 · A B C D</td><td>1 · E</td></tr><tr><th scope="row">Author · UTC, no merges</th><td>4 · A B C D</td><td>0</td></tr><tr><th scope="row">Author date, no merges</th><td>1 · A</td><td>3 · B C D</td></tr><tr><th scope="row">Committer · UTC</th><td>3 · A B D</td><td>2 · C E</td></tr></tbody>
     </table>
     <p>Each letter names one commit. The Git commands choose the timestamps and filter out merges when requested. The display groups those timestamps into years. A line like <code>2025-01-01</code> has lost its time and offset. All four January dates stay in 2025 if you paste dates alone.</p>
+    <h2 id="film">Watch the clock go back eight hours</h2>
+    <div class="edge-film">
+      <div class="clip">
+      <video width="1080" height="1920" preload="none" controls playsinline data-end="36" poster="../../art/git-year.webp" src="../../video/git-year.mp4" aria-label="Commit Vinyl demonstration"></video>
+      <div class="row"><span>36 seconds · Music and effects · No speech</span>
+        <button type="button" class="copy-time" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M10 6l1.8-1.8a5.65 5.65 0 0 1 8 8L16 16a5.65 5.65 0 0 1-8 0M14 18l-1.8 1.8a5.65 5.65 0 0 1-8-8L8 8a5.65 5.65 0 0 1 8 0"/></svg><span>Copy guide link</span></button>
+        <a href="../../captions/git-year.en.vtt" download>English subtitles <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a><a href="../../video/git-year.mp4" download>Save video <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
+      </div>
+      <div class="link-result" role="status" aria-live="polite" aria-atomic="true"></div>
+      <input class="link-field" type="text" readonly hidden aria-label="Public guide link">
+      <details class="transcript"><summary>Read the steps or jump to a scene</summary><ol><li><span data-at="0">0:00</span> Why did four commits in 2025 turn into zero in the same Git history?</li><li><span data-at="3.6">0:03.6</span> Let’s run Git on five fictional commits.</li><li><span data-at="7.2">0:07.2</span> Use each author’s local date. B, C, D and E all fall in 2025.</li><li><span data-at="10.8">0:10.8</span> B was written at 00:01 on Jan 1, UTC+8. Subtract eight hours to get UTC.</li><li><span data-at="14.4">0:14.4</span> In UTC it was still 16:01 on December 31 of the previous year.</li><li><span data-at="18">0:18</span> B, C and D move back to 2024. Only E remains in 2025.</li><li><span data-at="21.6">0:21.6</span> E joins two branches. Add --no-merges to skip merge commits.</li><li><span data-at="25.2">0:25.2</span> Count again in UTC without E. Now 2025 has zero commits.</li><li><span data-at="28.8">0:28.8</span> All five commits are still there. Only the time zone and filter changed.</li><li><span data-at="32.4">0:32.4</span> Scan for the sample data and commands to try it yourself.</li></ol></details></div>
+      <div class="edge-copy">
+        <p>Watch the same five commits move between years. The animation has Chinese labels and English subtitles.</p>
+        <p><a href="#t=9.6">0:09.6</a> Start with the four January dates. Look for the orange dot, E.</p>
+        <p><a href="#t=12.6">0:12.6</a> Follow B as the hour hand moves from January back into December.</p>
+        <p><a href="#t=20.6">0:20.6</a> Switch to UTC. B, C and D cross the line together.</p>
+        <p><a href="#t=27.8">0:27.8</a> Skip the merge. E disappears from the count. The repository still holds all five commits.</p>
+      </div>
+    </div>
     <h2>Try these five timestamps</h2>
     <figure><figcaption>Author time · git log --format=%aI<button data-copy hidden>Copy</button></figcaption><pre><code>2025-01-01T00:04:00Z
 2025-01-01T00:03:00+08:00
