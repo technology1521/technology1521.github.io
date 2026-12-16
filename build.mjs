@@ -31,7 +31,7 @@ function page(lang, current) {
   const link=target=>posix.relative(dir||'.',target)||'.'
   const index=(lng,tool)=>link(pathFor(lng,tool)+'index.html')
   const title=current?current.title[i]+' · '+current.name:t('Offline tools for local files','离线工具箱')+' · technology1521'
-  const summary=current?current.intro[i]:t('Open-source browser tools for Git art, photo palettes, CSV comparison, streaming logs, bilingual subtitles, AI responses and JSON types.','用 Git 记录制作唱片封面、从照片取色、对比 CSV、回放流式日志、校正双语字幕、比较 AI 回复、从 JSON 推导类型。浏览器里直接试用，下载后也能离线运行。')
+  const summary=current?current.intro[i]:t('Open-source browser tools for screenshot comparison, Git art, photo palettes, CSV comparison, streaming logs, bilingual subtitles, AI evaluation and JSON types.','核对截图差异、用 Git 记录制作唱片封面、从照片取色、对比 CSV、回放流式日志、校正双语字幕、盲评 AI 回复、从 JSON 推导类型。浏览器里直接试用，下载后也能离线运行。')
   const alt=t('zh','en')
   const langName=t('zh-CN','en')
   const categories={all:t('All tools','全部工具'),visual:t('Creative','创作'),developer:t('Developer','开发'),data:t('Data','数据')}
@@ -52,7 +52,7 @@ function page(lang, current) {
   const start=`<section class="headline">
     <h1>${t('Offline tools','离线工具箱')}<span class="dot">.</span></h1>
     <div class="takeaway">
-      <p>${t('Try a sample here or take all seven tools offline. Your files stay on your device.','点开示例直接试用，也可以打包带走七款工具。文件只在本机处理。')}</p>
+      <p>${t('Try a sample in your browser or download the offline collection. Your files stay on your device.','点开示例直接试用，或下载离线合集。文件只在本机处理。')}</p>
       <div class="bundle">
         <a href="${profile}/technology1521.github.io/releases/latest/download/offline-tools.zip">${save} ${t('Download ZIP','下载离线合集')}</a>
         <a href="${profile}/technology1521.github.io/releases/latest">${t('Setup & checksums','使用与校验')} ${arrow}</a>

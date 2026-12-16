@@ -46,6 +46,8 @@ test('relative links work from a local checkout and translations agree',()=>{
   }
 })
 test('worked examples reproduce the published numbers',()=>{
+  const statusLight=21*21
+  assert.equal(1104*684-statusLight,754695)
   const crew=examples['optional-or-null'].split('\n').map(s=>JSON.parse(s)).flatMap(v=>v.crew)
   assert.deepEqual(crew.filter(p=>!Object.hasOwn(p,'role')).map(p=>p.name),['Kai'])
   assert.deepEqual(crew.filter(p=>p.role===null).map(p=>p.name),['Jin'])

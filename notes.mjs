@@ -21,6 +21,19 @@ export function note(tool, lang) {
   const block=(label,value)=>`<figure><figcaption><b>${label}</b><button hidden data-copy>${t('Copy','复制')}</button></figcaption><pre tabindex="0"><code>${escape(value)}</code></pre></figure>`
   const tryLink=(anchor,label)=>`<a href="${escape(home+tool.id+'/#'+anchor+'&lang='+lang)}">${label} ↗</a>`
   switch (tool.note) {
+    case 'ignore-moving-pixels':
+      return [
+        h(t('Check the four marks','先找出四处变化')),
+        p(t('Load the example and leave the color threshold at zero. The ticket button changed color, the departure pier gained an underline and two small squares appeared. Select region 4 to zoom in on the 21 × 21 status indicator in the top right.','载入示例，把色差阈值设为 0。船票的按钮换了颜色，出发地多了一条下划线，画面上还多了两个小方块。点第 4 个区域，放大右上角的状态灯。')),
+        p(t('Choose the zoom percentage to fit the image again. Expand <b>Enter an ignore box by coordinates</b>, enter the values below and add the box. You can also drag to mark an area.','点击缩放百分比恢复全图。展开「按坐标添加忽略区域」，填入下表的数值，点「添加区域」。也可以选择「框选忽略」，直接拖出矩形。')),
+        table(['X','Y',t('Width','宽度'),t('Height','高度')],[['856','135','21','21']]),
+        h(t('What should change?','该少掉多少像素？')),
+        p(t('Coordinates start at the top left. The box includes columns 856 through 876 and rows 135 through 155. All 441 pixels in the box changed. The count of changed pixels and the count of compared pixels should both fall by 441. The three other edits stay visible.','坐标从左上角起算。矩形包含第 856 至 876 列和第 135 至 155 行。这里的 441 个像素都发生了变化，因此变化像素数和比较像素数各减少 441。其余三处仍然可见。')),
+        block(t('Compared pixels','参与比较的像素数'),'1104 × 684 = 755136\n755136 − 21 × 21 = 754695'),
+        p(t('The status indicator is expected to change. Leave the button in the comparison if its color matters. Raising the threshold would also hide small differences elsewhere.','如果允许状态灯变化，只排除这个方块。按钮颜色需要验收时就保留它。调高全局阈值也会隐藏别处的细微色差。')),
+        h(t('Choose what to share','选择分享内容')),
+        p(t('Switch to <b>Outline</b> to preview the PNG. It contains only the edges of changed shapes. Text might still be recognizable, so inspect the preview before sharing. The JSON and Markdown reports contain counts and region coordinates.','切到「轮廓」预览 PNG。导出图只画变化的边缘，部分文字仍可能被认出，分享前先检查预览。JSON 和 Markdown 报告只包含统计和区域坐标。'))
+      ].join('')
     case 'optional-or-null':
       return [
         h(t('Look inside the crew list','先看船员名单')),
@@ -114,6 +127,7 @@ export function note(tool, lang) {
       ].join('')
     case 'same-score':
       return [
+        p(t('Want to judge the answers yourself? <a href="https://technology1521.github.io/prompt-race/#blind">Review four shuffled pairs</a>. Compare the promised delivery time before revealing the two names.','也可以先<a href="https://technology1521.github.io/prompt-race/#blind-zh">盲评四组回答</a>。看看哪份回答改了约好的送达日期，评完再揭晓来源。')),
         h(t('Find the trade','先看是哪几题变了')),
         p(t('Select <b>swift</b> in the sample report. Both runs pass six of eight cases. Look at the four that changed before reading the totals.','在示例报告里选中 <b>swift</b>。两版都通过了八题中的六题。先看看是哪四道题的结果发生了变化。')),
         table([t('Case','样例'),'baseline','swift'],[[t('Refund window','退货期限'),'30 days','<del>14 days</del>'],[t('Priority','工单优先级'),'high','<del>normal</del>'],[t('Shop name','店名'),'<del>Cafe 🥐</del>','<ins>Café 🥐</ins>'],[t('Weekends','周末说明'),t('Omitted','缺失'),'<ins>'+t('Included','已说明')+'</ins>']]),

@@ -4,7 +4,7 @@
 
 A bilingual collection of local-first browser tools and reproducible examples. Each guide starts with a small fictional input you can inspect. The catalogue has no external dependencies, analytics or service worker.
 
-[Download all seven tools and videos](https://github.com/technology1521/technology1521.github.io/releases/latest/download/offline-tools.zip) · [Release notes and checksums](https://github.com/technology1521/technology1521.github.io/releases/latest)
+[Download the offline collection](https://github.com/technology1521/technology1521.github.io/releases/latest/download/offline-tools.zip) · [Release notes and checksums](https://github.com/technology1521/technology1521.github.io/releases/latest)
 
 Extract `offline-tools.zip` and open `index.html`. Each tool also runs as a standalone HTML file. The command-line editions are in the individual source repositories.
 
@@ -19,6 +19,7 @@ Extract `offline-tools.zip` and open `index.html`. Each tool also runs as a stan
 | [Subtitle Loom](https://technology1521.github.io/subtitle-loom/) | [Two lines to correct subtitle drift](https://technology1521.github.io/notes/subtitle-drift/) |
 | [Prompt Race](https://technology1521.github.io/prompt-race/) | [Two runs with the same score](https://technology1521.github.io/notes/same-score/) |
 | [Shape Merge](https://technology1521.github.io/shape-merge/) | [Optional fields and explicit nulls](https://technology1521.github.io/notes/optional-or-null/) |
+| [Frame Delta](https://technology1521.github.io/frame-delta/) | [Ignore a changing status light](https://technology1521.github.io/notes/ignore-moving-pixels/) |
 
 ## Run the catalogue locally
 
@@ -36,6 +37,6 @@ The generator writes both languages, canonical links, alternate links and the si
 
 ## 中文说明
 
-[下载七款工具和演示视频](https://github.com/technology1521/technology1521.github.io/releases/latest/download/offline-tools.zip)，完整解压后打开 `zh.html`。也可以从作品集单独下载每款工具的离线 HTML。
+[下载离线合集和演示视频](https://github.com/technology1521/technology1521.github.io/releases/latest/download/offline-tools.zip)，完整解压后打开 `zh.html`。也可以从作品集单独下载每款工具的离线 HTML。
 
 如果下载的是网站源码，打开 `zh/index.html` 即可离线读案例。所有案例使用模拟数据。反馈时请提供简短的虚构样例、期望结果和实际结果。

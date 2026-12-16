@@ -51,6 +51,14 @@ export const tools = [
     title:['Why does role need both a question mark and null?','role 已经可选，为什么还要允许 null？'],
     intro:['Four crew members, three role fields and two job titles. Find the missing field and the explicit null, then change one sample to see what happens.','四名船员，三个 role 字段，只有两个职位名称。找出缺失和空值各出现在哪儿，改一处样本，再看看类型怎么变。'],
     note:'optional-or-null',
+  },
+  {
+    id:'frame-delta', name:'Frame Delta', category:'developer', medium:'SCREENSHOTS → PNG / JSON',
+    description:['Compare two screenshots and exclude moving details from the pixel count.','给两张截图标出差异，框掉动态内容，导出变化轮廓和统计。'],
+    title:['Which 441 pixels can we ignore?','截图里哪 441 个像素可以忽略？'],
+    intro:['A status light changes every time a boarding pass loads. Exclude its 21 × 21 square and inspect three remaining edits.','船票右上角的状态灯每次加载都会变。排除这个 21 × 21 的小方块，再看还剩哪三处变化。'],
+    anchor:lang=>'#'+lang,
+    note:'ignore-moving-pixels',
   }
 ]
 export const home = 'https://technology1521.github.io/'
