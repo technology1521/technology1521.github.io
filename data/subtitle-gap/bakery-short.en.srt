@@ -1,0 +1,27 @@
+1
+00:00:02,000 --> 00:00:03,800
+Why is the bakery dark?
+
+2
+00:00:07,000 --> 00:00:08,800
+The timer rang at two.
+
+3
+00:00:12,000 --> 00:00:13,800
+I can smell cinnamon.
+
+4
+00:00:17,000 --> 00:00:17,900
+Look under the counter.
+
+5
+00:00:22,000 --> 00:00:23,800
+Seven warm paper bags.
+
+6
+00:00:27,000 --> 00:00:28,800
+Each one has a name.
+
+7
+00:00:32,000 --> 00:00:33,800
+This one says “Night shift”.

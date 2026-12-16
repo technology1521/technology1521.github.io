@@ -9,6 +9,7 @@ import { report, rows } from './report.mjs'
 import { mask, fieldFilm, ink, full, gap } from './mask.mjs'
 import { calendar, commits, results, yearFilm } from './calendar.mjs'
 import { createHash } from 'node:crypto'
+import { studies, feedPath } from './experiments.mjs'
 const page=path=>readFileSync(new URL('./'+path,import.meta.url),'utf8')
 const siteMap=[...page('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 const urls=new Set(siteMap)
@@ -24,12 +25,14 @@ test('links to a shared moment use a public route and a timestamp within the cli
   }
 })
 test('an English and Chinese page for each guide, the short and the homepages',()=>{
-  assert.equal(urls.size,2*(guides.length+5))
+  assert.equal(urls.size,2*(guides.length+studies.length+3))
   assert.equal(urls.size,siteMap.length)
   for(const prefix of ['', 'zh/']){
     const index=page(prefix+'index.html')
     assert(urls.has(home+prefix))
     assert(urls.has(home+prefix+'watch/'))
+    assert(urls.has(home+prefix+'experiments/'))
+    assert(index.includes('href="experiments/index.html"'))
     assert(index.includes('href="watch/index.html"'))
     assert(urls.has(home+prefix+'notes/'+report.note+'/'))
     assert(index.includes('href="notes/'+report.note+'/index.html"'))
@@ -126,6 +129,22 @@ test('the first stroke appears five columns in and both saved PNGs match the aud
     assert(html.includes('width="1080" height="1920"'))
     assert(html.includes('data-counts="'+ink.join(',')+'"'))
     assert(page(prefix+'notes/redact-a-screenshot/index.html').includes('../'+mask.note+'/index.html'))
+  }
+})
+test('each reader gets the same studies as the site in the language they selected',()=>{
+  for(const lang of ['en','zh']){
+    const root=lang==='en'?'':'zh/'
+    const list=page(root+'experiments/index.html')
+    const atom=page(feedPath(lang))
+    assert.equal((atom.match(/<entry>/g)||[]).length,studies.length)
+    const ids=new Set([...atom.matchAll(/<entry>\s+<id>([^<]+)<\/id>/g)].map(m=>m[1]))
+    assert.equal(ids.size,studies.length)
+    for(const {article} of studies){
+      const path='notes/'+article.note+'/'
+      assert(ids.has(home+root+path))
+      assert(list.includes('href="../'+path+'index.html"'))
+      assert(page(root+path+'index.html').includes('href="'+home+feedPath(lang)+'"'))
+    }
   }
 })
 test('captions cover each walkthrough continuously in both languages',()=>{

@@ -1,0 +1,2 @@
+matched.srt -text whitespace=cr-at-eol
+split.srt -text whitespace=cr-at-eol

@@ -8,6 +8,7 @@
 <title>发报错截图前，怎样确认邮箱已经遮住？ · Inkveil</title>
 <meta name="description" content="这张虚构的构建截图里有一个 413 报错。保留上传大小和限制，遮住邮箱和预览地址，试着做一张可以放进 Issue 的配图。">
 <link rel="canonical" href="https://technology1521.github.io/zh/notes/redact-a-screenshot/">
+<link rel="alternate" type="application/atom+xml" title="technology1521 · 动手实测" href="https://technology1521.github.io/zh/feed.xml">
 <link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/redact-a-screenshot/">
 <link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/redact-a-screenshot/">
 <link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/redact-a-screenshot/">
@@ -30,6 +31,7 @@
 <header>
   <a class="brand" href="../../index.html"><img src="../../../icon.svg" alt="" width="36" height="36">technology1521</a>
   <nav aria-label="主导航">
+    <a class="wide" href="../../experiments/index.html">实测</a>
     <a class="wide" href="../../index.html#guides">案例</a>
     <a class="translation" href="../../../notes/redact-a-screenshot/index.html" lang="en" hreflang="en">EN</a>
     <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
@@ -52,6 +54,6 @@
     <h2>留下复现问题的线索</h2><p>打开示例。编号 1 指向 <b>Run again</b>，编号 2 指向 <b>413 Content Too Large</b>。仅凭 29.8 MB 和 25 MB 这两个数字就能算出超了 4.8 MB，排查时用不到提交人的邮箱。</p><h2>试着拖动遮挡块</h2><p>选择「移动」，向下拖动第一个黑块，虚构邮箱又会出现。点击「撤销」重新遮住它。编辑器在内存中保留原图，方便调整标注。分享时请附上最终的 PNG，录屏可能暴露被遮住的内容。</p><h2>核对成图</h2><p>点击「检查 PNG」。Inkveil 在最上层画实心遮挡块，合成一张 PNG，再重新打开这个文件，检查遮挡区域的每个像素是否都是完全不透明的同一种颜色。两块重叠时，相交部分只算一次。</p><div class="scroll"><table><thead><tr><th scope="col">遮挡区域</th><th scope="col">尺寸</th><th scope="col">像素数</th></tr></thead><tbody><tr><th scope="row">邮箱</th><td>300 × 37</td><td>11,100</td></tr><tr><th scope="row">预览网址</th><td>374 × 37</td><td>13,838</td></tr><tr><th scope="row">合计</th><td>互不重叠</td><td>24,938</td></tr></tbody></table></div><p>切到 <b>100%</b>，仔细查看遮挡块四周、地址栏、浏览器标签和头像。核验只覆盖选中的矩形，漏选的文字仍然可见。确认后下载 <code>inkveil.png</code>。</p>
     <a class="related research" href="../mask-check/index.html"><small>PNG · 逐像素对照</small><span>两次遮挡都通过检查，怎么还能读出一个字？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><div class="end"><a class="open" href="https://technology1521.github.io/inkveil/#zh">打开 Inkveil <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">浏览全部工具 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
   </article></main>
-<footer><span>© technology1521</span><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+<footer><span>© technology1521</span><a href="../../experiments/index.html">动手实测</a><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
 </body>
 </html>

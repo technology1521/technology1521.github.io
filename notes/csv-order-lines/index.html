@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Both CSVs total 27 units. What changed? · technology1521</title>
+<meta name="description" content="Both packing lists have eight lines. Compare them by order number and the report shows zero changes. Add the line number and four changes appear.">
+<link rel="canonical" href="https://technology1521.github.io/notes/csv-order-lines/">
+<link rel="alternate" type="application/atom+xml" title="technology1521 · Experiments" href="https://technology1521.github.io/feed.xml">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/csv-order-lines/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/csv-order-lines/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/csv-order-lines/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Both CSVs total 27 units. What changed? · technology1521">
+<meta property="og:description" content="Both packing lists have eight lines. Compare them by order number and the report shows zero changes. Add the line number and four changes appear.">
+<meta property="og:url" content="https://technology1521.github.io/notes/csv-order-lines/">
+<meta property="og:image" content="https://technology1521.github.io/share/csv-order-lines-en.png">
+<meta property="og:image:alt" content="Two packing slips total 27 units each. Tea goes from 2 to 4 and labels from 9 to 7.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../site.js" defer></script>
+<link rel="stylesheet" href="../../orders.css">
+<script src="../../orders.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <a class="brand" href="../../index.html"><img src="../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="Main">
+    <a class="wide" href="../../experiments/index.html">Experiments</a>
+    <a class="wide" href="../../index.html#guides">Guides</a>
+    <a class="translation" href="../../zh/notes/csv-order-lines/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><article class="note orders">
+    <div class="crumb"><a href="../../index.html#experiments">← Experiments</a><span>Rowshift · v1.1.2</span></div>
+    <h1>Both CSVs total 27 units. What changed?</h1>
+    <p class="intro">Both packing lists have eight lines. Compare them by order number and the report shows zero changes. Add the line number and four changes appear.</p>
+    <section class="ord-lab" aria-label="Compare the packing lists">
+      <div class="ord-tabs" hidden role="group" aria-label="Choose a test"><button type="button" data-ord-select="order_only" aria-pressed="true" aria-controls="ord-readout">Order only</button><button type="button" data-ord-select="order_and_line" aria-pressed="false" aria-controls="ord-readout">Order + line</button><button type="button" data-ord-select="reordered" aria-pressed="false" aria-controls="ord-readout">Reorder only</button></div>
+      <div id="ord-readout"><div class="ord-sheet" data-ord-set="order_only" hidden>
+      <div class="ord-strip">
+        <b>0 changes</b>
+        <span>8 excluded</span>
+        <code>complete: false</code>
+      </div>
+      <div class="ord-meta"><span>before.csv → after.csv</span><b>OrderID</b></div>
+      <table aria-label="Order only">
+        <thead><tr><th scope="col">Order/line</th><th scope="col">Item</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Result</th></tr></thead>
+        <tbody><tr data-ord-kind="issue"><th scope="row">0012/01</th><td>Tea</td><td>2</td><td>4</td><td>Set aside</td></tr><tr data-ord-kind="issue"><th scope="row">0012/02</th><td>Mat</td><td>1</td><td>1</td><td>Set aside</td></tr><tr data-ord-kind="issue"><th scope="row">0042/01</th><td>Labels</td><td>9</td><td>7</td><td>Set aside</td></tr><tr data-ord-kind="issue"><th scope="row">0042/02</th><td>Black clips</td><td>3</td><td>–</td><td>Set aside</td></tr><tr data-ord-kind="issue"><th scope="row">0042/03</th><td>Silver clips</td><td>–</td><td>3</td><td>Set aside</td></tr><tr data-ord-kind="same"><th scope="row">0101/01</th><td>Bags</td><td>2</td><td>2</td><td>Same</td></tr><tr data-ord-kind="same"><th scope="row">0200/01</th><td>Tape</td><td>5</td><td>5</td><td>Same</td></tr><tr data-ord-kind="same"><th scope="row">1138/01</th><td>Calendar</td><td>1</td><td>1</td><td>Same</td></tr><tr data-ord-kind="same"><th scope="row">12/01</th><td>Journal</td><td>4</td><td>4</td><td>Same</td></tr></tbody>
+        <tfoot><tr><th scope="row" colspan="2">Total units</th><td>27</td><td>27</td><td></td></tr></tfoot>
+      </table>
+      <p>Only four pairs match. The five shaded lines account for four excluded records in each file. Add the line number.</p>
+    </div><div class="ord-sheet" data-ord-set="order_and_line" >
+      <div class="ord-strip">
+        <b>4 changes</b>
+        <span>0 excluded</span>
+        <code>complete: true</code>
+      </div>
+      <div class="ord-meta"><span>before.csv → after.csv</span><b>OrderID + Line</b></div>
+      <table aria-label="Order + line">
+        <thead><tr><th scope="col">Order/line</th><th scope="col">Item</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Result</th></tr></thead>
+        <tbody><tr data-ord-kind="modified"><th scope="row">0012/01</th><td>Tea</td><td>2</td><td>4</td><td>Edited</td></tr><tr data-ord-kind="same"><th scope="row">0012/02</th><td>Mat</td><td>1</td><td>1</td><td>Same</td></tr><tr data-ord-kind="modified"><th scope="row">0042/01</th><td>Labels</td><td>9</td><td>7</td><td>Edited</td></tr><tr data-ord-kind="removed"><th scope="row">0042/02</th><td>Black clips</td><td>3</td><td>–</td><td>Removed</td></tr><tr data-ord-kind="added"><th scope="row">0042/03</th><td>Silver clips</td><td>–</td><td>3</td><td>Added</td></tr><tr data-ord-kind="same"><th scope="row">0101/01</th><td>Bags</td><td>2</td><td>2</td><td>Same</td></tr><tr data-ord-kind="same"><th scope="row">0200/01</th><td>Tape</td><td>5</td><td>5</td><td>Same</td></tr><tr data-ord-kind="same"><th scope="row">1138/01</th><td>Calendar</td><td>1</td><td>1</td><td>Same</td></tr><tr data-ord-kind="same"><th scope="row">12/01</th><td>Journal</td><td>4</td><td>4</td><td>Same</td></tr></tbody>
+        <tfoot><tr><th scope="row" colspan="2">Total units</th><td>27</td><td>27</td><td></td></tr></tfoot>
+      </table>
+      <p>Seven pairs match. Two changed and five stayed the same. One line left and another arrived.</p>
+    </div><div class="ord-sheet" data-ord-set="reordered" hidden>
+      <div class="ord-strip">
+        <b>0 changes</b>
+        <span>0 excluded</span>
+        <code>complete: true</code>
+      </div>
+      <div class="ord-meta"><span>before.csv → reordered.csv</span><b>OrderID + Line</b></div>
+      <table aria-label="Reorder only">
+        <thead><tr><th scope="col">Order/line</th><th scope="col">Item</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Result</th></tr></thead>
+        <tbody><tr data-ord-kind="same"><th scope="row">0012/01</th><td>Tea</td><td>2</td><td>2</td><td>Same</td></tr><tr data-ord-kind="same"><th scope="row">0012/02</th><td>Mat</td><td>1</td><td>1</td><td>Same</td></tr><tr data-ord-kind="same"><th scope="row">0042/01</th><td>Labels</td><td>9</td><td>9</td><td>Same</td></tr><tr data-ord-kind="same"><th scope="row">0042/02</th><td>Black clips</td><td>3</td><td>3</td><td>Same</td></tr><tr data-ord-kind="same"><th scope="row">0101/01</th><td>Bags</td><td>2</td><td>2</td><td>Same</td></tr><tr data-ord-kind="same"><th scope="row">0200/01</th><td>Tape</td><td>5</td><td>5</td><td>Same</td></tr><tr data-ord-kind="same"><th scope="row">1138/01</th><td>Calendar</td><td>1</td><td>1</td><td>Same</td></tr><tr data-ord-kind="same"><th scope="row">12/01</th><td>Journal</td><td>4</td><td>4</td><td>Same</td></tr></tbody>
+        <tfoot><tr><th scope="row" colspan="2">Total units</th><td>27</td><td>27</td><td></td></tr></tfoot>
+      </table>
+      <p>All eight positions moved. The same eight lines still match when you use both keys.</p>
+    </div></div>
+      <div class="ord-live" role="status" aria-live="polite" aria-atomic="true"></div>
+    </section>
+    <p class="ord-caption">These fictional orders show three measured runs. The table groups lines by their full IDs so you can see what each run counted. A dash means the line was absent.</p>
+    <h2>Why zero changes can be misleading</h2>
+    <p>Orders <code>0012</code> and <code>0042</code> each have two lines in each file. With only <code>OrderID</code>, Rowshift sets both groups aside. That leaves four identical pairs. The CLI reports <code>changed: false</code> and <strong>exits with 3</strong>. Check <code>complete</code> before trusting a zero.</p>
+    <p>Add <code>Line</code>, the stable line number within each order. Tea goes up by two and labels go down by two. Three black clips leave and three silver clips arrive. The total stays at 27. The two edited records contain three changed cells, including this packing instruction.</p>
+    <div class="ord-notes"><div><strong>before.csv · line 2</strong><span>蓝卡 / Card, &quot;blue&quot;</span><b>先装盒 / Box first</b></div><div><strong>after.csv · line 7</strong><span>蓝卡 / Card, &quot;blue&quot;</span><b>后装盒 / Box last</b></div></div>
+    <p>The tea note contains a comma, double quotes and a line break. Each CSV has ten physical lines, including the header, but only eight records. A CSV parser keeps the two lines of this note together.</p>
+    <h2>Try it with the original files</h2>
+    <div class="actions"><a class="open" href="https://technology1521.github.io/rowshift/?lang=en">Open Rowshift <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../data/csv-order-lines/before.csv" download>before.csv</a><a href="../../data/csv-order-lines/after.csv" download>after.csv</a><a href="../../data/csv-order-lines/reordered.csv" download>reordered.csv</a></div>
+    <p>Load <code>before.csv</code> and <code>after.csv</code> in Rowshift. Under <strong>Match by</strong>, select only <code>OrderID</code>. Check the excluded rows, then add <code>Line</code>. Go back and use <code>reordered.csv</code> as the second file. All eight positions differ after aligning the headers. With both keys, all eight records match.</p>
+    <p>Keep the IDs as text. The reference script also tests converting order numbers to integers. This makes <code>0012/01</code> collide with <code>12/01</code>, excluding 4 input rows even with both keys. Rowshift preserves the zeros when opening the original CSVs.</p>
+    <details class="key">
+      <summary>Check the results with Python and Node.js</summary>
+      <p>Unzip the lab and run <code>python replay.py</code> in its folder. The independent reference uses Python 3.8+ and the standard library. For the CLI check, put the extracted <a href="https://github.com/technology1521/rowshift/archive/f93662389cd81dc9b47a153e14048acfca650a96.zip">Rowshift v1.1.2 source</a> in a sibling folder named <code>rowshift</code>. Use Node.js 20+.</p>
+      <figure><figcaption>Verify all three runs</figcaption><pre><code>python replay.py --rowshift ../rowshift</code></pre></figure>
+      <figure><figcaption>Run the full comparison · exit 1</figcaption><pre><code>node ../rowshift/cli.cjs before.csv after.csv --key OrderID --key Line --summary-json</code></pre></figure>
+      <p>The CLI exits with 0 for the reorder, 3 for an incomplete comparison and 1 for the four changes. Its full JSON export matches the English and Chinese browser downloads byte for byte.</p>
+    </details>
+    <div class="actions">
+      <a class="open" href="../../data/csv-order-lines/csv-order-lines.zip" download>Download lab · 12 KiB <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
+      <a href="../../data/csv-order-lines/changes.json" download>Changes</a><a href="../../data/csv-order-lines/expected.json" download>Expected results</a><a href="../../data/csv-order-lines/verified.json" download>Test results</a>
+    </div>
+    <a class="related" href="../compare-csv-by-key/index.html"><small>Rowshift</small><span>One SKU, two stores. Which stock count changed?</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <div class="end"><a class="open" href="https://technology1521.github.io/rowshift/?lang=en">Open Rowshift <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">Browse all tools <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </article></main>
+<footer><span>© technology1521</span><a href="../../experiments/index.html">Experiments</a><a href="https://github.com/technology1521/technology1521.github.io">Site source <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>

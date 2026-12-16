@@ -8,6 +8,7 @@
 <title>同款商品分两家店卖，哪家店的库存变了？ · Rowshift</title>
 <meta name="description" content="有人调整了商品行序，还换了列的位置。用商品编号和门店两列一起匹配，就能找出多了两件的那家店。">
 <link rel="canonical" href="https://technology1521.github.io/zh/notes/compare-csv-by-key/">
+<link rel="alternate" type="application/atom+xml" title="technology1521 · 动手实测" href="https://technology1521.github.io/zh/feed.xml">
 <link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/compare-csv-by-key/">
 <link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/compare-csv-by-key/">
 <link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/compare-csv-by-key/">
@@ -27,6 +28,7 @@
 <header>
   <a class="brand" href="../../index.html"><img src="../../../icon.svg" alt="" width="36" height="36">technology1521</a>
   <nav aria-label="主导航">
+    <a class="wide" href="../../experiments/index.html">实测</a>
     <a class="wide" href="../../index.html#guides">案例</a>
     <a class="translation" href="../../../notes/compare-csv-by-key/index.html" lang="en" hreflang="en">EN</a>
     <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
@@ -51,8 +53,8 @@ A-10,NY,12
 A-10,LA,9</code></pre></figure><figure><figcaption><b>变更后</b><button hidden data-copy>复制</button></figcaption><pre tabindex="0"><code>Store,SKU,Stock
 LA,A-10,9
 NY,A-10,14</code></pre></figure><h2>选择库存变化后也能对上的键</h2><p>在「匹配键」里选中 <b>SKU</b> 和 <b>Store</b>。当前样例里光用门店也能配上，但每家店多卖一种商品就会重复。库存会变化，把它作为键又会导致前后两行匹配不上。</p><div class="scroll"><table><thead><tr><th scope="col">SKU</th><th scope="col">Store</th><th scope="col">变更前</th><th scope="col">变更后</th></tr></thead><tbody><tr><th scope="row">A-10</th><td>NY</td><td>12</td><td><ins>14</ins></td></tr><tr><th scope="row">A-10</th><td>LA</td><td>9</td><td>9</td></tr></tbody></table></div><p>应该看到一行修改、一行不变，新增和删除数都为零。NY 店的记录从第 2 行移到第 3 行，库存增加两件是唯一的数值变化。</p><h2>在命令行里试试更大的例子</h2><p><a href="https://github.com/technology1521/rowshift/archive/refs/heads/main.zip">源码 ZIP</a> 带有两份含单价和库存的表格。解压后用 Node.js 20 或更高版本在根目录运行下面这条命令，把 CSV 和调整过列序的 TSV 对齐。</p><figure><figcaption><b>Rowshift</b><button hidden data-copy>复制</button></figcaption><pre tabindex="0"><code>node cli.cjs examples/before.csv examples/after.tsv --key SKU --key Store --summary-json</code></pre></figure><p>两条修改，一条新增，一条删除，一条不变。退出码 1 表示发现差异。去掉 <code>--key Store</code> 后，有四行无法唯一定位，退出码变成 3，<code>complete</code> 为 false。</p><h2>导出前再检查</h2><p>临时改为只选 SKU，查看重复键分组。有歧义的记录会被排除在导出范围外。恢复双列组合键，再导出 JSON，就能保留原始文本，包括编号开头的零。</p>
-    <div class="end"><a class="open" href="https://technology1521.github.io/rowshift/?lang=zh">打开 Rowshift <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">浏览全部工具 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    <a class="related research" href="../csv-order-lines/index.html"><small>表格对账 · Rowshift</small><span>两份 CSV 都是 27 件，打包清单哪里变了？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><div class="end"><a class="open" href="https://technology1521.github.io/rowshift/?lang=zh">打开 Rowshift <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">浏览全部工具 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
   </article></main>
-<footer><span>© technology1521</span><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+<footer><span>© technology1521</span><a href="../../experiments/index.html">动手实测</a><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
 </body>
 </html>

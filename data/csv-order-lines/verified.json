@@ -1,0 +1,188 @@
+{
+  "version": "v1.1.2",
+  "commit": "f93662389cd81dc9b47a153e14048acfca650a96",
+  "htmlSHA256": "2bac8e9b465899e41523b41bbae0e547083fd29f46d4fdff92d9201975100a2b",
+  "offline": true,
+  "web": {
+    "en": {
+      "reordered": {
+        "keys": "OrderID + Line",
+        "preview": "8 matching pairs · 0 excluded rows",
+        "counts": {
+          "modified": 0,
+          "added": 0,
+          "removed": 0,
+          "same": 8,
+          "issue": 0
+        }
+      },
+      "order_only": {
+        "keys": "OrderID",
+        "preview": "4 matching pairs · 8 excluded rows",
+        "counts": {
+          "modified": 0,
+          "added": 0,
+          "removed": 0,
+          "same": 4,
+          "issue": 2
+        },
+        "warning": "2 key issues · 8 input rows excluded from change counts."
+      },
+      "order_and_line": {
+        "keys": "OrderID + Line",
+        "preview": "7 matching pairs · 0 excluded rows",
+        "counts": {
+          "modified": 2,
+          "added": 1,
+          "removed": 1,
+          "same": 5,
+          "issue": 0
+        },
+        "exportSHA256": "1d156731f70b3bc342d1c41d3be33929f7a845313b4ed6a95e17020f15c46917"
+      }
+    },
+    "zh": {
+      "reordered": {
+        "keys": "OrderID + Line",
+        "preview": "8 对匹配记录，排除 0 行",
+        "counts": {
+          "modified": 0,
+          "added": 0,
+          "removed": 0,
+          "same": 8,
+          "issue": 0
+        }
+      },
+      "order_only": {
+        "keys": "OrderID",
+        "preview": "4 对匹配记录，排除 8 行",
+        "counts": {
+          "modified": 0,
+          "added": 0,
+          "removed": 0,
+          "same": 4,
+          "issue": 2
+        },
+        "warning": "2 组键异常，已从变更统计中排除 8 行。"
+      },
+      "order_and_line": {
+        "keys": "OrderID + Line",
+        "preview": "7 对匹配记录，排除 0 行",
+        "counts": {
+          "modified": 2,
+          "added": 1,
+          "removed": 1,
+          "same": 5,
+          "issue": 0
+        },
+        "exportSHA256": "1d156731f70b3bc342d1c41d3be33929f7a845313b4ed6a95e17020f15c46917"
+      }
+    }
+  },
+  "sourceSHA256": {
+    "cli.cjs": "084294e79ab790b14cf2a0706617b81b59673c9af34abd20d4540514a9f236d0",
+    "diff.js": "a611a62a8abb8e0cbf099a87172af36fd5e18075ef394f9818af24271916c5cc"
+  },
+  "cli": {
+    "reordered": {
+      "exit": 0,
+      "summary": {
+        "before": {
+          "rows": 8,
+          "delimiter": "comma",
+          "keyColumns": [
+            1,
+            2
+          ]
+        },
+        "after": {
+          "rows": 8,
+          "delimiter": "comma",
+          "keyColumns": [
+            5,
+            3
+          ]
+        },
+        "keySource": "explicit",
+        "modified": 0,
+        "added": 0,
+        "removed": 0,
+        "same": 8,
+        "issue": 0,
+        "excluded": 0,
+        "cells": 0,
+        "columnsAdded": 0,
+        "columnsRemoved": 0,
+        "changed": false,
+        "complete": true
+      },
+      "exportSHA256": "dec9b103d044acb6a8f31a77d5743ef793ccca93e6412ec953e0d5ecf44db490"
+    },
+    "order_only": {
+      "exit": 3,
+      "summary": {
+        "before": {
+          "rows": 8,
+          "delimiter": "comma",
+          "keyColumns": [
+            1
+          ]
+        },
+        "after": {
+          "rows": 8,
+          "delimiter": "comma",
+          "keyColumns": [
+            5
+          ]
+        },
+        "keySource": "explicit",
+        "modified": 0,
+        "added": 0,
+        "removed": 0,
+        "same": 4,
+        "issue": 2,
+        "excluded": 8,
+        "cells": 0,
+        "columnsAdded": 0,
+        "columnsRemoved": 0,
+        "changed": false,
+        "complete": false
+      },
+      "exportSHA256": "f771df2ebdc64e2ea3d1882edf3a14d1d0bc99ca03041558c4d0dc772003e8b5"
+    },
+    "order_and_line": {
+      "exit": 1,
+      "summary": {
+        "before": {
+          "rows": 8,
+          "delimiter": "comma",
+          "keyColumns": [
+            1,
+            2
+          ]
+        },
+        "after": {
+          "rows": 8,
+          "delimiter": "comma",
+          "keyColumns": [
+            5,
+            3
+          ]
+        },
+        "keySource": "explicit",
+        "modified": 2,
+        "added": 1,
+        "removed": 1,
+        "same": 5,
+        "issue": 0,
+        "excluded": 0,
+        "cells": 3,
+        "columnsAdded": 0,
+        "columnsRemoved": 0,
+        "changed": true,
+        "complete": true
+      },
+      "exportSHA256": "1d156731f70b3bc342d1c41d3be33929f7a845313b4ed6a95e17020f15c46917"
+    }
+  }
+}

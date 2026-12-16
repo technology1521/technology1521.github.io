@@ -34,6 +34,11 @@ h1,h2{font-family:var(--display);line-height:1.04;text-wrap:balance}
 .watch{display:inline-flex;align-items:center;gap:9px;color:var(--deep);font-weight:600;min-height:42px;margin-top:12px}
 .watch:hover,.shot-links a:hover,.all-guides:hover{text-decoration:underline}
 .watch svg{width:23px;height:23px}
+.see-studies{display:inline-flex;align-items:center;gap:6px;font-weight:600;min-height:42px;color:var(--deep)}
+.headline .see-studies{margin:4px 0 0 22px}
+.see-studies:hover,nav [aria-current=page]{text-decoration:underline}
+.fieldwork .study-title{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:650px){.headline .see-studies{margin-left:0}.watch{margin-right:14px}.wide{display:none}}
 .headline p{font-size:clamp(16px,1.45vw,20px);color:#44473f;line-height:1.43;max-width:35ch;padding-bottom:.4em}
 :lang(zh-CN) .headline p{line-height:1.65}
 .takeaway{min-width:0}
@@ -83,6 +88,7 @@ li:last-child{border-bottom:1px solid var(--line)}
 aside{margin-bottom:50px;gap:16px;flex-wrap:wrap}
 footer{border-top:2px solid var(--ink);padding:19px 0 35px;color:var(--muted);font-size:14px}
 footer a{font-size:14px}
+footer{gap:0 12px;flex-wrap:wrap}
 .note{max-width:790px;margin:45px auto 72px}
 .crumb{color:var(--muted);margin-bottom:32px}
 .crumb a{min-height:38px;display:inline-flex;align-items:center}

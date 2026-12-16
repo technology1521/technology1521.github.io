@@ -8,6 +8,7 @@
 <title>怎么把一段 Git 改动放进 README？ · Patch Reel</title>
 <meta name="description" content="时钟把九点零五分显示成了 9:5。用 Patch Reel 从两处改动里选出让分钟补零的那一段，隐藏文件名，做成 README 配图。">
 <link rel="canonical" href="https://technology1521.github.io/zh/notes/git-diff-card/">
+<link rel="alternate" type="application/atom+xml" title="technology1521 · 动手实测" href="https://technology1521.github.io/zh/feed.xml">
 <link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/git-diff-card/">
 <link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/git-diff-card/">
 <link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/git-diff-card/">
@@ -30,6 +31,7 @@
 <header>
   <a class="brand" href="../../index.html"><img src="../../../icon.svg" alt="" width="36" height="36">technology1521</a>
   <nav aria-label="主导航">
+    <a class="wide" href="../../experiments/index.html">实测</a>
     <a class="wide" href="../../index.html#guides">案例</a>
     <a class="translation" href="../../../notes/git-diff-card/index.html" lang="en" hreflang="en">EN</a>
     <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
@@ -66,6 +68,6 @@
 </code></pre></figure><h2>选出修正时间的那一段</h2><p>一个片段包含位置相近的改动。第一段把 “Time” 改成 “Local time”。在「改动片段」里选 <b>2 / 2</b>，找到 <code>padStart(2, "0")</code>。它会在个位数分钟前补一个零，这样九点零五分就显示为 <code>9:05</code>。</p><p>把「卡片标题」改为 <code>9:5 → 9:05</code>。取消勾选「显示路径」，卡片和 Markdown 替代文字里就看不到 <code>src/clock.js</code> 了。编辑区仍显示文件名。分享前记得检查代码和标题里是否有敏感信息。</p><h2>把图片和 README 放在一起</h2><p>点击「下载 PNG」。图片尺寸为 2400 × 1266 像素，能看到新增 2 行、删除 1 行，还有 2 行原样保留。把图片放进 README 所在的目录，点击「复制 Markdown」再粘贴到 README 里。如果浏览器给文件改了名，记得同步修改引用。</p>
     <div class="end"><a class="open" href="https://technology1521.github.io/patch-reel/#zh">打开 Patch Reel <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">浏览全部工具 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
   </article></main>
-<footer><span>© technology1521</span><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+<footer><span>© technology1521</span><a href="../../experiments/index.html">动手实测</a><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
 </body>
 </html>

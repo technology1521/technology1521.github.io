@@ -8,6 +8,7 @@
 <title>同样答对六道题，谁把退货期改短了？ · Prompt Race</title>
 <meta name="description" content="两处进步恰好抵消两处退步。打开四个结果发生变化的样例，看看总分漏掉了什么。">
 <link rel="canonical" href="https://technology1521.github.io/zh/notes/same-score/">
+<link rel="alternate" type="application/atom+xml" title="technology1521 · 动手实测" href="https://technology1521.github.io/zh/feed.xml">
 <link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/same-score/">
 <link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/same-score/">
 <link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/same-score/">
@@ -27,6 +28,7 @@
 <header>
   <a class="brand" href="../../index.html"><img src="../../../icon.svg" alt="" width="36" height="36">technology1521</a>
   <nav aria-label="主导航">
+    <a class="wide" href="../../experiments/index.html">实测</a>
     <a class="wide" href="../../index.html#guides">案例</a>
     <a class="translation" href="../../../notes/same-score/index.html" lang="en" hreflang="en">EN</a>
     <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
@@ -61,6 +63,6 @@
 ]</code></pre></figure><p>这些规则检查字面文本。“Not eligible within 30 days” 也能通过第一条。确认是否正确，仍需要读完整的句子。</p><h2>在本地复现</h2><p>解压 Prompt Race 源码，在项目目录用 Node.js 22 或更新版本运行。示例文件里的回答都是模拟数据。</p><figure><figcaption><b>CLI</b><button hidden data-copy>复制</button></figcaption><pre tabindex="0"><code>node race.mjs examples/support.json examples/baseline.jsonl examples/swift.jsonl --html review.html</code></pre></figure><p>命令会生成报告，并因原先通过的检查出现失败而返回退出码 1。打开 <code>review.html</code> 就能查看两处退步。若文件已存在，请换用新的输出文件名。</p>
     <a class="related" href="../blind-review/index.html"><small>更多案例 · Prompt Race</small><span>哪份回答把周五送达改成了下周？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><div class="end"><a class="open" href="https://technology1521.github.io/prompt-race/?lang=zh">打开 Prompt Race <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">浏览全部工具 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
   </article></main>
-<footer><span>© technology1521</span><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+<footer><span>© technology1521</span><a href="../../experiments/index.html">动手实测</a><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
 </body>
 </html>

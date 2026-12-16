@@ -4,6 +4,12 @@
 
 Try 12 open-source browser tools with 15 worked examples in English and Chinese. Each guide uses fictional data you can inspect. The catalogue has no external dependencies, analytics or service worker.
 
+[Browse experiments](https://technology1521.github.io/experiments/) · [动手实测](https://technology1521.github.io/zh/experiments/) · [English Atom feed](https://technology1521.github.io/feed.xml) · [订阅中文实测](https://technology1521.github.io/zh/feed.xml)
+
+- [How four SSE events became five](https://technology1521.github.io/notes/sse-byte-split/) · [一条夜航通知的 82 个切点](https://technology1521.github.io/zh/notes/sse-byte-split/)
+- [Two CSVs, one total, four changes](https://technology1521.github.io/notes/csv-order-lines/) · [两份打包单都是 27 件，哪里变了？](https://technology1521.github.io/zh/notes/csv-order-lines/)
+- [Seven pairs, one late subtitle](https://technology1521.github.io/notes/subtitle-gap/) · [字幕首尾都对上了，为什么中间还差 714 毫秒？](https://technology1521.github.io/zh/notes/subtitle-gap/)
+
 [Why did four Git commits become one, then zero?](https://technology1521.github.io/notes/git-year-count/) · [中文实测](https://technology1521.github.io/zh/notes/git-year-count/) · Move five fictional Git records across a New Year boundary. Switch between author and committer time, change the time zone or exclude the merge.
 
 [Watch the clock rewind eight hours](https://technology1521.github.io/notes/git-year-count/#t=12.6) · [36 秒短片](https://technology1521.github.io/zh/notes/git-year-count/#t=0) · [排除合并后还剩几次？](https://technology1521.github.io/zh/notes/git-year-count/#t=27.8)

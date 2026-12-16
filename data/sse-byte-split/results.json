@@ -1,0 +1,345 @@
+{
+  "bytes": 83,
+  "expected": [
+    "Pier 7",
+    " 夜航 🚢",
+    " / Last\ncall",
+    "[DONE]"
+  ],
+  "expectedText": "Pier 7 夜航 🚢 / Last\ncall",
+  "points": {
+    "han": 24,
+    "ship": 32,
+    "crlf": 52,
+    "blank": 14,
+    "field": 55
+  },
+  "aligned": [
+    16,
+    38,
+    67
+  ],
+  "oneCut": {
+    "total": 82,
+    "failedOffsets": {
+      "freshDecoder": [
+        24,
+        25,
+        27,
+        28,
+        31,
+        32,
+        33
+      ],
+      "localNewlines": [
+        52
+      ],
+      "localEvents": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81
+      ],
+      "carriedState": []
+    }
+  },
+  "fileHashes": {
+    "pier.sse": "c87b11fc8489a4d868223dc5000e125d36f31d960bb6a4a95237f08e9d2f6e11",
+    "reassembled.sse": "c87b11fc8489a4d868223dc5000e125d36f31d960bb6a4a95237f08e9d2f6e11",
+    "replaced.sse": "614a1735905de37eda7dce32b2080da6941ec0895b9a378fa8f09739b41bac30",
+    "extra-line.sse": "c0caf504331722c4bc818f09b8ebe50bc60bbd960fd1b5dce22455a0839a44af",
+    "missing-blank.sse": "a7f2be6555a6565ec1b92fd775df3cf9b26f2891964527577594cfd53d977754",
+    "partial-utf8.sse": "4a6a751cd776026f99b6f2ff02461eda28471b51c8c37116e087cc4c86d74055"
+  },
+  "version": "af430e2087f8ef1d703b2ff627058db3f67c0dda",
+  "cli": {
+    "node": "v24.9.0",
+    "checks": {
+      "pier.sse": {
+        "exit": 0,
+        "report": {
+          "schemaVersion": 1,
+          "format": "sse",
+          "status": "complete",
+          "eventCount": 4,
+          "textBytes": 30,
+          "timing": {
+            "mode": "simulated",
+            "reason": "no_timestamps",
+            "durationMs": null,
+            "firstTextMs": null,
+            "longestGapMs": null,
+            "longestGapEvent": null
+          },
+          "issueCount": 0,
+          "issues": []
+        },
+        "transcript": "Pier 7 夜航 🚢 / Last\ncall",
+        "exactText": true
+      },
+      "reassembled.sse": {
+        "exit": 0,
+        "report": {
+          "schemaVersion": 1,
+          "format": "sse",
+          "status": "complete",
+          "eventCount": 4,
+          "textBytes": 30,
+          "timing": {
+            "mode": "simulated",
+            "reason": "no_timestamps",
+            "durationMs": null,
+            "firstTextMs": null,
+            "longestGapMs": null,
+            "longestGapEvent": null
+          },
+          "issueCount": 0,
+          "issues": []
+        },
+        "transcript": "Pier 7 夜航 🚢 / Last\ncall",
+        "exactText": true
+      },
+      "replaced.sse": {
+        "exit": 0,
+        "report": {
+          "schemaVersion": 1,
+          "format": "sse",
+          "status": "complete",
+          "eventCount": 4,
+          "textBytes": 36,
+          "timing": {
+            "mode": "simulated",
+            "reason": "no_timestamps",
+            "durationMs": null,
+            "firstTextMs": null,
+            "longestGapMs": null,
+            "longestGapEvent": null
+          },
+          "issueCount": 0,
+          "issues": []
+        },
+        "transcript": "Pier 7 ���航 🚢 / Last\ncall",
+        "exactText": false
+      },
+      "extra-line.sse": {
+        "exit": 0,
+        "report": {
+          "schemaVersion": 1,
+          "format": "sse",
+          "status": "complete",
+          "eventCount": 5,
+          "textBytes": 29,
+          "timing": {
+            "mode": "simulated",
+            "reason": "no_timestamps",
+            "durationMs": null,
+            "firstTextMs": null,
+            "longestGapMs": null,
+            "longestGapEvent": null
+          },
+          "issueCount": 0,
+          "issues": []
+        },
+        "transcript": "Pier 7 夜航 🚢 / Lastcall",
+        "exactText": false
+      },
+      "missing-blank.sse": {
+        "exit": 1,
+        "report": {
+          "schemaVersion": 1,
+          "format": "sse",
+          "status": "review",
+          "eventCount": 4,
+          "textBytes": 30,
+          "timing": {
+            "mode": "simulated",
+            "reason": "no_timestamps",
+            "durationMs": null,
+            "firstTextMs": null,
+            "longestGapMs": null,
+            "longestGapEvent": null
+          },
+          "issueCount": 1,
+          "issues": [
+            {
+              "code": "framing",
+              "event": 4,
+              "line": 8
+            }
+          ]
+        },
+        "transcript": "Pier 7 夜航 🚢 / Last\ncall",
+        "exactText": true
+      },
+      "partial-utf8.sse": {
+        "exit": 2,
+        "report": {
+          "schemaVersion": 1,
+          "error": "encoding"
+        },
+        "transcript": "",
+        "exactText": false
+      }
+    }
+  },
+  "eventSource": {
+    "browser": "158.0.8127.109",
+    "input": "in-memory Blob, text/event-stream",
+    "cases": {
+      "pier.sse": [
+        "Pier 7",
+        " 夜航 🚢",
+        " / Last\ncall",
+        "[DONE]"
+      ],
+      "reassembled.sse": [
+        "Pier 7",
+        " 夜航 🚢",
+        " / Last\ncall",
+        "[DONE]"
+      ],
+      "replaced.sse": [
+        "Pier 7",
+        " ���航 🚢",
+        " / Last\ncall",
+        "[DONE]"
+      ],
+      "extra-line.sse": [
+        "Pier 7",
+        " 夜航 🚢",
+        " / Last",
+        "call",
+        "[DONE]"
+      ],
+      "missing-blank.sse": [
+        "Pier 7",
+        " 夜航 🚢",
+        " / Last\ncall"
+      ]
+    }
+  },
+  "browser": {
+    "version": "158.0.8127.109",
+    "checks": {
+      "pier.sse": {
+        "readout": "Pier 7 夜航 🚢 / Last\ncall",
+        "status": "Complete",
+        "count": "4 / 4",
+        "mode": "Simulated",
+        "notice": "",
+        "download": "Pier 7 夜航 🚢 / Last\ncall",
+        "exactText": true
+      },
+      "reassembled.sse": {
+        "readout": "Pier 7 夜航 🚢 / Last\ncall",
+        "status": "Complete",
+        "count": "4 / 4",
+        "mode": "Simulated",
+        "notice": "",
+        "download": "Pier 7 夜航 🚢 / Last\ncall",
+        "exactText": true
+      },
+      "replaced.sse": {
+        "readout": "Pier 7 ���航 🚢 / Last\ncall",
+        "status": "Complete",
+        "count": "4 / 4",
+        "mode": "Simulated",
+        "notice": "",
+        "download": "Pier 7 ���航 🚢 / Last\ncall",
+        "exactText": false
+      },
+      "extra-line.sse": {
+        "readout": "Pier 7 夜航 🚢 / Lastcall",
+        "status": "Complete",
+        "count": "5 / 5",
+        "mode": "Simulated",
+        "notice": "",
+        "download": "Pier 7 夜航 🚢 / Lastcall",
+        "exactText": false
+      },
+      "missing-blank.sse": {
+        "readout": "Pier 7 夜航 🚢 / Last\ncall",
+        "status": "Check stream",
+        "count": "4 / 4",
+        "mode": "Simulated",
+        "notice": "#04  ·  Recovered a final SSE block without its closing blank line.",
+        "download": "Pier 7 夜航 🚢 / Last\ncall",
+        "exactText": true
+      },
+      "partial-utf8.sse": {
+        "error": "Could not read this file as UTF-8 text."
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
+  <id>https://technology1521.github.io/zh/experiments/</id>
+  <title>technology1521 · 动手实测</title>
+  <subtitle>动手改一个条件，看看结果怎么变。每篇都有样本和复现步骤，下载后就能自己验证。</subtitle>
+  <updated>2026-12-17T03:08:00+08:00</updated>
+  <author><name>technology1521</name><uri>https://technology1521.github.io/</uri></author>
+  <icon>https://technology1521.github.io/icon.svg</icon>
+  <link rel="self" type="application/atom+xml" href="https://technology1521.github.io/zh/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://technology1521.github.io/zh/experiments/"/>
+  <entry>
+    <id>https://technology1521.github.io/zh/notes/sse-byte-split/</id>
+    <title>4 条 SSE 消息怎么变成了 5 条？</title>
+    <link rel="alternate" type="text/html" href="https://technology1521.github.io/zh/notes/sse-byte-split/"/>
+    <published>2026-12-17T03:08:00+08:00</published>
+    <updated>2026-12-17T03:08:00+08:00</updated>
+    <category term="流式文本"/>
+    <category term="Stream Tape"/>
+    <summary>一份 83 字节的夜航通知，切在汉字中间会乱码，切在换行中间可能多出一条消息。试试全部 82 个切点。</summary>
+  </entry>
+  <entry>
+    <id>https://technology1521.github.io/zh/notes/csv-order-lines/</id>
+    <title>两份 CSV 都是 27 件，打包清单哪里变了？</title>
+    <link rel="alternate" type="text/html" href="https://technology1521.github.io/zh/notes/csv-order-lines/"/>
+    <published>2026-12-17T03:08:00+08:00</published>
+    <updated>2026-12-17T03:08:00+08:00</updated>
+    <category term="表格对账"/>
+    <category term="Rowshift"/>
+    <summary>两份打包单各有 8 条明细。只看订单号，工具报告 0 条变更。加上明细号，找出漏掉的 4 处变化。</summary>
+  </entry>
+  <entry>
+    <id>https://technology1521.github.io/zh/notes/subtitle-gap/</id>
+    <title>字幕首尾都对上了，第 4 句怎么还晚了 714 毫秒？</title>
+    <link rel="alternate" type="text/html" href="https://technology1521.github.io/zh/notes/subtitle-gap/"/>
+    <published>2026-12-17T03:08:00+08:00</published>
+    <updated>2026-12-17T03:08:00+08:00</updated>
+    <category term="字幕校时"/>
+    <category term="Subtitle Loom"/>
+    <summary>七句全部配对，片中仍有一句晚了 714 毫秒。把这句缩短一半，再看两条字幕能不能对上。</summary>
+  </entry>
+  <entry>
+    <id>https://technology1521.github.io/zh/notes/git-year-count/</id>
+    <title>Git 年度提交数怎么从 4 变成了 1，又变成了 0？</title>
+    <link rel="alternate" type="text/html" href="https://technology1521.github.io/zh/notes/git-year-count/"/>
+    <published>2026-12-17T02:49:00+08:00</published>
+    <updated>2026-12-17T03:02:11+08:00</updated>
+    <category term="Git 记录"/>
+    <category term="Commit Vinyl"/>
+    <summary>同一批记录，按作者日期统计有 4 条，改按 UTC 只剩 1 条。试着找出哪一条让它最后变成了 0。</summary>
+  </entry>
+  <entry>
+    <id>https://technology1521.github.io/zh/notes/mask-check/</id>
+    <title>两次遮挡都通过检查，怎么还能读出一个字？</title>
+    <link rel="alternate" type="text/html" href="https://technology1521.github.io/zh/notes/mask-check/"/>
+    <published>2026-12-17T02:33:13+08:00</published>
+    <updated>2026-12-17T02:33:13+08:00</updated>
+    <category term="截图"/>
+    <category term="Inkveil"/>
+    <summary>两张图的黑框内都是纯黑。每次挪一像素，看看数字的第一笔在哪里露出来。</summary>
+  </entry>
+  <entry>
+    <id>https://technology1521.github.io/zh/notes/source-zip-vs-html/</id>
+    <title>同一个工具，源码 ZIP 为什么比离线 HTML 大这么多？</title>
+    <link rel="alternate" type="text/html" href="https://technology1521.github.io/zh/notes/source-zip-vs-html/"/>
+    <published>2026-12-17T02:15:01+08:00</published>
+    <updated>2026-12-17T02:15:01+08:00</updated>
+    <category term="文件体积"/>
+    <category term="Repo Loom"/>
+    <summary>对照三个源码包里的 78 个文件。Frame Delta 的压缩包中，四张 PNG 就占了 84.6%。</summary>
+  </entry>
+</feed>

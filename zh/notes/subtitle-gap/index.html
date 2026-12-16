@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>字幕首尾都对上了，第 4 句怎么还晚了 714 毫秒？ · technology1521</title>
+<meta name="description" content="七句发生在深夜面包店的对白。两份译文，一份逐渐变慢，另一份只在中间多停了一次。对齐首尾，看看中间发生了什么。">
+<link rel="canonical" href="https://technology1521.github.io/zh/notes/subtitle-gap/">
+<link rel="alternate" type="application/atom+xml" title="technology1521 · 动手实测" href="https://technology1521.github.io/zh/feed.xml">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/subtitle-gap/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/subtitle-gap/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/subtitle-gap/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="字幕首尾都对上了，第 4 句怎么还晚了 714 毫秒？ · technology1521">
+<meta property="og:description" content="七句发生在深夜面包店的对白。两份译文，一份逐渐变慢，另一份只在中间多停了一次。对齐首尾，看看中间发生了什么。">
+<meta property="og:url" content="https://technology1521.github.io/zh/notes/subtitle-gap/">
+<meta property="og:image" content="https://technology1521.github.io/share/subtitle-gap-zh.png">
+<meta property="og:image:alt" content="两条字幕时间轴上，第 4 句分别从 17.000 秒和 17.714 秒开始，相差 714 毫秒。">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../site.css">
+<script src="../../../site.js" defer></script>
+<link rel="stylesheet" href="../../../drift.css">
+<script src="../../../drift.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">跳到正文</a>
+<header>
+  <a class="brand" href="../../index.html"><img src="../../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="主导航">
+    <a class="wide" href="../../experiments/index.html">实测</a>
+    <a class="wide" href="../../index.html#guides">案例</a>
+    <a class="translation" href="../../../notes/subtitle-gap/index.html" lang="en" hreflang="en">EN</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><article class="note drift">
+    <div class="crumb"><a href="../../index.html#experiments">← 动手实测</a><span>Subtitle Loom</span></div>
+    <h1>字幕首尾都对上了，第 4 句怎么还晚了 714 毫秒？</h1>
+    <p class="intro">七句发生在深夜面包店的对白。两份译文，一份逐渐变慢，另一份只在中间多停了一次。对齐首尾，看看中间发生了什么。</p>
+    <section class="gap-lab" data-series="{&quot;en&quot;:[&quot;Why is the bakery dark?&quot;,&quot;The timer rang at two.&quot;,&quot;I can smell cinnamon.&quot;,&quot;Look under the counter.&quot;,&quot;Seven warm paper bags.&quot;,&quot;Each one has a name.&quot;,&quot;This one says “Night shift”.&quot;],&quot;zh&quot;:[&quot;面包店怎么没开灯？&quot;,&quot;定时器两点就响了。&quot;,&quot;我闻到肉桂味了。&quot;,&quot;看看柜台下面。&quot;,&quot;七个纸袋，还热着呢。&quot;,&quot;每个袋子都写了名字。&quot;,&quot;这袋写着“夜班”。&quot;],&quot;starts&quot;:[2000,7000,12000,17000,22000,27000,32000],&quot;trials&quot;:[{&quot;caseName&quot;:&quot;fixed&quot;,&quot;model&quot;:&quot;raw&quot;,&quot;rows&quot;:7,&quot;unpaired&quot;:0,&quot;startErrorMs&quot;:[500,500,500,500,500,500,500],&quot;endErrorMs&quot;:[500,500,500,500,500,500,500]},{&quot;caseName&quot;:&quot;fixed&quot;,&quot;model&quot;:&quot;shift&quot;,&quot;rows&quot;:7,&quot;unpaired&quot;:0,&quot;startErrorMs&quot;:[0,0,0,0,0,0,0],&quot;endErrorMs&quot;:[0,0,0,0,0,0,0]},{&quot;caseName&quot;:&quot;fixed&quot;,&quot;model&quot;:&quot;two&quot;,&quot;rows&quot;:7,&quot;unpaired&quot;:0,&quot;startErrorMs&quot;:[0,0,0,0,0,0,0],&quot;endErrorMs&quot;:[0,0,0,0,0,0,0]},{&quot;caseName&quot;:&quot;drift&quot;,&quot;model&quot;:&quot;raw&quot;,&quot;rows&quot;:12,&quot;unpaired&quot;:10,&quot;startErrorMs&quot;:[500,750,1000,1250,1500,1750,2000],&quot;endErrorMs&quot;:[590,840,1090,1340,1590,1840,2090]},{&quot;caseName&quot;:&quot;drift&quot;,&quot;model&quot;:&quot;shift&quot;,&quot;rows&quot;:10,&quot;unpaired&quot;:6,&quot;startErrorMs&quot;:[0,250,500,750,1000,1250,1500],&quot;endErrorMs&quot;:[90,340,590,840,1090,1340,1590]},{&quot;caseName&quot;:&quot;drift&quot;,&quot;model&quot;:&quot;two&quot;,&quot;rows&quot;:7,&quot;unpaired&quot;:0,&quot;startErrorMs&quot;:[0,0,0,0,0,0,0],&quot;endErrorMs&quot;:[0,0,0,0,0,0,0]},{&quot;caseName&quot;:&quot;pause&quot;,&quot;model&quot;:&quot;raw&quot;,&quot;rows&quot;:11,&quot;unpaired&quot;:8,&quot;startErrorMs&quot;:[500,500,500,2000,2000,2000,2000],&quot;endErrorMs&quot;:[500,500,500,2000,2000,2000,2000]},{&quot;caseName&quot;:&quot;pause&quot;,&quot;model&quot;:&quot;shift&quot;,&quot;rows&quot;:11,&quot;unpaired&quot;:8,&quot;startErrorMs&quot;:[0,0,0,1500,1500,1500,1500],&quot;endErrorMs&quot;:[0,0,0,1500,1500,1500,1500]},{&quot;caseName&quot;:&quot;pause&quot;,&quot;model&quot;:&quot;two&quot;,&quot;rows&quot;:7,&quot;unpaired&quot;:0,&quot;startErrorMs&quot;:[0,-238,-476,714,476,238,0],&quot;endErrorMs&quot;:[-86,-324,-562,629,390,152,-86]},{&quot;caseName&quot;:&quot;pause&quot;,&quot;model&quot;:&quot;cuts&quot;,&quot;rows&quot;:7,&quot;unpaired&quot;:0,&quot;startErrorMs&quot;:[0,0,0,0,0,0,0],&quot;endErrorMs&quot;:[0,0,0,0,0,0,0]},{&quot;caseName&quot;:&quot;short&quot;,&quot;model&quot;:&quot;two&quot;,&quot;rows&quot;:8,&quot;unpaired&quot;:2,&quot;startErrorMs&quot;:[0,-238,-476,714,476,238,0],&quot;endErrorMs&quot;:[-86,-324,-562,671,390,152,-86]},{&quot;caseName&quot;:&quot;short&quot;,&quot;model&quot;:&quot;cuts&quot;,&quot;rows&quot;:7,&quot;unpaired&quot;:0,&quot;startErrorMs&quot;:[0,0,0,0,0,0,0],&quot;endErrorMs&quot;:[0,0,0,0,0,0,0]}]}" aria-label="对比字幕时间" hidden>
+      <div class="gap-options" role="group" aria-label="中文 B 轨"><button type="button" data-sample="drift" aria-pressed="false">匀速漂移</button><button type="button" data-sample="pause" aria-pressed="true">片中停顿</button><button type="button" data-sample="short" aria-pressed="false">第 4 句缩短</button><button type="button" data-sample="fixed" aria-pressed="false">固定偏移</button></div>
+      <div class="gap-control">
+        <label>校时方式<select id="gap-method"><option value="raw">原始时间</option><option value="shift">−500 ms</option><option value="two" selected>两点校时</option><option value="cuts">分段校时</option></select></label>
+        <button type="button" id="gap-reset">重置</button>
+      </div>
+      <div class="gap-console">
+        <div class="gap-score"><span id="gap-label"></span><strong id="gap-value"></strong></div>
+        <div class="gap-lane" data-lane="A"><b>A</b>
+        <div><span class="gap-copy" lang="en"></span><span class="gap-time"></span></div>
+        <svg viewBox="0 0 5000 28" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="0" y="3" width="5000" height="22" class="gap-rail"/>
+          <rect y="3" height="22" class="gap-bar"/><path d="M750 0v28" class="gap-zero"/>
+        </svg></div><div class="gap-lane" data-lane="B"><b>B</b>
+        <div><span class="gap-copy" lang="zh-CN"></span><span class="gap-time"></span></div>
+        <svg viewBox="0 0 5000 28" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="0" y="3" width="5000" height="22" class="gap-rail"/>
+          <rect y="3" height="22" class="gap-bar"/><path d="M750 0v28" class="gap-zero"/>
+        </svg></div>
+        <div class="gap-scale" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="gap-cues" role="group" aria-label="选择台词"><button type="button" data-cue="0" aria-pressed="false"><b>1</b><span></span></button><button type="button" data-cue="1" aria-pressed="false"><b>2</b><span></span></button><button type="button" data-cue="2" aria-pressed="false"><b>3</b><span></span></button><button type="button" data-cue="3" aria-pressed="true"><b>4</b><span></span></button><button type="button" data-cue="4" aria-pressed="false"><b>5</b><span></span></button><button type="button" data-cue="5" aria-pressed="false"><b>6</b><span></span></button><button type="button" data-cue="6" aria-pressed="false"><b>7</b><span></span></button></div>
+        <div class="gap-legend">点选台词 · B 轨起点减去 A 轨起点，单位为毫秒</div>
+      </div>
+      <output id="gap-status" aria-live="polite" aria-atomic="true"></output>
+      <p class="gap-hint" id="gap-hint"></p>
+    </section>
+    <noscript><img class="gap-cover" width="1200" height="630" src="../../../share/subtitle-gap-zh.png" alt="两条字幕时间轴上，第 4 句分别从 17.000 秒和 17.714 秒开始，相差 714 毫秒。"></noscript>
+    <p>A 是英文基准，B 是按所选方法校时、尚未配对的中文译文。对比第 3、4 句。两点校时可以消除匀速漂移。换成片中停顿，第 3 句却早了 476 毫秒，第 4 句又晚了 714 毫秒。</p>
+    <h2>中间多停了 1.5 秒</h2>
+    <p>两份译文的首句都从 2.500 秒开始，末句都从 34.000 秒开始。英文对应的起点是 2.000 秒和 32.000 秒。对齐首尾，相当于把 31.5 秒压缩到 30 秒，速率为 20/21。</p>
+    <p>漂移版每隔 5.25 秒一句。停顿版每隔 5 秒一句，只有第 3 句到第 4 句隔了 6.5 秒。“看看柜台下面”原本从 19.000 秒开始，校时后变成 <code>2 + (19 − 2.5) × 20/21 ≈ 17.714 秒</code>。英文从 17.000 秒就开始了。</p>
+    <h2>为什么七对字幕会变成六对</h2>
+    <p>两句至少要重叠到较短一句时长的一半。停顿版的第 4 句重叠了 1,086 毫秒，超过 857.5 毫秒的门槛。配对后采用 A 轨的时间，所以两点校时后的漂移版与停顿版导出了<a href="../../../data/subtitle-gap/matched.srt">相同的双语 SRT</a>。 </p>
+    <p>把第 4 句在两份文件里的时长都从 1.8 秒缩短到 0.9 秒。起点仍相差 714 毫秒，重叠只剩 186 毫秒，低于 428.5 毫秒的门槛。<a href="../../../data/subtitle-gap/split.srt">短句版 SRT</a> 里，中英文拆成了两行，分别从 17.000 秒和 17.714 秒开始。</p>
+    <table class="gap-table">
+      <caption>Subtitle Loom · 七句虚构对白的实测结果</caption>
+      <thead><tr><th scope="col">样本</th><th scope="col">校时</th><th scope="col">最大误差 (ms)</th><th scope="col">行数</th><th scope="col">待匹配</th></tr></thead>
+      <tbody><tr>
+      <th scope="row">固定偏移</th><td>−500 ms</td>
+      <td>0</td><td>7</td><td>0</td></tr><tr>
+      <th scope="row">匀速漂移</th><td>−500 ms</td>
+      <td>1500</td><td>10</td><td>6</td></tr><tr>
+      <th scope="row">匀速漂移</th><td>两点校时</td>
+      <td>0</td><td>7</td><td>0</td></tr><tr>
+      <th scope="row">片中停顿</th><td>两点校时</td>
+      <td>714</td><td>7</td><td>0</td></tr><tr>
+      <th scope="row">片中停顿</th><td>分段校时</td>
+      <td>0</td><td>7</td><td>0</td></tr><tr>
+      <th scope="row">第 4 句缩短</th><td>两点校时</td>
+      <td>714</td><td>8</td><td>2</td></tr><tr>
+      <th scope="row">第 4 句缩短</th><td>分段校时</td>
+      <td>0</td><td>7</td><td>0</td></tr></tbody>
+    </table>
+    <p>最大误差取配对前七句起点差的绝对值中最大的一项。行数来自编辑器，保留全部待匹配行。样本使用合成时间，只测配对结果，没有录音。</p>
+    <h2>自己动手校准剪辑点</h2>
+    <p>把短句版英文 SRT 放在 A 轨，中文 VTT 放在 B 轨。用默认首尾时间做「两点校时」，找到两行待匹配字幕。接着点「重置 B 轨校时」，再打开「分段校时」。</p>
+    <div class="actions"><a class="open" href="https://technology1521.github.io/subtitle-loom/?lang=zh">打开 Subtitle Loom <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../../data/subtitle-gap/bakery-short.en.srt" download>短句版英文 SRT</a><a href="../../../data/subtitle-gap/bakery-short.zh.vtt" download>短句版中文 VTT</a></div>
+    <p>先把首句对到 <code>00:02.500 → 00:02.000</code>。点「添加分段」，给第 4 句填入 <code>00:19.000 → 00:17.000</code>。两次都把「从此句排除」留空。预览并应用，七句应该全部配对。</p>
+    <details class="key"><summary>其他输入与章节对照</summary>
+      <p><a href="../../../data/subtitle-gap/bakery.en.srt" download>英文基准</a> · <a href="../../../data/subtitle-gap/bakery-drift.zh.vtt" download>漂移版</a> · <a href="../../../data/subtitle-gap/bakery-pause.zh.vtt" download>停顿版</a> · <a href="../../../data/subtitle-gap/bakery-fixed.zh.vtt" download>固定偏移版</a></p>
+      <p>在 Cuefold 的 36 秒示例里分别导入停顿版和短句版的中文 VTT。两者导出的<a href="../../../data/subtitle-gap/chapters.vtt">章节文件</a>相同。第 4 章会一直延续到下一章起点 24 秒。要保留对白时长，请保存原字幕。</p>
+    </details>
+    <p>实验包内有六份输入和三份实际下载样例。解压后使用 Node.js 20 或以上版本运行 <code>node replay.cjs</code>，即可离线核对 12 次字幕导出和 4 次章节导出。</p>
+    <div class="actions"><a class="open" href="../../../data/subtitle-gap/bakery-sync.zip" download>下载实验包 · 13 KiB <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
+      <a href="../../../data/subtitle-gap/benchmarks.csv">手算基准</a><a href="../../../data/subtitle-gap/observed.json">实测记录</a></div>
+    <a class="related" href="../subtitle-drift/index.html"><small>Subtitle Loom</small><span>片头对上了，片尾为什么还是慢一拍？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <div class="end"><a class="open" href="https://technology1521.github.io/subtitle-loom/?lang=zh">打开 Subtitle Loom <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">浏览全部工具 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </article></main>
+<footer><span>© technology1521</span><a href="../../experiments/index.html">动手实测</a><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>

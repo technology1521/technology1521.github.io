@@ -1,0 +1,250 @@
+{
+  "files": {
+    "before.csv": {
+      "sha256": "7e01cdbcbc208320a1f819e75bd2552d8a3f75a785040cd724e61068c1b2bbda",
+      "rows": 8,
+      "physicalLines": 10,
+      "quantity": 27
+    },
+    "reordered.csv": {
+      "sha256": "d63349fdc06d73883f778c94e64344bcdb2801d505d70b772e37dfb4fa0e977b",
+      "rows": 8,
+      "physicalLines": 10,
+      "quantity": 27
+    },
+    "after.csv": {
+      "sha256": "d6a31827aa4236893a977ae52bf9680fd0ebf6f0dd573e9ee003ee2d0da6e09a",
+      "rows": 8,
+      "physicalLines": 10,
+      "quantity": 27
+    }
+  },
+  "reorderedMismatchesByPosition": 8,
+  "comparisons": {
+    "reordered": {
+      "keys": [
+        "OrderID",
+        "Line"
+      ],
+      "counts": {
+        "modified": 0,
+        "added": 0,
+        "removed": 0,
+        "same": 8,
+        "issue": 0,
+        "excluded": 0,
+        "cells": 0,
+        "changed": false,
+        "complete": true
+      },
+      "exit": 0,
+      "excludedGroups": [],
+      "changes": []
+    },
+    "order_only": {
+      "keys": [
+        "OrderID"
+      ],
+      "counts": {
+        "modified": 0,
+        "added": 0,
+        "removed": 0,
+        "same": 4,
+        "issue": 2,
+        "excluded": 8,
+        "cells": 0,
+        "changed": false,
+        "complete": false
+      },
+      "exit": 3,
+      "excludedGroups": [
+        {
+          "key": [
+            "0012"
+          ],
+          "beforeLines": [
+            2,
+            4
+          ],
+          "afterLines": [
+            7,
+            9
+          ]
+        },
+        {
+          "key": [
+            "0042"
+          ],
+          "beforeLines": [
+            6,
+            7
+          ],
+          "afterLines": [
+            5,
+            6
+          ]
+        }
+      ],
+      "changes": []
+    },
+    "order_and_line": {
+      "keys": [
+        "OrderID",
+        "Line"
+      ],
+      "counts": {
+        "modified": 2,
+        "added": 1,
+        "removed": 1,
+        "same": 5,
+        "issue": 0,
+        "excluded": 0,
+        "cells": 3,
+        "changed": true,
+        "complete": true
+      },
+      "exit": 1,
+      "excludedGroups": [],
+      "changes": [
+        {
+          "key": [
+            "0012",
+            "01"
+          ],
+          "status": "modified",
+          "beforeLine": 2,
+          "afterLine": 7,
+          "fields": [
+            {
+              "name": "Qty",
+              "before": "2",
+              "after": "4"
+            },
+            {
+              "name": "Note",
+              "before": "蓝卡 / Card, \"blue\"\n先装盒 / Box first",
+              "after": "蓝卡 / Card, \"blue\"\n后装盒 / Box last"
+            }
+          ]
+        },
+        {
+          "key": [
+            "0042",
+            "01"
+          ],
+          "status": "modified",
+          "beforeLine": 6,
+          "afterLine": 6,
+          "fields": [
+            {
+              "name": "Qty",
+              "before": "9",
+              "after": "7"
+            }
+          ]
+        },
+        {
+          "key": [
+            "0042",
+            "02"
+          ],
+          "status": "removed",
+          "beforeLine": 7,
+          "afterLine": null,
+          "fields": [
+            {
+              "name": "OrderID",
+              "before": "0042",
+              "after": null
+            },
+            {
+              "name": "Line",
+              "before": "02",
+              "after": null
+            },
+            {
+              "name": "Item",
+              "before": "黑夹 / Black clips",
+              "after": null
+            },
+            {
+              "name": "Qty",
+              "before": "3",
+              "after": null
+            },
+            {
+              "name": "Note",
+              "before": "小号 / Small",
+              "after": null
+            }
+          ]
+        },
+        {
+          "key": [
+            "0042",
+            "03"
+          ],
+          "status": "added",
+          "beforeLine": null,
+          "afterLine": 5,
+          "fields": [
+            {
+              "name": "OrderID",
+              "before": null,
+              "after": "0042"
+            },
+            {
+              "name": "Line",
+              "before": null,
+              "after": "03"
+            },
+            {
+              "name": "Item",
+              "before": null,
+              "after": "银夹 / Silver clips"
+            },
+            {
+              "name": "Qty",
+              "before": null,
+              "after": "3"
+            },
+            {
+              "name": "Note",
+              "before": null,
+              "after": "大号 / Large"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "numericOrderIDSimulation": {
+    "counts": {
+      "modified": 1,
+      "added": 1,
+      "removed": 1,
+      "same": 4,
+      "issue": 1,
+      "excluded": 4,
+      "cells": 1,
+      "changed": true,
+      "complete": false
+    },
+    "excludedGroups": [
+      {
+        "key": [
+          "12",
+          "01"
+        ],
+        "beforeLines": [
+          2,
+          5
+        ],
+        "afterLines": [
+          7,
+          10
+        ]
+      }
+    ]
+  }
+}

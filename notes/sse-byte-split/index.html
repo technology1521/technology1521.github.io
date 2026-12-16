@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>How did four SSE events turn into five? · technology1521</title>
+<meta name="description" content="Split an 83-byte ferry notice into two reads. Cut through 夜 at byte 24, then through a line ending at 52. The first cut can garble a character. The second can invent an event.">
+<link rel="canonical" href="https://technology1521.github.io/notes/sse-byte-split/">
+<link rel="alternate" type="application/atom+xml" title="technology1521 · Experiments" href="https://technology1521.github.io/feed.xml">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/sse-byte-split/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/sse-byte-split/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/sse-byte-split/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How did four SSE events turn into five? · technology1521">
+<meta property="og:description" content="Split an 83-byte ferry notice into two reads. Cut through 夜 at byte 24, then through a line ending at 52. The first cut can garble a character. The second can invent an event.">
+<meta property="og:url" content="https://technology1521.github.io/notes/sse-byte-split/">
+<meta property="og:image" content="https://technology1521.github.io/share/sse-byte-split-en.png">
+<meta property="og:image:alt" content="A ferry crosses the split between CR and LF. One extra blank line takes the SSE event count from four to five.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../site.js" defer></script>
+<link rel="stylesheet" href="../../chunk.css">
+<script src="../../chunk.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <a class="brand" href="../../index.html"><img src="../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="Main">
+    <a class="wide" href="../../experiments/index.html">Experiments</a>
+    <a class="wide" href="../../index.html#guides">Guides</a>
+    <a class="translation" href="../../zh/notes/sse-byte-split/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><article class="note chunk">
+    <div class="crumb"><a href="../../index.html#experiments">← Experiments</a><span>Stream Tape</span></div>
+    <h1>How did four SSE events turn into five?</h1>
+    <p class="intro">Split an 83-byte ferry notice into two reads. Cut through 夜 at byte 24, then through a line ending at 52. The first cut can garble a character. The second can invent an event.</p>
+    <section class="chunk-lab" aria-label="Simulated SSE reads" data-bytes="646174613a205069657220370d0a0d0a646174613a2020e5a49ce888aa20f09f9aa20d0a0d0a646174613a20202f204c6173740d0a646174613a2063616c6c0d0a0d0a646174613a205b444f4e455d0d0a0d0a">
+      <div class="chunk-title"><b>PIER 7 / NIGHT FERRY</b><span>UTF-8 · 83 B</span></div>
+      <div class="chunk-amounts"><span>First read · <b data-left>24</b> B</span><span>Second read · <b data-right>59</b> B</span></div>
+      <div class="chunk-bytes" role="group" aria-label="Four bytes on each side of the cut"><span><b>3A</b><small>:</small></span><span><b>20</b><small>SP</small></span><span><b>20</b><small>SP</small></span><span><b>E5</b><small>·</small></span><span><b>A4</b><small>·</small></span><span><b>9C</b><small>·</small></span><span><b>E8</b><small>·</small></span><span><b>88</b><small>·</small></span></div>
+      <div class="chunk-controls" hidden>
+        <div class="chunk-scrub"><span>1</span><input id="chunk-split" type="range" aria-label="Split after byte" min="1" max="82" step="1" value="24"><span>82</span></div>
+        <div class="chunk-presets"><button type="button" data-cut="16" aria-pressed="false">16 · Boundary</button><button type="button" data-cut="24" aria-pressed="true">24 · 夜</button><button type="button" data-cut="32" aria-pressed="false">32 · Ship</button><button type="button" data-cut="52" aria-pressed="false">52 · CR | LF</button></div>
+      </div>
+      <p class="chunk-feedback" role="status">Cut 24 splits the first byte of 夜 from its last two. Decoding the reads separately produces three replacement characters.</p>
+      <div class="chunk-output"><div class="chunk-result" data-result="0" data-exact="false">
+      <div class="chunk-status"><span>Decode each read</span><output>Changed · 4 events</output></div>
+      <code>Pier 7 ���航 🚢 / Last
+call</code>
+    </div><div class="chunk-result" data-result="1" data-exact="true">
+      <div class="chunk-status"><span>Normalize each read</span><output>Match · 4 events</output></div>
+      <code>Pier 7 夜航 🚢 / Last
+call</code>
+    </div><div class="chunk-result" data-result="2" data-exact="false">
+      <div class="chunk-status"><span>Reset event parser</span><output>Changed · 3 events</output></div>
+      <code>Pier 7 / Last
+call</code>
+    </div><div class="chunk-result" data-result="3" data-exact="true">
+      <div class="chunk-status"><span>Carry all state</span><output>Match · 4 events</output></div>
+      <code>Pier 7 夜航 🚢 / Last
+call</code>
+    </div></div>
+    </section>
+    <span class="chunk-guide">The orange line marks the cut. SP is a space. A dot marks a non-ASCII byte. Counts include the final [DONE] message.</span>
+    <h2>One line break, two events</h2>
+    <p>The third message has two data lines. A single CRLF separates them. A blank line ends the message. At cut 52, one read ends in CR and the next starts with LF.</p>
+    <figure><figcaption>Byte 52 · the original split</figcaption><pre><code>data:  / Last\r | \ndata: call\r\n\r\n</code></pre></figure>
+    <p>Normalize each half on its own and you get two LFs. The extra blank line splits the message. The third and fourth events now join as <code>Lastcall</code> with no line break. The original end marker becomes event five.</p>
+    <h2>How many cuts changed the messages?</h2>
+    <p>We compared the four expected payloads at every possible split into two reads. Even one missing space, changed line break or lost event counts as a mismatch.</p>
+    <div class="chunk-data"><div class="chunk-summary"><span>Decode each read</span><b>7 / 82</b></div><div class="chunk-summary"><span>Normalize each read</span><b>1 / 82</b></div><div class="chunk-summary"><span>Reset event parser</span><b>75 / 82</b></div><div class="chunk-summary"><span>Carry all state</span><b>0 / 82</b></div></div>
+    <p>Keep a single UTF-8 decoder across reads. Carry the unfinished line, pending data fields and a trailing CR into the next read. Flush the decoder at EOF. The same approach also passed with one byte per read.</p>
+    <details class="key"><summary>Read the full synthetic input</summary>
+      <figure><figcaption>pier.sse · UTF-8 · CRLF</figcaption><pre><code>data: Pier 7
+
+data:  夜航 🚢
+
+data:  / Last
+data: call
+
+data: [DONE]
+
+</code></pre></figure>
+      <p>A space immediately after the colon is removed. The second space in lines two and three of the payloads is intentional. This example uses data fields only. The application treats [DONE] as an end marker.</p>
+    </details>
+    <h2>What does Stream Tape see?</h2>
+    <p>This page simulates reads. Stream Tape opens a saved capture. Download the original and either altered file, then use <strong>Import stream</strong> for each one. Compare the event count and <strong>Save .txt</strong> output.</p>
+    <div class="actions"><a class="open" href="https://technology1521.github.io/stream-tape/#sample=orbit&amp;event=20&amp;lang=en">Open Stream Tape <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../data/sse-byte-split/pier.sse" download>Original · 4 events</a><a href="../../data/sse-byte-split/replaced.sse" download>Garbled · 4</a><a href="../../data/sse-byte-split/extra-line.sse" download>Extra line · 5</a></div>
+    <p>All three files showed <strong>Complete</strong>. Even the file with <code>���</code> contains valid UTF-8. A saved file cannot tell us where its bytes were originally split. These samples have no timestamps, so replay timing is simulated.</p>
+    <p>Try a fourth file with <a href="../../data/sse-byte-split/missing-blank.sse" download>the closing blank line removed</a>. Chrome EventSource delivered only three events. Stream Tape recovered the fourth and flagged the missing separator.</p>
+    <h2>Repeat the experiment</h2>
+    <p>Extract the lab and run <code>node experiment.cjs</code> with Node.js 20 or newer. The script generates six fictional captures and checks the 82 cuts using built-in modules. The JSON includes the failed offsets and the file import results from Stream Tape af430e2.</p>
+    <div class="actions"><a class="open" href="../../data/sse-byte-split/sse-byte-split.zip" download>Download lab · 21 KiB <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a><a href="../../data/sse-byte-split/results.json">Results · JSON</a></div>
+    <a class="related" href="../sse-timing/index.html"><small>Stream Tape</small><span>Where did those 820 milliseconds go?</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <div class="end"><a class="open" href="https://technology1521.github.io/stream-tape/#sample=orbit&amp;event=20&amp;lang=en">Open Stream Tape <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">Browse all tools <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </article></main>
+<footer><span>© technology1521</span><a href="../../experiments/index.html">Experiments</a><a href="https://github.com/technology1521/technology1521.github.io">Site source <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>

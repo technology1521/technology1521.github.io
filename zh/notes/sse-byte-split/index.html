@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>4 条 SSE 消息怎么变成了 5 条？ · technology1521</title>
+<meta name="description" content="把一条 83 字节的夜航通知分两次读完。在第 24 字节后切开，可能读出乱码。换到第 52 字节后，可能多出一条消息。">
+<link rel="canonical" href="https://technology1521.github.io/zh/notes/sse-byte-split/">
+<link rel="alternate" type="application/atom+xml" title="technology1521 · 动手实测" href="https://technology1521.github.io/zh/feed.xml">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/sse-byte-split/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/sse-byte-split/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/sse-byte-split/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="4 条 SSE 消息怎么变成了 5 条？ · technology1521">
+<meta property="og:description" content="把一条 83 字节的夜航通知分两次读完。在第 24 字节后切开，可能读出乱码。换到第 52 字节后，可能多出一条消息。">
+<meta property="og:url" content="https://technology1521.github.io/zh/notes/sse-byte-split/">
+<meta property="og:image" content="https://technology1521.github.io/share/sse-byte-split-zh.png">
+<meta property="og:image:alt" content="渡船驶过 CR 和 LF 之间的切点。多出的空行让 SSE 消息从 4 条变成 5 条。">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../site.css">
+<script src="../../../site.js" defer></script>
+<link rel="stylesheet" href="../../../chunk.css">
+<script src="../../../chunk.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">跳到正文</a>
+<header>
+  <a class="brand" href="../../index.html"><img src="../../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="主导航">
+    <a class="wide" href="../../experiments/index.html">实测</a>
+    <a class="wide" href="../../index.html#guides">案例</a>
+    <a class="translation" href="../../../notes/sse-byte-split/index.html" lang="en" hreflang="en">EN</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><article class="note chunk">
+    <div class="crumb"><a href="../../index.html#experiments">← 动手实测</a><span>Stream Tape</span></div>
+    <h1>4 条 SSE 消息怎么变成了 5 条？</h1>
+    <p class="intro">把一条 83 字节的夜航通知分两次读完。在第 24 字节后切开，可能读出乱码。换到第 52 字节后，可能多出一条消息。</p>
+    <section class="chunk-lab" aria-label="模拟分段读取 SSE" data-bytes="646174613a205069657220370d0a0d0a646174613a2020e5a49ce888aa20f09f9aa20d0a0d0a646174613a20202f204c6173740d0a646174613a2063616c6c0d0a0d0a646174613a205b444f4e455d0d0a0d0a">
+      <div class="chunk-title"><b>7 号码头 / 夜航</b><span>UTF-8 · 83 B</span></div>
+      <div class="chunk-amounts"><span>第一段 · <b data-left>24</b> B</span><span>第二段 · <b data-right>59</b> B</span></div>
+      <div class="chunk-bytes" role="group" aria-label="切点两侧各四个字节"><span><b>3A</b><small>:</small></span><span><b>20</b><small>SP</small></span><span><b>20</b><small>SP</small></span><span><b>E5</b><small>·</small></span><span><b>A4</b><small>·</small></span><span><b>9C</b><small>·</small></span><span><b>E8</b><small>·</small></span><span><b>88</b><small>·</small></span></div>
+      <div class="chunk-controls" hidden>
+        <div class="chunk-scrub"><span>1</span><input id="chunk-split" type="range" aria-label="切点所在字节" min="1" max="82" step="1" value="24"><span>82</span></div>
+        <div class="chunk-presets"><button type="button" data-cut="16" aria-pressed="false">16 · 事件末尾</button><button type="button" data-cut="24" aria-pressed="true">24 · 夜</button><button type="button" data-cut="32" aria-pressed="false">32 · 轮船</button><button type="button" data-cut="52" aria-pressed="false">52 · CR | LF</button></div>
+      </div>
+      <p class="chunk-feedback" role="status">切点 24 把「夜」的第一个字节和后两个字节分开。分别解码就会出现三个替换字符。</p>
+      <div class="chunk-output"><div class="chunk-result" data-result="0" data-exact="false">
+      <div class="chunk-status"><span>分段解码</span><output>有变化 · 4 条</output></div>
+      <code>Pier 7 ���航 🚢 / Last
+call</code>
+    </div><div class="chunk-result" data-result="1" data-exact="true">
+      <div class="chunk-status"><span>分段转换换行</span><output>相同 · 4 条</output></div>
+      <code>Pier 7 夜航 🚢 / Last
+call</code>
+    </div><div class="chunk-result" data-result="2" data-exact="false">
+      <div class="chunk-status"><span>分段解析事件</span><output>有变化 · 3 条</output></div>
+      <code>Pier 7 / Last
+call</code>
+    </div><div class="chunk-result" data-result="3" data-exact="true">
+      <div class="chunk-status"><span>保留全部状态</span><output>相同 · 4 条</output></div>
+      <code>Pier 7 夜航 🚢 / Last
+call</code>
+    </div></div>
+    </section>
+    <span class="chunk-guide">橙线标出切点。SP 表示空格，圆点表示非 ASCII 字节。条数包含末尾的 [DONE]。</span>
+    <h2>一个换行怎么多出一条消息？</h2>
+    <p>第三条消息有两行 data，中间只有一次换行。SSE 遇到空行才会结束这条消息。切点 52 刚好把换行拆开，前一段末尾是 CR，后一段开头是 LF。</p>
+    <figure><figcaption>第 52 字节后切开</figcaption><pre><code>data:  / Last\r | \ndata: call\r\n\r\n</code></pre></figure>
+    <p>分别转换两边的换行，结果就成了两个 LF。多出的空行把一条消息拆成两条。导出时，第三、第四条直接拼成 <code>Lastcall</code>，中间的换行消失了。原来的结束标记排到了第五条。</p>
+    <h2>82 个切点中，有几处改变了消息？</h2>
+    <p>把同样的 83 字节从每个内部位置切成两段，逐条对照四条预期消息。少一个空格、换行有变化或丢掉整条消息，都算一次不匹配。</p>
+    <div class="chunk-data"><div class="chunk-summary"><span>分段解码</span><b>7 / 82</b></div><div class="chunk-summary"><span>分段转换换行</span><b>1 / 82</b></div><div class="chunk-summary"><span>分段解析事件</span><b>75 / 82</b></div><div class="chunk-summary"><span>保留全部状态</span><b>0 / 82</b></div></div>
+    <p>整条流共用一个 UTF-8 解码器。把未读完的行、已经读到的 data 字段和末尾的 CR 状态保留到下一段，最后刷新解码器。每次只读一个字节时，这种做法也通过了。</p>
+    <details class="key"><summary>查看完整合成输入</summary>
+      <figure><figcaption>pier.sse · UTF-8 · CRLF</figcaption><pre><code>data: Pier 7
+
+data:  夜航 🚢
+
+data:  / Last
+data: call
+
+data: [DONE]
+
+</code></pre></figure>
+      <p>冒号后的第一个空格会被移除。第二、三条消息开头特意保留了第二个空格。样例只用 data 字段，并约定用 [DONE] 表示结束。</p>
+    </details>
+    <h2>Stream Tape 能看出哪里出错吗？</h2>
+    <p>本页模拟分段读取。Stream Tape 检查已经保存的文件。下载原始记录和一份改写后的记录，在工具里分别点「导入记录」，对照事件数量和「保存 .txt」导出的正文。</p>
+    <div class="actions"><a class="open" href="https://technology1521.github.io/stream-tape/#sample=orbit&amp;event=20&amp;lang=zh">打开 Stream Tape <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../../data/sse-byte-split/pier.sse" download>原始记录 · 4 条</a><a href="../../../data/sse-byte-split/replaced.sse" download>乱码 · 4 条</a><a href="../../../data/sse-byte-split/extra-line.sse" download>多出空行 · 5 条</a></div>
+    <p>实测三份文件都显示「已结束」。即使正文里已有 <code>���</code>，文件仍可能是合法的 UTF-8。原先在哪里分段，无法从保存的文件里推断。样例没有时间戳，回放使用模拟时序。</p>
+    <p>再试一份<a href="../../../data/sse-byte-split/missing-blank.sse" download>末尾缺少空行的记录</a>。Chrome 的 EventSource 只派发前三条消息。Stream Tape 保留了第四条，并提示末尾缺少空行。</p>
+    <h2>在本地复跑</h2>
+    <p>解压后用 Node.js 20 或更新版本运行 <code>node experiment.cjs</code>。脚本只用内置模块，生成六份合成记录并检查 82 个切点。结果文件包含出错的切点和 Stream Tape af430e2 的导入实测。</p>
+    <div class="actions"><a class="open" href="../../../data/sse-byte-split/sse-byte-split.zip" download>下载实验包 · 21 KiB <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a><a href="../../../data/sse-byte-split/results.json">实测数据 · JSON</a></div>
+    <a class="related" href="../sse-timing/index.html"><small>Stream Tape</small><span>AI 回复停了 820 毫秒，卡在哪两条事件之间？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <div class="end"><a class="open" href="https://technology1521.github.io/stream-tape/#sample=orbit&amp;event=20&amp;lang=zh">打开 Stream Tape <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">浏览全部工具 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </article></main>
+<footer><span>© technology1521</span><a href="../../experiments/index.html">动手实测</a><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>

@@ -8,6 +8,7 @@
 <title>One SKU, two stores. Which stock count changed? · Rowshift</title>
 <meta name="description" content="Someone sorted the rows and moved a column. A two-column key still finds the store with two extra units.">
 <link rel="canonical" href="https://technology1521.github.io/notes/compare-csv-by-key/">
+<link rel="alternate" type="application/atom+xml" title="technology1521 · Experiments" href="https://technology1521.github.io/feed.xml">
 <link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/compare-csv-by-key/">
 <link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/compare-csv-by-key/">
 <link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/compare-csv-by-key/">
@@ -27,6 +28,7 @@
 <header>
   <a class="brand" href="../../index.html"><img src="../../icon.svg" alt="" width="36" height="36">technology1521</a>
   <nav aria-label="Main">
+    <a class="wide" href="../../experiments/index.html">Experiments</a>
     <a class="wide" href="../../index.html#guides">Guides</a>
     <a class="translation" href="../../zh/notes/compare-csv-by-key/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
     <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
@@ -51,8 +53,8 @@ A-10,NY,12
 A-10,LA,9</code></pre></figure><figure><figcaption><b>After</b><button hidden data-copy>Copy</button></figcaption><pre tabindex="0"><code>Store,SKU,Stock
 LA,A-10,9
 NY,A-10,14</code></pre></figure><h2>Choose a key that survives a stock change</h2><p>Use <b>Match by</b> to select <b>SKU</b> and <b>Store</b>. Store alone happens to be unique today. That would stop working as soon as a second product arrived. Stock itself changes, so it would be an unreliable key.</p><div class="scroll"><table><thead><tr><th scope="col">SKU</th><th scope="col">Store</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">A-10</th><td>NY</td><td>12</td><td><ins>14</ins></td></tr><tr><th scope="row">A-10</th><td>LA</td><td>9</td><td>9</td></tr></tbody></table></div><p>Look for one modified row, one unchanged row and no additions or removals. The NY row moved from line 2 to line 3. The two-unit increase is the only value change.</p><h2>Try the larger example in a terminal</h2><p>The <a href="https://github.com/technology1521/rowshift/archive/refs/heads/main.zip">source ZIP</a> includes two exports with prices and inventory. With Node.js 20+ in the extracted folder, compare the CSV with the reordered TSV.</p><figure><figcaption><b>Rowshift</b><button hidden data-copy>Copy</button></figcaption><pre tabindex="0"><code>node cli.cjs examples/before.csv examples/after.tsv --key SKU --key Store --summary-json</code></pre></figure><p>Two rows changed, one was added, one was removed and one stayed the same. Exit code 1 means differences were found. Remove <code>--key Store</code> and four ambiguous rows are excluded. The exit code becomes 3 and <code>complete</code> becomes false.</p><h2>Check before exporting</h2><p>Temporarily switch to SKU alone to see the duplicate group. Rowshift keeps ambiguous records out of the export. Restore the two-column key, then export JSON to preserve the original text, including any leading zeros.</p>
-    <div class="end"><a class="open" href="https://technology1521.github.io/rowshift/?lang=en">Open Rowshift <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">Browse all tools <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    <a class="related research" href="../csv-order-lines/index.html"><small>Spreadsheets · Rowshift</small><span>Both CSVs total 27 units. What changed?</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><div class="end"><a class="open" href="https://technology1521.github.io/rowshift/?lang=en">Open Rowshift <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">Browse all tools <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
   </article></main>
-<footer><span>© technology1521</span><a href="https://github.com/technology1521/technology1521.github.io">Site source <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+<footer><span>© technology1521</span><a href="../../experiments/index.html">Experiments</a><a href="https://github.com/technology1521/technology1521.github.io">Site source <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
 </body>
 </html>

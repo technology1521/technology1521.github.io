@@ -1,0 +1,397 @@
+{
+  "version": 1,
+  "loomCommit": "9b82711eb7f30266c270eda3c47be3790fca80f1",
+  "cuefoldCommit": "48cf5b5da6356253046cedd9f034180a2520d5f5",
+  "loom": [
+    {
+      "caseName": "fixed",
+      "model": "raw",
+      "rows": 7,
+      "unpaired": 0,
+      "startErrorMs": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "endErrorMs": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "srtSHA256": "bb636a1292e5b4307c3175d4a49d0ed188b175ad63efefbb0e97e999560cd366"
+    },
+    {
+      "caseName": "fixed",
+      "model": "shift",
+      "rows": 7,
+      "unpaired": 0,
+      "startErrorMs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "endErrorMs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "srtSHA256": "bb636a1292e5b4307c3175d4a49d0ed188b175ad63efefbb0e97e999560cd366"
+    },
+    {
+      "caseName": "fixed",
+      "model": "two",
+      "rows": 7,
+      "unpaired": 0,
+      "startErrorMs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "endErrorMs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "srtSHA256": "bb636a1292e5b4307c3175d4a49d0ed188b175ad63efefbb0e97e999560cd366"
+    },
+    {
+      "caseName": "drift",
+      "model": "raw",
+      "rows": 12,
+      "unpaired": 10,
+      "startErrorMs": [
+        500,
+        750,
+        1000,
+        1250,
+        1500,
+        1750,
+        2000
+      ],
+      "endErrorMs": [
+        590,
+        840,
+        1090,
+        1340,
+        1590,
+        1840,
+        2090
+      ],
+      "srtSHA256": "732d7be1ee6e107e588a6924e37100965466acd15b86beb4ed3d61ed0fcd531d"
+    },
+    {
+      "caseName": "drift",
+      "model": "shift",
+      "rows": 10,
+      "unpaired": 6,
+      "startErrorMs": [
+        0,
+        250,
+        500,
+        750,
+        1000,
+        1250,
+        1500
+      ],
+      "endErrorMs": [
+        90,
+        340,
+        590,
+        840,
+        1090,
+        1340,
+        1590
+      ],
+      "srtSHA256": "a54306bb009f5856665cb6be0f921f820720467b52748a377d229b2c511a8933"
+    },
+    {
+      "caseName": "drift",
+      "model": "two",
+      "rows": 7,
+      "unpaired": 0,
+      "startErrorMs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "endErrorMs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "srtSHA256": "bb636a1292e5b4307c3175d4a49d0ed188b175ad63efefbb0e97e999560cd366"
+    },
+    {
+      "caseName": "pause",
+      "model": "raw",
+      "rows": 11,
+      "unpaired": 8,
+      "startErrorMs": [
+        500,
+        500,
+        500,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "endErrorMs": [
+        500,
+        500,
+        500,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "srtSHA256": "7d0ef75910eba6b185e14e835139ea2e213a11352fd4bf536e4237b18d1fd966"
+    },
+    {
+      "caseName": "pause",
+      "model": "shift",
+      "rows": 11,
+      "unpaired": 8,
+      "startErrorMs": [
+        0,
+        0,
+        0,
+        1500,
+        1500,
+        1500,
+        1500
+      ],
+      "endErrorMs": [
+        0,
+        0,
+        0,
+        1500,
+        1500,
+        1500,
+        1500
+      ],
+      "srtSHA256": "e90303b83434abff3179915d5a92a46e139e1f61c86b568636b1b19dac8409cb"
+    },
+    {
+      "caseName": "pause",
+      "model": "two",
+      "rows": 7,
+      "unpaired": 0,
+      "startErrorMs": [
+        0,
+        -238,
+        -476,
+        714,
+        476,
+        238,
+        0
+      ],
+      "endErrorMs": [
+        -86,
+        -324,
+        -562,
+        629,
+        390,
+        152,
+        -86
+      ],
+      "srtSHA256": "bb636a1292e5b4307c3175d4a49d0ed188b175ad63efefbb0e97e999560cd366"
+    },
+    {
+      "caseName": "pause",
+      "model": "cuts",
+      "rows": 7,
+      "unpaired": 0,
+      "startErrorMs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "endErrorMs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "srtSHA256": "bb636a1292e5b4307c3175d4a49d0ed188b175ad63efefbb0e97e999560cd366"
+    },
+    {
+      "caseName": "short",
+      "model": "two",
+      "rows": 8,
+      "unpaired": 2,
+      "startErrorMs": [
+        0,
+        -238,
+        -476,
+        714,
+        476,
+        238,
+        0
+      ],
+      "endErrorMs": [
+        -86,
+        -324,
+        -562,
+        671,
+        390,
+        152,
+        -86
+      ],
+      "srtSHA256": "354a5124a66188c7b4dc7695b663f3411aa8c4ae69c8b6aae874b4e50ed7758c"
+    },
+    {
+      "caseName": "short",
+      "model": "cuts",
+      "rows": 7,
+      "unpaired": 0,
+      "startErrorMs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "endErrorMs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "srtSHA256": "1faca4504f6ad3dccf5e607a6a80a07c3f53029af1e485a0882721b1754fda5e"
+    }
+  ],
+  "cuefold": [
+    {
+      "caseName": "fixed",
+      "startsMs": [
+        2500,
+        7500,
+        12500,
+        17500,
+        22500,
+        27500,
+        32500
+      ],
+      "endsMs": [
+        7500,
+        12500,
+        17500,
+        22500,
+        27500,
+        32500,
+        36000
+      ],
+      "chapterSHA256": "4643d017cfc23716393a03e389fd109f7c2022f51d397a186f1d3970f4eb0e61"
+    },
+    {
+      "caseName": "drift",
+      "startsMs": [
+        2500,
+        7750,
+        13000,
+        18250,
+        23500,
+        28750,
+        34000
+      ],
+      "endsMs": [
+        7750,
+        13000,
+        18250,
+        23500,
+        28750,
+        34000,
+        36000
+      ],
+      "chapterSHA256": "cf296a5a5530a3970faeeb17304af6b4b20bcf6da60da8687005b4f36b2020b3"
+    },
+    {
+      "caseName": "pause",
+      "startsMs": [
+        2500,
+        7500,
+        12500,
+        19000,
+        24000,
+        29000,
+        34000
+      ],
+      "endsMs": [
+        7500,
+        12500,
+        19000,
+        24000,
+        29000,
+        34000,
+        36000
+      ],
+      "chapterSHA256": "c1d9dae6bed68c9a8e7e48bc3486045b19ebbd7e1b337e982059dcc9597daad5"
+    },
+    {
+      "caseName": "short",
+      "startsMs": [
+        2500,
+        7500,
+        12500,
+        19000,
+        24000,
+        29000,
+        34000
+      ],
+      "endsMs": [
+        7500,
+        12500,
+        19000,
+        24000,
+        29000,
+        34000,
+        36000
+      ],
+      "chapterSHA256": "c1d9dae6bed68c9a8e7e48bc3486045b19ebbd7e1b337e982059dcc9597daad5"
+    }
+  ]
+}

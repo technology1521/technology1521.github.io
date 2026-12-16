@@ -1,0 +1,121 @@
+{
+  "keys": [
+    "OrderID",
+    "Line"
+  ],
+  "columns": {
+    "added": [],
+    "removed": []
+  },
+  "changes": [
+    {
+      "status": "modified",
+      "key": [
+        "0012",
+        "01"
+      ],
+      "beforeLine": 2,
+      "afterLine": 7,
+      "fields": [
+        {
+          "name": "Qty",
+          "before": "2",
+          "after": "4"
+        },
+        {
+          "name": "Note",
+          "before": "蓝卡 / Card, \"blue\"\n先装盒 / Box first",
+          "after": "蓝卡 / Card, \"blue\"\n后装盒 / Box last"
+        }
+      ]
+    },
+    {
+      "status": "modified",
+      "key": [
+        "0042",
+        "01"
+      ],
+      "beforeLine": 6,
+      "afterLine": 6,
+      "fields": [
+        {
+          "name": "Qty",
+          "before": "9",
+          "after": "7"
+        }
+      ]
+    },
+    {
+      "status": "added",
+      "key": [
+        "0042",
+        "03"
+      ],
+      "beforeLine": null,
+      "afterLine": 5,
+      "fields": [
+        {
+          "name": "Note",
+          "before": null,
+          "after": "大号 / Large"
+        },
+        {
+          "name": "Qty",
+          "before": null,
+          "after": "3"
+        },
+        {
+          "name": "Line",
+          "before": null,
+          "after": "03"
+        },
+        {
+          "name": "Item",
+          "before": null,
+          "after": "银夹 / Silver clips"
+        },
+        {
+          "name": "OrderID",
+          "before": null,
+          "after": "0042"
+        }
+      ]
+    },
+    {
+      "status": "removed",
+      "key": [
+        "0042",
+        "02"
+      ],
+      "beforeLine": 7,
+      "afterLine": null,
+      "fields": [
+        {
+          "name": "OrderID",
+          "before": "0042",
+          "after": null
+        },
+        {
+          "name": "Line",
+          "before": "02",
+          "after": null
+        },
+        {
+          "name": "Item",
+          "before": "黑夹 / Black clips",
+          "after": null
+        },
+        {
+          "name": "Qty",
+          "before": "3",
+          "after": null
+        },
+        {
+          "name": "Note",
+          "before": "小号 / Small",
+          "after": null
+        }
+      ]
+    }
+  ]
+}

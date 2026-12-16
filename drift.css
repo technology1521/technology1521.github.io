@@ -1,0 +1,67 @@
+.drift .gap-lab{--mint:#a3eccb;--peach:#ffb485;--dark:#142e2d;background:#e7eee6;border:1px solid #b1c6bb;border-radius:10px;padding:15px;color:var(--dark)}
+.drift .gap-options,.drift .gap-cues{display:grid;gap:5px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.drift .gap-lab button,.drift .gap-lab select{font:600 15px/1.3 var(--wide);color:inherit;min-height:42px;min-width:0;padding:5px 8px;border:1px solid #9fbaae;border-radius:5px}
+.drift .gap-options button:hover,.drift #gap-reset:hover{background:#d1e4d9}
+.drift .gap-options button[aria-pressed=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.drift .gap-control,.drift .gap-control label,.drift .gap-score,.drift .gap-scale,.drift .gap-lane>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.drift .gap-control{margin:9px 0 13px}
+.drift .gap-control label{font-size:15px;font-weight:600}
+.drift .gap-control select{background:#fffef8;cursor:pointer}
+.drift #gap-reset{padding-inline:14px;border-color:transparent;text-decoration:underline}
+.drift .gap-console{background:var(--dark);color:#f9f7e8;border-radius:6px;padding:16px 22px}
+.drift .gap-score{margin-bottom:14px;border-bottom:1px solid #46615b;padding-bottom:12px}
+.drift #gap-label{font:600 16px/1.3 var(--wide)}
+.drift #gap-value{font:700 clamp(25px,5vw,44px)/1 var(--code);color:var(--peach);letter-spacing:-.055em;white-space:nowrap}
+.drift .gap-lane{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:baseline;gap:1px 8px;margin-top:9px;--tint:var(--mint)}
+.drift .gap-lane[data-lane=B]{--tint:var(--peach)}
+.drift .gap-lane>b{color:var(--tint);grid-row:1/3;font:700 18px var(--code)}
+.drift .gap-copy{font-size:17px;font-weight:600}
+.drift .gap-time,.drift .gap-scale{font:14px/1.3 var(--code);color:#e2eee7}
+.drift .gap-time{white-space:nowrap}
+.drift .gap-lane svg{width:100%;height:28px;display:block}
+.drift .gap-rail{fill:#2d4846}
+.drift .gap-bar{fill:var(--tint)}
+.drift .gap-zero{stroke:#ffffff;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-dasharray:3 2}
+.drift .gap-scale{margin:3px 0 15px 30px;font-size:12px;color:#c4d8cf}
+.drift .gap-cues{grid-template-columns:repeat(7,minmax(0,1fr))}
+.drift .gap-cues button{display:grid;gap:2px;justify-items:center;padding:6px 0;min-height:56px;border-color:#708884;font:600 15px/1.25 var(--code)}
+.drift .gap-cues button:hover{background:#2d4846}
+.drift .gap-cues button:focus-visible{outline-color:var(--mint);outline-offset:1px}
+.drift .gap-cues button[aria-pressed=true]{background:var(--peach);color:var(--dark);border-color:var(--peach)}
+.drift .gap-cues button span{font-weight:400;font-size:14px}
+.drift .gap-legend{font-size:13px;margin-top:9px;color:#c4d8cf}
+.drift #gap-status{display:block;margin:14px 2px 0;font-size:16px;font-weight:650}
+.drift .gap-hint{font-size:15px;line-height:1.45;margin:5px 2px 0;color:#3a514b}
+.drift .gap-cover{display:block;width:100%;height:auto}
+.drift .gap-table caption{text-align:left;font-size:15px;margin-bottom:8px;color:var(--muted)}
+.drift .gap-table tr>:nth-child(n+3){text-align:right}
+.drift .gap-table tbody th{font-weight:500}
+.drift .gap-table tbody tr:nth-child(4){background:#fae2ce}
+@media(max-width:640px){
+  .drift .gap-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .drift .gap-lab{padding:10px}
+  .drift .gap-console{padding:14px 11px}
+  .drift .gap-lane>div{display:grid;gap:1px}
+  .drift .gap-copy{font-size:16px}
+  .drift .gap-cues{gap:3px}
+  .drift .gap-cues button span,.drift .gap-scale{font-size:12px}
+  .drift .gap-table :is(th,td){font-size:13px;padding:8px 4px}
+  .drift .gap-table th{hyphens:auto}
+  .drift .gap-score{gap:4px}
+  .drift #gap-label{font-size:14px}
+  .drift .gap-control label,.drift .gap-lab select,.drift .gap-lab button{font-size:14px}
+  .drift #gap-reset{padding-inline:6px}
+}
+@media(max-width:400px){
+  .drift .gap-lab{padding:8px}
+  .drift .gap-console{padding:12px 8px}
+  .drift .gap-cues button span{font-size:10px;letter-spacing:-.04em}
+  .drift .gap-table :is(th,td){padding:8px 3px;font-size:12px}
+  .drift .gap-lane{gap:1px 2px}
+  .drift .gap-scale{margin-left:24px}
+  .drift .gap-control label{gap:4px}
+}
+@media print{
+  .drift .gap-lab{print-color-adjust:exact;break-inside:avoid}
+  .drift #gap-reset,.drift .gap-hint{display:none}
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>动手实测 · technology1521</title>
+<meta name="description" content="动手改一个条件，看看结果怎么变。每篇都有样本和复现步骤，下载后就能自己验证。">
+<link rel="canonical" href="https://technology1521.github.io/zh/experiments/">
+<link rel="alternate" type="application/atom+xml" title="technology1521 · 动手实测" href="https://technology1521.github.io/zh/feed.xml">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/experiments/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/experiments/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/experiments/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="动手实测 · technology1521">
+<meta property="og:description" content="动手改一个条件，看看结果怎么变。每篇都有样本和复现步骤，下载后就能自己验证。">
+<meta property="og:url" content="https://technology1521.github.io/zh/experiments/">
+<meta property="og:image" content="https://technology1521.github.io/share/experiments-zh.png">
+<meta property="og:image:alt" content="用一张 Git 唱片、一块截图遮挡和一份 ZIP 文件做三次实验。">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../experiments.css">
+<script src="../../site.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">跳到正文</a>
+<header>
+  <a class="brand" href="../index.html"><img src="../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="主导航">
+    <a class="wide" href="index.html" aria-current="page">实测</a>
+    <a class="wide" href="../index.html#guides">案例</a>
+    <a class="translation" href="../../experiments/index.html" lang="en" hreflang="en">EN</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><div class="journal">
+    <div class="journal-head">
+      <div>
+        <a class="return" href="../index.html">← 离线工具箱</a>
+        <h1>动手实测<span class="dot">.</span></h1>
+        <p>动手改一个条件，看看结果怎么变。每篇都有样本和复现步骤，下载后就能自己验证。</p>
+      </div>
+      <div class="journal-sub">
+        <a href="../feed.xml"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2" fill="currentColor"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" stroke="currentColor" stroke-width="3" fill="none"/></svg>订阅中文实测</a>
+        <p>把这个地址加到订阅阅读器里。</p>
+        <figure><figcaption><span>Atom</span><button data-copy hidden>复制订阅地址</button></figcaption><pre><code>https://technology1521.github.io/<wbr>zh/feed.xml</code></pre></figure>
+      </div>
+    </div>
+    <article class="journal-row">
+      <a class="journal-image" href="../notes/sse-byte-split/index.html" aria-label="4 条 SSE 消息怎么变成了 5 条？"><img width="1200" height="630" alt="渡船驶过 CR 和 LF 之间的切点。多出的空行让 SSE 消息从 4 条变成 5 条。" src="../../share/sse-byte-split-zh.png"></a>
+      <div>
+        <div class="journal-line"><small>№ 06 / 流式文本</small><span>Stream Tape</span></div>
+        <h2><a href="../notes/sse-byte-split/index.html">4 条 SSE 消息怎么变成了 5 条？</a></h2>
+        <p>一份 83 字节的夜航通知，切在汉字中间会乱码，切在换行中间可能多出一条消息。试试全部 82 个切点。</p>
+        <div class="journal-links"><a href="../notes/sse-byte-split/index.html">动手试试 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+      </div>
+    </article>
+<article class="journal-row">
+      <a class="journal-image" href="../notes/csv-order-lines/index.html" aria-label="两份 CSV 都是 27 件，打包清单哪里变了？"><img loading="lazy" width="1200" height="630" alt="两张打包单总数都是 27 件，茶样从 2 件增到 4 件，标签从 9 件减到 7 件。" src="../../share/csv-order-lines-zh.png"></a>
+      <div>
+        <div class="journal-line"><small>№ 05 / 表格对账</small><span>Rowshift</span></div>
+        <h2><a href="../notes/csv-order-lines/index.html">两份 CSV 都是 27 件，打包清单哪里变了？</a></h2>
+        <p>两份打包单各有 8 条明细。只看订单号，工具报告 0 条变更。加上明细号，找出漏掉的 4 处变化。</p>
+        <div class="journal-links"><a href="../notes/csv-order-lines/index.html">动手试试 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+      </div>
+    </article>
+<article class="journal-row">
+      <a class="journal-image" href="../notes/subtitle-gap/index.html" aria-label="字幕首尾都对上了，第 4 句怎么还晚了 714 毫秒？"><img loading="lazy" width="1200" height="630" alt="两条字幕时间轴上，第 4 句分别从 17.000 秒和 17.714 秒开始，相差 714 毫秒。" src="../../share/subtitle-gap-zh.png"></a>
+      <div>
+        <div class="journal-line"><small>№ 04 / 字幕校时</small><span>Subtitle Loom</span></div>
+        <h2><a href="../notes/subtitle-gap/index.html">字幕首尾都对上了，第 4 句怎么还晚了 714 毫秒？</a></h2>
+        <p>七句全部配对，片中仍有一句晚了 714 毫秒。把这句缩短一半，再看两条字幕能不能对上。</p>
+        <div class="journal-links"><a href="../notes/subtitle-gap/index.html">动手试试 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+      </div>
+    </article>
+<article class="journal-row">
+      <a class="journal-image" href="../notes/git-year-count/index.html" aria-label="Git 年度提交数怎么从 4 变成了 1，又变成了 0？"><img loading="lazy" width="1200" height="630" alt="三张唱片对照 2025 年的提交数。按作者日期是 4，换成 UTC 是 1，再排除合并提交是 0。" src="../../share/git-year-count-zh.png"></a>
+      <div>
+        <div class="journal-line"><small>№ 03 / Git 记录</small><span>Commit Vinyl</span></div>
+        <h2><a href="../notes/git-year-count/index.html">Git 年度提交数怎么从 4 变成了 1，又变成了 0？</a></h2>
+        <p>同一批记录，按作者日期统计有 4 条，改按 UTC 只剩 1 条。试着找出哪一条让它最后变成了 0。</p>
+        <div class="journal-links"><a href="../notes/git-year-count/index.html">动手试试 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="../notes/git-year-count/index.html#t=12.6">看时针回拨 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+      </div>
+    </article>
+<article class="journal-row">
+      <a class="journal-image" href="../notes/mask-check/index.html" aria-label="两次遮挡都通过检查，怎么还能读出一个字？"><img loading="lazy" width="1200" height="630" alt="两个实际导出文件的三倍放大图。右图漏遮了 24 像素，黑块左边清楚地露出数字 7。" src="../../share/mask-check.png"></a>
+      <div>
+        <div class="journal-line"><small>№ 02 / 截图</small><span>Inkveil</span></div>
+        <h2><a href="../notes/mask-check/index.html">两次遮挡都通过检查，怎么还能读出一个字？</a></h2>
+        <p>两张图的黑框内都是纯黑。每次挪一像素，看看数字的第一笔在哪里露出来。</p>
+        <div class="journal-links"><a href="../notes/mask-check/index.html">动手试试 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="../notes/mask-check/index.html#t=9.25">看偏移的黑框 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+      </div>
+    </article>
+<article class="journal-row">
+      <a class="journal-image" href="../notes/source-zip-vs-html/index.html" aria-label="同一个工具，源码 ZIP 为什么比离线 HTML 大这么多？"><img loading="lazy" width="1200" height="630" alt="Frame Delta 的 301,499 字节源码包中，四张 PNG 占了 254,931 字节。" src="../../share/source-zip-vs-html.png"></a>
+      <div>
+        <div class="journal-line"><small>№ 01 / 文件体积</small><span>Repo Loom</span></div>
+        <h2><a href="../notes/source-zip-vs-html/index.html">同一个工具，源码 ZIP 为什么比离线 HTML 大这么多？</a></h2>
+        <p>对照三个源码包里的 78 个文件。Frame Delta 的压缩包中，四张 PNG 就占了 84.6%。</p>
+        <div class="journal-links"><a href="../notes/source-zip-vs-html/index.html">动手试试 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+      </div>
+    </article>
+    <a class="journal-end" href="../index.html#guides">查看全部操作案例 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </div></main>
+<footer><span>© technology1521</span><a href="index.html">动手实测</a><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>

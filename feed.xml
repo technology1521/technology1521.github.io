@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <id>https://technology1521.github.io/experiments/</id>
+  <title>technology1521 · Experiments</title>
+  <subtitle>Change one thing, compare the results and take the files home. Each experiment comes with sample data and a way to check the result yourself.</subtitle>
+  <updated>2026-12-17T03:08:00+08:00</updated>
+  <author><name>technology1521</name><uri>https://technology1521.github.io/</uri></author>
+  <icon>https://technology1521.github.io/icon.svg</icon>
+  <link rel="self" type="application/atom+xml" href="https://technology1521.github.io/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://technology1521.github.io/experiments/"/>
+  <entry>
+    <id>https://technology1521.github.io/notes/sse-byte-split/</id>
+    <title>How did four SSE events turn into five?</title>
+    <link rel="alternate" type="text/html" href="https://technology1521.github.io/notes/sse-byte-split/"/>
+    <published>2026-12-17T03:08:00+08:00</published>
+    <updated>2026-12-17T03:08:00+08:00</updated>
+    <category term="Streaming text"/>
+    <category term="Stream Tape"/>
+    <summary>Split a ferry announcement into two reads. One cut changes a character. Another adds an event. Try all 82 places to split.</summary>
+  </entry>
+  <entry>
+    <id>https://technology1521.github.io/notes/csv-order-lines/</id>
+    <title>Both CSVs total 27 units. What changed?</title>
+    <link rel="alternate" type="text/html" href="https://technology1521.github.io/notes/csv-order-lines/"/>
+    <published>2026-12-17T03:08:00+08:00</published>
+    <updated>2026-12-17T03:08:00+08:00</updated>
+    <category term="Spreadsheets"/>
+    <category term="Rowshift"/>
+    <summary>Compare eight order lines twice. A second column reveals two edits, a new line and a deletion. The total stays the same.</summary>
+  </entry>
+  <entry>
+    <id>https://technology1521.github.io/notes/subtitle-gap/</id>
+    <title>The first and last subtitles match. Why is line four 714 ms late?</title>
+    <link rel="alternate" type="text/html" href="https://technology1521.github.io/notes/subtitle-gap/"/>
+    <published>2026-12-17T03:08:00+08:00</published>
+    <updated>2026-12-17T03:08:00+08:00</updated>
+    <category term="Subtitles"/>
+    <category term="Subtitle Loom"/>
+    <summary>Seven pairs of subtitles matched. One line was still late. Shorten the line to see why its duration matters.</summary>
+  </entry>
+  <entry>
+    <id>https://technology1521.github.io/notes/git-year-count/</id>
+    <title>Why did four Git commits become one, then zero?</title>
+    <link rel="alternate" type="text/html" href="https://technology1521.github.io/notes/git-year-count/"/>
+    <published>2026-12-17T02:49:00+08:00</published>
+    <updated>2026-12-17T03:02:11+08:00</updated>
+    <category term="Git history"/>
+    <category term="Commit Vinyl"/>
+    <summary>Turn on UTC, then skip the merge. Five records stay in the repository. How many land in 2025?</summary>
+  </entry>
+  <entry>
+    <id>https://technology1521.github.io/notes/mask-check/</id>
+    <title>Both redactions passed. Why can I still read a digit?</title>
+    <link rel="alternate" type="text/html" href="https://technology1521.github.io/notes/mask-check/"/>
+    <published>2026-12-17T02:33:13+08:00</published>
+    <updated>2026-12-17T02:33:13+08:00</updated>
+    <category term="Screenshots"/>
+    <category term="Inkveil"/>
+    <summary>Move a black rectangle one pixel at a time. Where does the first stroke of a hidden digit appear?</summary>
+  </entry>
+  <entry>
+    <id>https://technology1521.github.io/notes/source-zip-vs-html/</id>
+    <title>Why is the source ZIP 5.4 times the size of the HTML?</title>
+    <link rel="alternate" type="text/html" href="https://technology1521.github.io/notes/source-zip-vs-html/"/>
+    <published>2026-12-17T02:15:01+08:00</published>
+    <updated>2026-12-17T02:15:01+08:00</updated>
+    <category term="File sizes"/>
+    <category term="Repo Loom"/>
+    <summary>Across three source ZIPs there are 78 files. In one of them, just four PNGs account for 84.6% of the download.</summary>
+  </entry>
+</feed>

@@ -8,6 +8,10 @@ import { report, study } from './report.mjs'
 import { mask, fieldFilm, experiment } from './mask.mjs'
 import { calendar, calendarPage, yearFilm } from './calendar.mjs'
 import { note, escape as e } from './notes.mjs'
+import { directory, studies, feed, feedPath, feedTitle, readingRoom, coverFor } from './experiments.mjs'
+import { chunk, chunkPage } from './chunk.mjs'
+import { orders, ordersPage } from './orders.mjs'
+import { drift, driftPage } from './drift.mjs'
 const root=dirname(fileURLToPath(import.meta.url))
 const check=process.argv.includes('--check')
 const pages=[]
@@ -43,7 +47,9 @@ function page(lang, current) {
   const langName=t('zh-CN','en')
   const categories={all:t('All tools','全部工具'),visual:t('Creative','创作'),developer:t('Developer','开发'),data:t('Data','数据')}
   const href=home+dir
-  const cover=current===calendar?calendar.id+'-'+lang:current?.clip && zh ? current.clip : current?.id || 'collection'
+  const cover=coverFor(current,lang)
+  const moduleName=current===chunk?'chunk':current===orders?'orders':current===drift?'drift':''
+  const allStudies=`<a class="see-studies" href="${index(lang,directory)}">${t('All experiments','全部实测')} ${next}</a>`
   const image=tool=>`<img width="1000" height="510" alt="" src="${link('art/'+tool.id+'.webp')}">`
   const notesLink=tool=>index(lang,tool)
   const open=tool=>`<a class="open" href="${e(demo(tool,lang))}">${tool.action?.[i] || t('Open','打开')+' '+tool.name} ${arrow}</a>`
@@ -63,9 +69,11 @@ function page(lang, current) {
   const fieldNote=`<a class="related research" href="${notesLink(report)}"><small>${t('Measurements · 3 releases','实测笔记 · 3 个版本')}</small><span>${report.title[i]}</span>${next}</a>`
   const maskNote=`<a class="related research" href="${notesLink(mask)}"><small>${t('PNG · Pixel by pixel','PNG · 逐像素对照')}</small><span>${mask.title[i]}</span>${next}</a>`
   const yearNote=`<a class="related research" href="${notesLink(calendar)}"><small>${t('Git · Five commits','Git · 五条提交')}</small><span>${calendar.title[i]}</span>${next}</a>`
+  const experimentLink=({article,topic,source})=>`<a class="related research" href="${notesLink(article)}"><small>${e(topic[i])} · ${e(source)}</small><span>${e(article.title[i])}</span>${next}</a>`
   const start=`<section class="headline">
     <div><h1>${t('Offline tools','离线工具箱')}<span class="dot">.</span></h1>
       <a class="watch" href="${index(lang,short)}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M10 7v10l7-5Z" fill="white"/></svg>${t('Watch three examples in 27 seconds','27 秒看三个例子')}</a>
+      ${allStudies}
     </div>
     <div class="takeaway">
       <p>${t('Try '+tools.length+' open-source tools in your browser or download the collection. Your files stay on your device.','在线试用 '+tools.length+' 款开源工具，或下载离线合集。文件只在本机处理。')}</p>
@@ -79,8 +87,8 @@ function page(lang, current) {
   <div id="tools" class="filters" hidden><div role="group" aria-label="${t('Filter tools','筛选工具')}">${Object.entries(categories).map(([id,caption])=>`<button data-show="${id}" aria-pressed="${id==='all'}">${caption}</button>`).join('')}</div><output aria-live="polite"></output></div>
   <section class="tools" aria-label="${t('Tools','工具')}">${tools.map(tile).join('\n')}</section>
   <section class="fieldwork" id="experiments">
-    <h2>${t('Experiments','动手实测')}<span class="dot">.</span></h2>
-    <div>${yearNote}${maskNote}${fieldNote}</div>
+    <div class="study-title"><h2>${t('Experiments','动手实测')}<span class="dot">.</span></h2>${allStudies}</div>
+    <div>${studies.filter(s=>![calendar,mask,report].includes(s.article)).map(experimentLink).join('')}${yearNote}${maskNote}${fieldNote}</div>
   </section>
   <section id="guides" class="guides">
     <h2>${t('Worked examples','动手复现')}<span class="dot">.</span></h2>
@@ -90,9 +98,10 @@ function page(lang, current) {
   const nextGuide=tool=>{
     if(tool.id==='inkveil')return maskNote
     if(tool.id==='repo-loom' || tool.id==='frame-delta')return fieldNote
+    const study=studies.find(s=>s.source===tool.name)
     const other=tool.base || labs.find(g=>g.base===tool)
     const linked=other ? `<a class="related" href="${notesLink(other)}"><small>${t('Also in','更多案例')} · ${tool.name}</small><span>${other.title[i]}</span>${next}</a>` : ''
-    return linked+(tool.note==='year-in-git'?yearNote:'')
+    return linked+(tool.note==='year-in-git'?yearNote:study && study.article!==calendar?experimentLink(study):'')
   }
   const chapters=tool=>{
     if(!tool.scenes)return ''
@@ -130,6 +139,10 @@ function page(lang, current) {
   </article>`
   const articleFor=id=>({lang,index,link,tool:tools.find(t=>t.id===id),next,save,open})
   function content(){
+    if(current===directory)return readingRoom({lang,index,link,arrow,next})
+    if(current===chunk)return chunkPage(articleFor('stream-tape'))
+    if(current===orders)return ordersPage(articleFor('rowshift'))
+    if(current===drift)return driftPage(articleFor('subtitle-loom'))
     if(current===report)return study(articleFor('repo-loom'))
     if(current===calendar)return calendarPage({...articleFor('commit-vinyl'),film:clip(yearFilm)})
     if(current===mask)return experiment({...articleFor('inkveil'),film:clip(fieldFilm)})
@@ -146,10 +159,11 @@ function page(lang, current) {
 <title>${e(title)}</title>
 <meta name="description" content="${e(summary)}">
 <link rel="canonical" href="${href}">
+<link rel="alternate" type="application/atom+xml" title="${e(feedTitle(lang))}" href="${home+feedPath(lang)}">
 <link rel="alternate" hreflang="en" href="${home+pathFor('en',current)}">
 <link rel="alternate" hreflang="zh-CN" href="${home+pathFor('zh',current)}">
 <link rel="alternate" hreflang="x-default" href="${home+pathFor('en',current)}">
-<meta property="og:type" content="${current?'article':'website'}">
+<meta property="og:type" content="${current&&current!==directory?'article':'website'}">
 <meta property="og:locale" content="${t('en_US','zh_CN')}">
 <meta property="og:title" content="${e(title)}">
 <meta property="og:description" content="${e(summary)}">
@@ -160,31 +174,36 @@ function page(lang, current) {
 <meta property="og:image:height" content="630">`:''}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${link('icon.svg')}" type="image/svg+xml">
-<link rel="stylesheet" href="${link('site.css')}">
-<script src="${link('site.js')}" defer></script>
+<link rel="stylesheet" href="${link('site.css')}">${current===directory?`
+<link rel="stylesheet" href="${link('experiments.css')}">`:''}
+<script src="${link('site.js')}" defer></script>${moduleName?`
+<link rel="stylesheet" href="${link(moduleName+'.css')}">
+<script src="${link(moduleName+'.js')}" defer></script>`:''}
 </head>
 <body>
 <a href="#main" class="skip">${t('Skip to content','跳到正文')}</a>
 <header>
   <a class="brand" href="${index(lang)}"><img src="${link('icon.svg')}" alt="" width="36" height="36">technology1521</a>
   <nav aria-label="${t('Main','主导航')}">
+    <a class="wide" href="${index(lang,directory)}"${current===directory?' aria-current="page"':''}>${t('Experiments','实测')}</a>
     <a class="wide" href="${index(lang)}#guides">${t('Guides','案例')}</a>
     <a class="translation" href="${index(alt,current)}" lang="${langName}" hreflang="${langName}">${t('中文','EN')}</a>
     <a href="${profile}">GitHub ${arrow}</a>
   </nav>
 </header>
 <main id="main">${content()}</main>
-<footer><span>© technology1521</span><a href="${profile}/technology1521.github.io">${t('Site source','站点源码')} ${arrow}</a></footer>
+<footer><span>© technology1521</span><a href="${index(lang,directory)}">${t('Experiments','动手实测')}</a><a href="${profile}/technology1521.github.io">${t('Site source','站点源码')} ${arrow}</a></footer>
 </body>
 </html>
 `
 }
 for (const lang of langs) {
+  emit(feedPath(lang),feed(lang))
   for (const lab of labs) emit('captions/'+lab.clip+'.'+lang+'.vtt',subtitles(lab,lang))
   emit('captions/'+short.id+'.'+lang+'.vtt',filmTrack(lang))
   emit('captions/'+fieldFilm.id+'.'+lang+'.vtt',subtitles(fieldFilm,lang))
   emit('captions/'+yearFilm.id+'.'+lang+'.vtt',subtitles(yearFilm,lang))
-  for (const tool of [null,short,report,mask,calendar,...guides]) {
+  for (const tool of [null,short,directory,...studies.map(s=>s.article),...guides]) {
     const path=pathFor(lang,tool)
     pages.push(home+path)
     emit(path+'index.html',page(lang,tool))
