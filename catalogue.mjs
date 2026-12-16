@@ -10,7 +10,7 @@ export const tools = [
   },
   {
     id:'stream-tape', name:'Stream Tape', category:'developer', medium:'SSE / JSONL → TXT',
-    description:['Replay an AI response and find the longest pause between events.','逐条回放 AI 回复，找到两条事件之间最长的停顿。'],
+    description:['Replay a stream, compare event gaps with text pauses and save one reply at a time.','回放流式回复，分清事件间隔和文字停顿，按回复分段导出。'],
     title:['Where did those 820 milliseconds go?','AI 回复停了 820 毫秒，卡在哪两条事件之间？'],
     intro:['Play back four timestamped events. Separate the wait for the first word from the pause before the second.','用四条带时间戳的事件，分开看首段文字的等待时间和两段文字之间的停顿。'],
     anchor:lang=>'#sample=orbit&event=20&lang='+lang,

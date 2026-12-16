@@ -52,6 +52,7 @@ export function note(tool, lang) {
         p(t('Open the sample. The first arrow points to <b>Run again</b>. The second marks <b>413 Content Too Large</b>. You can see that the 29.8 MB archive is 4.8 MB over the limit without seeing who ran the build.', '打开示例。编号 1 指向 <b>Run again</b>，编号 2 指向 <b>413 Content Too Large</b>。仅凭 29.8 MB 和 25 MB 这两个数字就能算出超了 4.8 MB，排查时用不到提交人的邮箱。')),
         h(t('Try moving the mask','试着拖动遮挡块')),
         p(t('With <b>Move</b> selected, drag the first mask down. The fictional email reappears. Choose <b>Undo</b> to cover it. The editor keeps the original in memory so you can adjust the marks. Share the finished PNG and keep the editing session private.', '选择「移动」，向下拖动第一个黑块，虚构邮箱又会出现。点击「撤销」重新遮住它。编辑器在内存中保留原图，方便调整标注。分享时请附上最终的 PNG，录屏可能暴露被遮住的内容。')),
+        p(t('Try loading the sample again while you still have an edit to undo or redo. Choose <b>Keep editing</b> or press Esc. Check that your marks and history remain. A downloaded PNG cannot restore those editable layers.','在还可以撤销或重做时，再点一次「示例」。选「继续编辑」或按 Esc，检查刚才的标注和操作记录是否还在。下载的 PNG 无法还原可编辑的标注。')),
         h(t('Check the actual file','核对成图')),
         p(t('Select <b>Review PNG</b>. Inkveil draws opaque masks last, creates a flat PNG and opens that file again. It checks each selected pixel for the same solid color at full opacity. Overlapping pixels count once.', '点击「检查 PNG」。Inkveil 在最上层画实心遮挡块，合成一张 PNG，再重新打开这个文件，检查遮挡区域的每个像素是否都是完全不透明的同一种颜色。两块重叠时，相交部分只算一次。')),
         table([t('Mask','遮挡区域'),t('Size','尺寸'),t('Pixels','像素数')],[
@@ -144,7 +145,13 @@ export function note(tool, lang) {
         h(t('Step back one event','先往回退一个事件')),
         p(t('The demo opens at event 20. Step back to event 19, then forward again. The previous event arrived 2,561 ms after the first recorded event. The next arrived at 3,381 ms.','示例打开时停在第 20 个事件。退到第 19 个，再前进一次。前一个事件在首条记录之后 2,561 毫秒到达，后一个事件在 3,381 毫秒到达。')),
         block(t('Time between arrivals','相邻事件的时间差'),'3,381 ms − 2,561 ms = 820 ms'),
-        p(t('Choose <b>Issue report</b>. Green marks the first text. The orange interval marks the longest wait. The report covers the full recording even when playback is paused partway through.','点击「脱敏报告」。绿色标出首段文字，橙色区间标出最长停顿。即使回放停在中间，报告仍然覆盖整段记录。')),
+        h(t('When did the next word appear?', '下一个字是何时出现的？')),
+        p(t('In the Chinese sample, event 20 contains only line breaks. Jump between <b>#19</b> and <b>#21</b> beside Longest text pause. In English, the blank event is number 19. Jump between <b>#18</b> and <b>#20</b> instead.','中文示例第 20 个事件只有换行。点击「最长文字停顿」旁的 <b>#19</b> 和 <b>#21</b> 查看两端。英文版的空白出现在第 19 个事件，选择 <b>#18</b> 和 <b>#20</b> 就能复核。')),
+        table([t('Sample','示例'),t('Text events','文字事件'),t('Time between words','文字停顿')],[
+          [t('Chinese','中文'),'19 → 21','3,574 − 2,561 = <b>1,013 ms</b>'],
+          [t('English','英文'),'18 → 20','3,381 − 2,486 = <b>895 ms</b>']
+        ]),
+        p(t('Choose <b>Issue report</b>. Green marks the first text. Orange shows the longest interval between events. The blue bracket in version 1.3 shows the longest interval between text updates that include a non-whitespace character. These are arrival times in the capture. Screen rendering can add its own delay.','打开「脱敏报告」。绿色标出首段文字，橙色表示最长事件间隔。1.3 版新增的蓝色标线显示两次含非空白字符的文字更新之间最长的一段时间。这些时间以记录中的到达时刻为准，屏幕渲染还可能引入额外延迟。')),
         table([t('Demo','示例'),t('Events','事件数'),t('First text','首段文字'),t('Duration','记录时长')],[
           [t('Chinese','中文'),'38','310 ms','6,106 ms'],
           [t('English','英文'),'43','310 ms','6,881 ms']
@@ -198,7 +205,9 @@ export function note(tool, lang) {
         block('Rowshift','node cli.cjs examples/before.csv examples/after.tsv --key SKU --key Store --summary-json'),
         p(t('Two rows changed, one was added, one was removed and one stayed the same. Exit code 1 means differences were found. Remove <code>--key Store</code> and four ambiguous rows are excluded. The exit code becomes 3 and <code>complete</code> becomes false.','两条修改，一条新增，一条删除，一条不变。退出码 1 表示发现差异。去掉 <code>--key Store</code> 后，有四行无法唯一定位，退出码变成 3，<code>complete</code> 为 false。')),
         h(t('Check before exporting','导出前再检查')),
-        p(t('Temporarily switch to SKU alone to see the duplicate group. Rowshift keeps ambiguous records out of the export. Restore the two-column key, then export JSON to preserve the original text, including any leading zeros.','临时改为只选 SKU，查看重复键分组。有歧义的记录会被排除在导出范围外。恢复双列组合键，再导出 JSON，就能保留原始文本，包括编号开头的零。'))
+        p(t('Use only SKU for the two-store example above. The two rows on each side share the same key. Save JSON and inspect the report. An empty list of changes can still leave four rows unresolved.','用上方两家门店的小样本，只选 SKU。两张表各有两行的键相同。保存 JSON 检查结果，变更列表为空时仍有四行没有完成比对。')),
+        block(t('Three fields from the JSON report','JSON 报告中的三个字段'),'{ "complete": false, "excluded": 4, "changes": [] }'),
+        p(t('The <code>issues</code> list points to lines 2 and 3 in each file. Add Store back to the key and check that <code>complete</code> becomes true. Now search for NY and export the one change. If a search matches nothing, you must explicitly select <b>All changes</b> to export rows outside the filter.','<code>issues</code> 会指向两个文件中的第 2、3 行。把 Store 加回匹配键，确认 <code>complete</code> 变成 true，再搜索 NY 导出这一处修改。搜索结果为空时，只有明确选择「全部变更」才会导出筛选范围之外的记录。'))
       ].join('')
     case 'lock-a-color':
       return [
