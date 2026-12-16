@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join, posix } from 'node:path'
 import { tools, home, profile, demo, source, download } from './catalogue.mjs'
+import { labs, guides, subtitles } from './labs.mjs'
 import { note, escape as e } from './notes.mjs'
 const root=dirname(fileURLToPath(import.meta.url))
 const check=process.argv.includes('--check')
@@ -36,10 +37,10 @@ function page(lang, current) {
   const langName=t('zh-CN','en')
   const categories={all:t('All tools','全部工具'),visual:t('Creative','创作'),developer:t('Developer','开发'),data:t('Data','数据')}
   const href=home+dir
-  const cover=current?current.id:'collection'
+  const cover=current?.clip && zh ? current.clip : current?.id || 'collection'
   const image=tool=>`<img width="1000" height="510" alt="" src="${link('art/'+tool.id+'.webp')}">`
   const notesLink=tool=>index(lang,tool)
-  const open=tool=>`<a class="open" href="${e(demo(tool,lang))}">${t('Open','打开')} ${tool.name} ${arrow}</a>`
+  const open=tool=>`<a class="open" href="${e(demo(tool,lang))}">${tool.action?.[i] || t('Open','打开')+' '+tool.name} ${arrow}</a>`
   const actions=tool=>`<a href="${source(tool)}" aria-label="${tool.name} ${t('on GitHub','源码')}">${github} GitHub</a><a href="${download(tool)}" aria-label="${tool.name} ${t('offline HTML','离线 HTML')}">${save} ${t('Offline HTML','离线 HTML')}</a>`
   const tile=(tool,n)=>`<article class="tool" data-category="${tool.category}" id="${tool.id}">
     <a href="${e(demo(tool,lang))}" class="poster" aria-label="${t('Open','打开')} ${tool.name}">${image(tool)}<span>${arrow}</span></a>
@@ -49,6 +50,10 @@ function page(lang, current) {
     <div class="actions"><a href="${notesLink(tool)}" aria-label="${tool.name} ${t('guide','案例')}">${t('Guide','看案例')} ${next}</a>${actions(tool)}</div>
   </article>`
   const entry=(tool,n)=>`<li><a href="${notesLink(tool)}"><small>${serial(n)} &nbsp; ${tool.name}</small><span>${tool.title[i]}</span>${next}</a></li>`
+  const tasks=`<details class="jump">
+    <summary>${t('Find a task','按用途查找')} ${next}</summary>
+    <div>${guides.map((guide,n)=>`<a href="${notesLink(guide)}"><small>${serial(n)} &nbsp; ${guide.name}</small>${guide.title[i]}</a>`).join('')}</div>
+  </details>`
   const start=`<section class="headline">
     <h1>${t('Offline tools','离线工具箱')}<span class="dot">.</span></h1>
     <div class="takeaway">
@@ -59,24 +64,41 @@ function page(lang, current) {
       </div>
     </div>
   </section>
+  ${tasks}
   <div id="tools" class="filters" hidden><div role="group" aria-label="${t('Filter tools','筛选工具')}">${Object.entries(categories).map(([id,caption])=>`<button data-show="${id}" aria-pressed="${id==='all'}">${caption}</button>`).join('')}</div><output aria-live="polite"></output></div>
   <section class="tools" aria-label="${t('Tools','工具')}">${tools.map(tile).join('\n')}</section>
   <section id="guides" class="guides">
     <h2>${t('Worked examples','动手复现')}<span class="dot">.</span></h2>
-    <ol>${tools.map(entry).join('\n')}</ol>
+    <ol>${guides.map(entry).join('\n')}</ol>
   </section>
   <aside><small>${t('More projects','更多项目')}</small><a href="${profile}/esp32-first-fault/blob/main/CASE.md">ESP32 First Fault &nbsp; · &nbsp; ${t('Read a Wi-Fi disconnect log','读懂一次 Wi-Fi 断开日志')} ${arrow}</a></aside>`
+  const nextGuide=tool=>{
+    const other=tool.base || labs.find(g=>g.base===tool)
+    return other ? `<a class="related" href="${notesLink(other)}"><small>${t('Also in','更多案例')} · ${tool.name}</small><span>${other.title[i]}</span>${next}</a>` : ''
+  }
+  const chapters=tool=>{
+    if(!tool.scenes)return ''
+    const lines=tool.scenes.map(([time,en,cn])=>`<li><span data-at="${time}">0:${String(Math.floor(time)).padStart(2,'0')}</span> ${e(t(en,cn))}</li>`).join('')
+    return `<details class="transcript"><summary>${t('Read the steps or jump to a scene','逐步说明与分段跳转')}</summary><ol>${lines}</ol></details>`
+  }
+  const clip=tool=>{
+    const file=link('video/'+(tool.clip||tool.id)+'.mp4')
+    const length=tool.duration||12
+    const poster=link(zh&&tool.clip?'share/'+tool.clip+'.png':'art/'+tool.id+'.webp')
+    const caption=tool.clip?`<a href="${link('captions/'+tool.clip+'.'+lang+'.vtt')}" download>${t('English subtitles','中文字幕')} ${save}</a>`:''
+    return `<div class="clip">
+      <video width="1920" height="1080" preload="none" controls playsinline muted data-end="${length}" poster="${poster}" src="${file}" aria-label="${tool.name} ${t('demonstration','操作演示')}"></video>
+      <div class="row"><span>${length} ${t('seconds · Sample data · No audio','秒 · 示例数据 · 静音')}</span>${caption}<a href="${file}" download>${t('Save video','下载视频')} ${save}</a></div>
+      ${chapters(tool)}</div>`
+  }
   const article=tool=>`<article class="note">
     <div class="crumb"><a href="${index(lang)}#guides">← ${t('Worked examples','动手复现')}</a><span>${tool.name}</span></div>
     <h1>${tool.title[i]}</h1>
     <p class="intro">${tool.intro[i]}</p>
     <div class="actions">${open(tool)}${actions(tool)}</div>
-    <div class="clip">
-      <video width="1920" height="1080" preload="none" controls playsinline muted poster="${link('art/'+tool.id+'.webp')}" src="${link('video/'+tool.id+'.mp4')}" aria-label="${tool.name} ${t('demonstration','操作演示')}"></video>
-      <div class="row"><span>${t('12 seconds · Sample data · No audio','12 秒 · 示例数据 · 静音')}</span><a href="${link('video/'+tool.id+'.mp4')}" download>${t('Save video','下载视频')} ${save}</a></div>
-    </div>
+    ${clip(tool)}
     ${note(tool,lang)}
-    <div class="end">${open(tool)}<a href="${index(lang)}#tools">${t('Browse all tools','浏览全部工具')} ${next}</a></div>
+    ${nextGuide(tool)}<div class="end">${open(tool)}<a href="${index(lang)}#tools">${t('Browse all tools','浏览全部工具')} ${next}</a></div>
   </article>`
   return `<!doctype html>
 <html lang="${t('en','zh-CN')}">
@@ -119,7 +141,8 @@ function page(lang, current) {
 `
 }
 for (const lang of langs) {
-  for (const tool of [null,...tools]) {
+  for (const lab of labs) emit('captions/'+lab.clip+'.'+lang+'.vtt',subtitles(lab,lang))
+  for (const tool of [null,...guides]) {
     const path=pathFor(lang,tool)
     pages.push(home+path)
     emit(path+'index.html',page(lang,tool))

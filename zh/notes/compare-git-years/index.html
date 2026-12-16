@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>同样到九月底，两年的 Git 提交差了多少？ · Commit Vinyl</title>
+<meta name="description" content="给两张唱片设定相同的起止月日，先看同一天的提交次数，再把同期统计导成一张可以放进 README 的图。">
+<link rel="canonical" href="https://technology1521.github.io/zh/notes/compare-git-years/">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/compare-git-years/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/compare-git-years/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/compare-git-years/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="同样到九月底，两年的 Git 提交差了多少？ · Commit Vinyl">
+<meta property="og:description" content="给两张唱片设定相同的起止月日，先看同一天的提交次数，再把同期统计导成一张可以放进 README 的图。">
+<meta property="og:url" content="https://technology1521.github.io/zh/notes/compare-git-years/">
+<meta property="og:image" content="https://technology1521.github.io/share/compare-git-years.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../site.css">
+<script src="../../../site.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">跳到正文</a>
+<header>
+  <a class="brand" href="../../index.html"><img src="../../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="主导航">
+    <a class="wide" href="../../index.html#guides">案例</a>
+    <a class="translation" href="../../../notes/compare-git-years/index.html" lang="en" hreflang="en">EN</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><article class="note">
+    <div class="crumb"><a href="../../index.html#guides">← 动手复现</a><span>Commit Vinyl</span></div>
+    <h1>同样到九月底，两年的 Git 提交差了多少？</h1>
+    <p class="intro">给两张唱片设定相同的起止月日，先看同一天的提交次数，再把同期统计导成一张可以放进 README 的图。</p>
+    <div class="actions"><a class="open" href="https://technology1521.github.io/commit-vinyl/?layout=compare#zh">打开年度对照 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/technology1521/commit-vinyl" aria-label="Commit Vinyl 源码"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg> GitHub</a><a href="https://github.com/technology1521/commit-vinyl/releases/latest/download/commit-vinyl.html" aria-label="Commit Vinyl 离线 HTML"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg> 离线 HTML</a></div>
+    <div class="clip">
+      <video width="1920" height="1080" preload="none" controls playsinline muted data-end="20" poster="../../../share/compare-git-years.png" src="../../../video/compare-git-years.mp4" aria-label="Commit Vinyl 操作演示"></video>
+      <div class="row"><span>20 秒 · 示例数据 · 静音</span><a href="../../../captions/compare-git-years.zh.vtt" download>中文字幕 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a><a href="../../../video/compare-git-years.mp4" download>下载视频 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a></div>
+      <details class="transcript"><summary>逐步说明与分段跳转</summary><ol><li><span data-at="0">0:00</span> 打开年度对照，把两张唱片放在一起。</li><li><span data-at="2.25">0:02</span> 左边选 2025 年，右边选 2026 年。</li><li><span data-at="4.55">0:04</span> 输入 09-30，两边都统计到 9 月 30 日当天。</li><li><span data-at="7.12">0:07</span> 换一个配色。</li><li><span data-at="9.2">0:09</span> 拖动滑块，同时查看两年同一天的提交数。</li><li><span data-at="11.98">0:11</span> 6 月 24 日，两年各提交 3 次。</li><li><span data-at="14">0:14</span> 下载双唱片 PNG。</li><li><span data-at="16">0:16</span> 两年同期分别提交 690 次和 698 次，相差 8 次。</li></ol></details></div>
+    <h2>让两年用同一个截止日</h2><p>用示例数据打开「年度对照」。A 面选 2025 年，B 面选 2026 年，截止日填 <code>09-30</code>。两边都包含 1 月 1 日和 9 月 30 日，共 273 个日历日。</p><p>把滑块移到 6 月 24 日，两年都是三次提交。再看唱片下方的统计，找出其余日期累计起来的差距。</p><div class="scroll"><table><thead><tr><th scope="col">1 至 9 月</th><th scope="col">2025</th><th scope="col">2026</th><th scope="col">变化</th></tr></thead><tbody><tr><th scope="row">提交次数</th><td>690</td><td>698</td><td>+8</td></tr><tr><th scope="row">活跃天数</th><td>176</td><td>196</td><td>+20</td></tr><tr><th scope="row">最长连续天数</th><td>11</td><td>15</td><td>+4</td></tr></tbody></table></div><p>两张唱片按同一尺度刻纹。第二年只多了八次提交，却多了二十个活跃日。提交次数很难说明改动的规模或价值。</p><h2>试试闰年</h2><figure><figcaption><b>逐日提交数</b><button hidden data-copy>复制</button></figcaption><pre tabindex="0"><code>2024-02-29,5
+2024-03-01,4
+2025-03-01,2</code></pre></figure><p>把日期换成这三行，选择 2024 年和 2025 年，截止日设为 <code>03-01</code>。2025 年在 2 月 29 日的位置显示横线。两年的 3 月 1 日依然对齐，累计提交分别为九次和两次。</p><h2>保存图片与统计口径</h2><p>下载 2880 × 1640 的 PNG，或将 SVG 放在 README 旁边，再复制生成的 Markdown。图注里保留截止日期。如果只导出了半个月的数据，请手动填上最后覆盖的日期。没有提交和缺少导出记录会看起来一样。</p><figure><figcaption><b>在 Commit Vinyl 源码目录运行</b><button hidden data-copy>复制</button></figcaption><pre tabindex="0"><code>node cli.cjs --sample --zh --compare 2025 --year 2026 --through 09-30 --theme lagoon --title &quot;潮汐电台&quot; --out pair.svg</code></pre></figure>
+    <a class="related" href="../year-in-git/index.html"><small>更多案例 · Commit Vinyl</small><span>元旦凌晨的提交，刻在哪一年的唱片上？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><div class="end"><a class="open" href="https://technology1521.github.io/commit-vinyl/?layout=compare#zh">打开年度对照 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">浏览全部工具 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </article></main>
+<footer><span>© technology1521</span><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>

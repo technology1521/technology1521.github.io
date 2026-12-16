@@ -21,6 +21,62 @@ export function note(tool, lang) {
   const block=(label,value)=>`<figure><figcaption><b>${label}</b><button hidden data-copy>${t('Copy','复制')}</button></figcaption><pre tabindex="0"><code>${escape(value)}</code></pre></figure>`
   const tryLink=(anchor,label)=>`<a href="${escape(home+tool.id+'/#'+anchor+'&lang='+lang)}">${label} ↗</a>`
   switch (tool.note) {
+    case 'blind-review':
+      return [
+        h(t('Start with one promise','先找出一句不能改的承诺')),
+        p(t('Try the four pairs before watching the video if you want to vote independently. The positions can change each time you start. Choose by meaning, even when your screen looks different.','想自己投票，可以先打开四题盲评，再看视频。每次开始时两份回答的位置可能变化，按内容选择即可。')),
+        block(t('The first prompt','第一题的原始要求'),'Rewrite this for a customer in one sentence. The parcel arrives before noon on Friday.'),
+        p(t('Which sentence would you send? Record your reason in the note field before voting. Once you vote, Prompt Race opens the next pair.','哪句可以直接发给客户？先把判断依据写进备注，再投票。投完一票，页面会自动打开下一题。')),
+        '<details class="key"><summary>'+t('Check the reasoning behind these four votes','展开查看视频里四次选择的理由')+'</summary>'+
+        table([t('Pair','题目'),t('Decision','选择依据'),t('Outcome','结果')],[
+          [t('Delivery','送达时间'),t('Keep Friday. “Next week” changes the promise.','保留周五。“下周”改变了原定日期。'),'Alder'],
+          [t('Returns','退货条款'),t('Allow a return request within 30 days. A guaranteed refund goes further.','允许在 30 天内申请退货。保证退款超出了要求。'),'Birch'],
+          [t('Ferry','渡轮'),t('Both keep 9 pm. This reviewer had no style preference.','两边都保留了晚上九点。评审人暂时拿不准更喜欢哪种写法。'),t('Skip','跳过')],
+          [t('Summary','摘要'),t('Both say “Fog delays ferry.”','两边都是 “Fog delays ferry.”。'),t('Tie','平局')]
+        ])+'</details>',
+        h(t('Keep ties and skips separate','分清平局与跳过')),
+        p(t('Use the case list to revisit your notes. Choose <b>Lock &amp; reveal</b> once you have a decision for each pair. In this example Alder and Birch each win once. One pair was judged equal and one was left undecided. A different reviewer may reasonably choose a different tone for the ferry announcement.','用题目列表回看备注，四题都有选择后点「锁定并揭晓」。视频里 Alder 和 Birch 各赢一题。一题判为同样好，一题没有作出判断。对渡轮广播的语气有偏好时，你也可以投出不同的一票。')),
+        h(t('Use your own pairs','换成自己的回答')),
+        p(t('Start with two JSONL files. Give each question the same ID and prompt on both sides, and put each answer in <code>output</code>. These two files each contain one line.','准备两份 JSONL。每题的 ID 和提示词保持一致，回答填在 <code>output</code> 里。下面两份文件各有一行。')),
+        block('a.jsonl','{"id":"gate","prompt":"Repeat the gate number D4.","output":"Gate D4."}'),
+        block('b.jsonl','{"id":"gate","prompt":"Repeat the gate number D4.","output":"Gate B4."}'),
+        p(t('Use <b>Save progress</b> before closing the tab and <b>Open review JSON</b> to resume. Keep the file private. It contains names, assignments, full answers and notes in plain text.','关掉网页前点「保存进度」，下次从「打开盲评 JSON」继续。请妥善保管这个文件，里面用明文保存了组名、位置分配、完整回答和备注。'))
+      ].join('')
+    case 'compare-git-years':
+      return [
+        h(t('Give both years the same cutoff','让两年用同一个截止日')),
+        p(t('Open <b>Compare</b> with the built-in dates. Set A to 2025 and B to 2026. Enter <code>09-30</code> in the cutoff field. The window includes both January 1 and September 30. Each side now covers 273 calendar days.','用示例数据打开「年度对照」。A 面选 2025 年，B 面选 2026 年，截止日填 <code>09-30</code>。两边都包含 1 月 1 日和 9 月 30 日，共 273 个日历日。')),
+        p(t('Move the slider to June 24. Both sides have three commits. Read the numbers below the records to see how the rest of the year differs.','把滑块移到 6 月 24 日，两年都是三次提交。再看唱片下方的统计，找出其余日期累计起来的差距。')),
+        table([t('Jan–Sep','1 至 9 月'),'2025','2026',t('Change','变化')],[
+          [t('Commits','提交次数'),'690','698','+8'],
+          [t('Active days','活跃天数'),'176','196','+20'],
+          [t('Longest streak','最长连续天数'),'11','15','+4']
+        ]),
+        p(t('Both records use one scale. The second year has 20 more active days, even though the commit counts differ by only eight. A count says little about the size or value of a change.','两张唱片按同一尺度刻纹。第二年只多了八次提交，却多了二十个活跃日。提交次数很难说明改动的规模或价值。')),
+        h(t('Try a leap year','试试闰年')),
+        block(t('Daily totals','逐日提交数'),'2024-02-29,5\n2024-03-01,4\n2025-03-01,2'),
+        p(t('Replace the example dates with these three lines. Choose 2024 and 2025 through <code>03-01</code>. February 29 shows a dash in 2025. March 1 still lines up, and the totals are nine and two.','把日期换成这三行，选择 2024 年和 2025 年，截止日设为 <code>03-01</code>。2025 年在 2 月 29 日的位置显示横线。两年的 3 月 1 日依然对齐，累计提交分别为九次和两次。')),
+        h(t('Save the image and the dates','保存图片与统计口径')),
+        p(t('Download the 2880 × 1640 PNG for a post, or save the SVG beside your README and copy the generated Markdown. Keep the cutoff in the caption. If your history stops midway through a month, set that date yourself. A quiet day and a missing export can look identical.','下载 2880 × 1640 的 PNG，或将 SVG 放在 README 旁边，再复制生成的 Markdown。图注里保留截止日期。如果只导出了半个月的数据，请手动填上最后覆盖的日期。没有提交和缺少导出记录会看起来一样。')),
+        block(t('From the Commit Vinyl source folder','在 Commit Vinyl 源码目录运行'),t('node cli.cjs --sample --compare 2025 --year 2026 --through 09-30 --theme lagoon --title "Tide Radio" --out pair.svg','node cli.cjs --sample --zh --compare 2025 --year 2026 --through 09-30 --theme lagoon --title "潮汐电台" --out pair.svg'))
+      ].join('')
+    case 'share-sse-timing':
+      return [
+        h(t('Step back one event','先往回退一个事件')),
+        p(t('The demo opens at event 20. Step back to event 19, then forward again. The previous event arrived 2,561 ms after the first recorded event. The next arrived at 3,381 ms.','示例打开时停在第 20 个事件。退到第 19 个，再前进一次。前一个事件在首条记录之后 2,561 毫秒到达，后一个事件在 3,381 毫秒到达。')),
+        block(t('Time between arrivals','相邻事件的时间差'),'3,381 ms − 2,561 ms = 820 ms'),
+        p(t('Choose <b>Issue report</b>. Green marks the first text. The orange interval marks the longest wait. The report covers the full recording even when playback is paused partway through.','点击「脱敏报告」。绿色标出首段文字，橙色区间标出最长停顿。即使回放停在中间，报告仍然覆盖整段记录。')),
+        table([t('Demo','示例'),t('Events','事件数'),t('First text','首段文字'),t('Duration','记录时长')],[
+          [t('Chinese','中文'),'38','310 ms','6,106 ms'],
+          [t('English','英文'),'43','310 ms','6,881 ms']
+        ]),
+        p(t('The video uses the Chinese sample. The English reply breaks into more events. Both samples share the same 820 ms interval between events 19 and 20. Time before the first event is unknown.','视频采用中文示例。英文示例拆成了更多事件。两版从第 19 到第 20 个事件都相隔 820 毫秒。第一条记录之前的等待时间未知。')),
+        h(t('Pick an attachment','挑选要分享的附件')),
+        p(t('Use <b>Save timeline PNG</b> for the image or <b>Save .md</b> for the table. Both exclude prompts, answers, file names, model names and raw errors. Inspect the timing and counts before sharing. <b>Save .txt</b> includes the full reply.','用「保存时间轴 PNG」下载图片，或用「保存 .md」下载表格。两者都省去了提示词、回答、文件名、模型名和原始报错。分享前请确认时间和统计可以公开。「保存 .txt」会包含完整的回复。')),
+        h(t('Give the reader a way to check','让别人也能核对')),
+        block(t('A short report for this fictional sample','可复用的虚构示例说明'),t('First text at +310 ms. Longest gap 820 ms between events 19 and 20. Measured from the first observed event. Cause unknown.','从首条记录起算，310 毫秒后收到首段文字。最长间隔 820 毫秒，出现在第 19 和第 20 个事件之间。原因待查。')),
+        p(t('Change one event time in a fictional capture and reopen the report. If a timestamp is missing or moves backwards, the replay uses simulated timing. Keep that distinction in the report.','可以用虚构记录改动一个到达时间，再打开报告。如果时间戳缺失或倒退，回放会改用模拟计时。记录问题时请保留这项说明。'))
+      ].join('')
     case 'ignore-moving-pixels':
       return [
         h(t('Check the four marks','先找出四处变化')),

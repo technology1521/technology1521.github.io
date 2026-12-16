@@ -1,5 +1,37 @@
 'use strict'
 const zh=document.documentElement.lang.startsWith('zh')
+for (const outline of document.querySelectorAll('.transcript')) {
+  const video=outline.closest('.clip').querySelector('video')
+  const moments=[...outline.querySelectorAll('[data-at]')]
+  const track=typeof VTTCue==='function' && typeof video.addTextTrack==='function'
+    ?video.addTextTrack('subtitles',zh?'中文':'English',zh?'zh':'en'):null
+  if (track) track.mode=zh?'hidden':'showing'
+  const rows=moments.map((stamp,i)=>{
+    const item=stamp.parentNode
+    const label=item.lastChild.textContent.trim()
+    const start=Number(stamp.dataset.at)
+    const end=Number(moments[i+1]?.dataset.at ?? video.dataset.end)
+    if (track) track.addCue(new VTTCue(start,end,label))
+    const jump=document.createElement('button')
+    jump.type='button'
+    jump.append(stamp,document.createTextNode(label))
+    item.replaceChildren(jump)
+    jump.addEventListener('click',()=>{
+      video.currentTime=start
+      video.play().catch(()=>video.focus())
+      video.scrollIntoView({block:'nearest'})
+    })
+    return {jump,start,end}
+  })
+  function mark() {
+    for (const {jump,start,end} of rows) {
+      if (video.currentTime>=start && video.currentTime<end) jump.setAttribute('aria-current','time')
+      else jump.removeAttribute('aria-current')
+    }
+  }
+  video.addEventListener('timeupdate',mark)
+  video.addEventListener('seeked',mark)
+}
 const filters=document.querySelector('.filters')
 if (filters) {
   const buttons=[...filters.querySelectorAll('[data-show]')]

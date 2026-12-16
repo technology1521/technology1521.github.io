@@ -21,11 +21,21 @@ Extract `offline-tools.zip` and open `index.html`. Each tool also runs as a stan
 | [Shape Merge](https://technology1521.github.io/shape-merge/) | [Optional fields and explicit nulls](https://technology1521.github.io/notes/optional-or-null/) |
 | [Frame Delta](https://technology1521.github.io/frame-delta/) | [Ignore a changing status light](https://technology1521.github.io/notes/ignore-moving-pixels/) |
 
+## Short walkthroughs
+
+Choose a time in the transcript to replay a step. The clips show the Chinese interface. Each walkthrough includes a written explanation and downloadable WebVTT subtitles in both languages.
+
+| English | 简体中文 |
+| --- | --- |
+| [Judge four answers before revealing the names](https://technology1521.github.io/notes/blind-review/) | [盲评四题，再揭晓来源](https://technology1521.github.io/zh/notes/blind-review/) |
+| [Compare two Git years through September](https://technology1521.github.io/notes/compare-git-years/) | [对照两年的 Git 提交记录](https://technology1521.github.io/zh/notes/compare-git-years/) |
+| [Show a pause without sharing the reply](https://technology1521.github.io/notes/share-sse-timing/) | [导出省去回复原文的时序报告](https://technology1521.github.io/zh/notes/share-sse-timing/) |
+
 ## Run the catalogue locally
 
 Open `index.html` or `zh/index.html`. The guides and illustrations work offline. Links to individual projects open their own sites. Download a tool's HTML file before going offline if you want to use it too.
 
-Use Node.js 22 or newer to edit this site. No packages are needed. Update `catalogue.mjs` for a listing, `notes.mjs` for a guide and `build.mjs` for the layout. The art and social cards are static assets.
+Use Node.js 22 or newer to edit this site. No packages are needed. Update `catalogue.mjs` for a listing, `labs.mjs` for guided video chapters, `notes.mjs` for a guide and `build.mjs` for the layout. The art and social cards are static assets.
 
 ```sh
 node build.mjs

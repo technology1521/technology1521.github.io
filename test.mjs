@@ -3,21 +3,43 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { tools, home, demo, source, download } from './catalogue.mjs'
 import { examples } from './notes.mjs'
+import { labs, guides } from './labs.mjs'
 const page=path=>readFileSync(new URL('./'+path,import.meta.url),'utf8')
 const siteMap=[...page('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 const urls=new Set(siteMap)
 test('an English and Chinese page for each guide, plus both homepages',()=>{
-  assert.equal(urls.size,2*(tools.length+1))
+  assert.equal(urls.size,2*(guides.length+1))
   assert.equal(urls.size,siteMap.length)
   for(const prefix of ['', 'zh/']){
     const index=page(prefix+'index.html')
     assert(urls.has(home+prefix))
-    for(const tool of tools){
+    for(const tool of guides){
       assert(urls.has(home+prefix+'notes/'+tool.note+'/'))
+      assert(index.includes('href="notes/'+tool.note+'/index.html"'))
+      const detail=page(prefix+'notes/'+tool.note+'/index.html')
       for(const url of [source(tool),download(tool),demo(tool,prefix?'zh':'en')]){
-        assert(index.replaceAll('&amp;','&').includes('href="'+url+'"'),url)
+        const anchor='href="'+url+'"'
+        assert(detail.replaceAll('&amp;','&').includes(anchor),url)
+        if(tools.includes(tool)) assert(index.replaceAll('&amp;','&').includes(anchor),url)
       }
     }
+  }
+})
+test('captions cover each walkthrough continuously in both languages',()=>{
+  const ms=s=>s.split(':').reduce((total,n)=>total*60+Number(n),0)
+  for(const lab of labs)for(const lang of ['en','zh']){
+    const blocks=page('captions/'+lab.note+'.'+lang+'.vtt').trim().split('\n\n')
+    assert.equal(blocks.shift(),'WEBVTT')
+    let time=0
+    for(const block of blocks) {
+      const [line,text]=block.split('\n')
+      assert.match(line,/^\d\d:\d\d:\d\d\.\d{3} --> \d\d:\d\d:\d\d\.\d{3}$/)
+      const [a,b]=line.split(' --> ').map(ms)
+      assert.equal(a,time)
+      assert(a<b && text.length>2)
+      time=b
+    }
+    assert.equal(time,lab.duration)
   }
 })
 test('relative links work from a local checkout and translations agree',()=>{
