@@ -16,6 +16,7 @@ import { ferry, ferryPage } from './ferry.mjs'
 import { checks, checksPage } from './checks.mjs'
 import { citation, citationPage } from './citation.mjs'
 import { minutes, minutesPage } from './minutes.mjs'
+import { math, mathPage } from './token-math.mjs'
 import { challenge, practicePage } from './challenge.mjs'
 const root=dirname(fileURLToPath(import.meta.url))
 const check=process.argv.includes('--check')
@@ -50,17 +51,18 @@ function page(lang, current) {
     tools.length+' 款开源离线工具。遮挡截图隐私、查找大文件夹、用 Git 改动做配图、标记播客章节、对比 CSV 和截图、核对 token 用量、盲评 AI 回复、从 JSON 推导类型、回放流式日志、制作 Git 唱片封面、从照片取色和校正字幕。')
   const alt=t('zh','en')
   const langName=t('zh-CN','en')
-  const categories={all:t('All tools','全部工具'),visual:t('Creative','创作'),developer:t('Developer','开发'),data:t('Data','数据')}
+  const categories={all:t('All tools','全部工具'),ai:'AI',screenshots:t('Screenshots','截图'),data:t('Data','数据'),visual:t('Creative','创作'),developer:t('Developer','开发')}
   const href=home+dir
   const cover=current===challenge?'challenge-'+lang:coverFor(current,lang)
-  const moduleName=new Map([[chunk,'chunk'],[orders,'orders'],[drift,'drift'],[challenge,'challenge'],[ferry,'ferry'],[checks,'checks'],[citation,'citation'],[minutes,'minutes']]).get(current)
+  const coverAlt=current?.coverAlt?.[i]??t('Six illustrated tools for Git, streams, screenshots, subtitles, CSV and model comparisons.','六款工具的插图展示 Git、流式回复、截图、字幕、CSV 和模型对比。')
+  const moduleName=new Map([[chunk,'chunk'],[orders,'orders'],[drift,'drift'],[challenge,'challenge'],[ferry,'ferry'],[checks,'checks'],[citation,'citation'],[minutes,'minutes'],[math,'token-math']]).get(current)
   const allStudies=`<a class="see-studies" href="${index(lang,directory)}">${t('All experiments','全部实测')} ${next}</a>`
   const quiz=`<a class="see-studies" href="${index(lang,challenge)}">${t('Try six puzzles','挑战六道题')} ${next}</a>`
   const image=tool=>`<img width="1000" height="510" alt="" src="${link('art/'+tool.id+'.webp')}">`
   const notesLink=tool=>index(lang,tool)
   const open=tool=>`<a class="open" href="${e(demo(tool,lang))}">${tool.action?.[i] || t('Open','打开')+' '+tool.name} ${arrow}</a>`
   const actions=tool=>`<a href="${source(tool)}" aria-label="${tool.name} ${t('on GitHub','源码')}">${github} GitHub</a><a href="${download(tool)}" aria-label="${tool.name} ${t('offline HTML','离线 HTML')}">${save} ${t('Offline HTML','离线 HTML')}</a>`
-  const tile=(tool,n)=>`<article class="tool" data-category="${tool.category}" id="${tool.id}">
+  const tile=(tool,n)=>`<article class="tool" data-category="${tool.category}" id="${tool.id}"${tool.topics?' data-topics="'+tool.topics.join(' ')+'"':''}>
     <a href="${e(demo(tool,lang))}" class="poster" aria-label="${t('Open','打开')} ${tool.name}">${image(tool)}<span>${arrow}</span></a>
     <div class="row label"><span>${tool.medium}</span><span>№ ${serial(n)}</span></div>
     <h2><a href="${e(demo(tool,lang))}">${tool.name}</a></h2>
@@ -120,7 +122,7 @@ function page(lang, current) {
   const clip=tool=>{
     const file=link('video/'+(tool.clip||tool.id)+'.mp4')
     const length=tool.duration||12
-    const poster=link(zh&&tool.clip?'share/'+tool.clip+'.png':'art/'+tool.id+'.webp')
+    const poster=link(tool.clip?'share/'+coverFor(tool,lang)+'.png':'art/'+tool.id+'.webp')
     const portrait=tool===short||tool.portrait
     const track=portrait?tool.id:tool.clip
     const captionFile=tool.id==='token-receipt'?tool.id:track
@@ -146,6 +148,7 @@ function page(lang, current) {
     ${clip(tool)}
     ${note(tool,lang)}
     ${nextGuide(tool)}<div class="end">${open(tool)}<a href="${index(lang)}#tools">${t('Browse all tools','浏览全部工具')} ${next}</a></div>
+    <p class="feedback">${t('Got a different result?','结果和示例不同？')} <a href="${source(tool)}/issues">${t('Report it to','反馈给')} ${tool.name}</a>${t('. Include the sample name, steps and what you saw. Use fictional data only.', '。请写明示例名、操作步骤、预期和实际结果，只附虚构数据。')}</p>
   </article>`
   const articleFor=id=>({lang,index,link,tool:tools.find(t=>t.id===id),next,save,open})
   function content(){
@@ -162,6 +165,7 @@ function page(lang, current) {
     if(current===checks)return checksPage(articleFor('prompt-race'))
     if(current===citation)return citationPage(articleFor('stream-tape'))
     if(current===minutes)return minutesPage(articleFor('prompt-race'))
+    if(current===math)return mathPage(articleFor('token-receipt'))
     if(current===chunk)return chunkPage(articleFor('stream-tape'))
     if(current===orders)return ordersPage(articleFor('rowshift'))
     if(current===drift)return driftPage(articleFor('subtitle-loom'))
@@ -190,10 +194,10 @@ function page(lang, current) {
 <meta property="og:title" content="${e(title)}">
 <meta property="og:description" content="${e(summary)}">
 <meta property="og:url" content="${href}">
-<meta property="og:image" content="${home}share/${cover}.png">${current?.coverAlt?`
-<meta property="og:image:alt" content="${e(current.coverAlt[i])}">
+<meta property="og:image" content="${home}share/${cover}.png">
+<meta property="og:image:alt" content="${e(coverAlt)}">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">`:''}
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${link('icon.svg')}" type="image/svg+xml">
 <link rel="stylesheet" href="${link('site.css')}">${current===directory?`
@@ -214,7 +218,7 @@ function page(lang, current) {
   </nav>
 </header>
 <main id="main">${content()}</main>
-<footer><span>© technology1521</span><a href="${index(lang,directory)}">${t('Experiments','动手实测')}</a><a href="${profile}/technology1521.github.io">${t('Site source','站点源码')} ${arrow}</a></footer>
+<footer><span>© technology1521</span><a href="${index(lang,directory)}">${t('Experiments','动手实测')}</a><a href="${link(feedPath(lang))}">${t('Subscribe via Atom','订阅实测 · Atom')}</a><a href="${profile}/technology1521.github.io">${t('Site source','站点源码')} ${arrow}</a></footer>
 </body>
 </html>
 `

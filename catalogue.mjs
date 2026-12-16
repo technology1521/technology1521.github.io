@@ -2,6 +2,7 @@
 export const tools = [
   {
     id:'commit-vinyl', name:'Commit Vinyl', category:'visual', medium:'GIT → SVG / PNG',
+    coverAlt:['A vinyl record turns a year of Git commits into grooves.','一年的 Git 提交记录变成一张黑胶唱片。'],
     description:['Turn a year of Git commits into a record sleeve or a README banner.','把一年的 Git 提交日期做成黑胶唱片封面或 GitHub 主页横幅。'],
     title:['Which year gets the first groove?','元旦凌晨的提交，刻在哪一年的唱片上？'],
     intro:['A single commit at 12:20 am on January 1 can land on the previous record. Try a four-line history with two time zones.','把四条提交时间放进两张唱片里，看看时区怎样改变一年中最忙的那一天。'],
@@ -10,6 +11,8 @@ export const tools = [
   },
   {
     id:'stream-tape', name:'Stream Tape', category:'developer', medium:'SSE / JSONL → TXT',
+    topics:['ai'],
+    coverAlt:['A stream timeline marks an 820 ms gap before event 20.','时间轴标出第 20 个事件之前的 820 毫秒停顿。'],
     description:['Replay a stream, compare event gaps with text pauses and save one reply at a time.','回放流式回复，分清事件间隔和文字停顿，按回复分段导出。'],
     title:['Where did those 820 milliseconds go?','AI 回复停了 820 毫秒，卡在哪两条事件之间？'],
     intro:['Play back four timestamped events. Separate the wait for the first word from the pause before the second.','用四条带时间戳的事件，分开看首段文字的等待时间和两段文字之间的停顿。'],
@@ -18,6 +21,7 @@ export const tools = [
   },
   {
     id:'token-receipt', name:'Token Receipt', category:'developer', medium:'USAGE JSON → PNG / JSON',
+    topics:['ai'],
     description:['Check token counts and estimate costs from saved usage records at your own rates.','查看用量记录里的缓存和推理明细，按自己的单价估算费用并导出小票。'],
     title:['How did 11,000 tokens turn into 19,400?','11,000 个 token 怎么变成了 19,400 个？'],
     intro:['The Chat sample has 10,000 input tokens and 1,000 output tokens. Spot the two figures that are already included, then save a receipt.','Chat 示例里有 10,000 个输入和 1,000 个输出。找出已经计入总数的两项明细，再把小票保存下来。'],
@@ -34,6 +38,7 @@ export const tools = [
   },
   {
     id:'hueprint', name:'Hueprint', category:'visual', medium:'PHOTO → CSS / PNG',
+    coverAlt:['Three pictures with swatches sampled from each one.','三幅图片旁列出从画面中提取的色板。'],
     description:['Pick colors from a photo and turn them into a print or CSS palette.','从照片中提取配色，排成海报或导出为 CSS 变量。'],
     title:['How do you keep one color across two photos?','换一张照片，怎么保留喜欢的那抹橙色？'],
     intro:['Take the orange from a coastal scene and hold it against the blues of a mountain lake. Then turn the result into a design palette.','先从海边取一抹橙色，给它配上山湖的蓝。用同一套配色制作海报和网页色板。'],
@@ -41,6 +46,7 @@ export const tools = [
   },
   {
     id:'rowshift', name:'Rowshift', category:'data', medium:'CSV / TSV → CSV / JSON',
+    coverAlt:['Two columns show a change in price and stock for item LS-102.','表格标出 LS-102 的价格与库存变化。'],
     description:['Match two spreadsheets by key and see which values changed.','用组合键对齐两张表，逐个查看变化的字段。'],
     title:['One SKU, two stores. Which stock count changed?','同款商品分两家店卖，哪家店的库存变了？'],
     intro:['Someone sorted the rows and moved a column. A two-column key still finds the store with two extra units.','有人调整了商品行序，还换了列的位置。用商品编号和门店两列一起匹配，就能找出多了两件的那家店。'],
@@ -48,6 +54,7 @@ export const tools = [
   },
   {
     id:'subtitle-loom', name:'Subtitle Loom', category:'visual', medium:'SRT / VTT → SRT / VTT',
+    coverAlt:['Two subtitle tracks align under a sunset scene.','日落画面下的两条字幕轨道按时间对齐。'],
     description:['Sync two drifting subtitle tracks and export a bilingual file.','用首尾两句对白校准逐渐错位的字幕，导出双语文件。'],
     title:['The first line is in sync. Why is the last one late?','片头对上了，片尾为什么还是慢一拍？'],
     intro:['In The Last Ferry, a fixed offset leaves almost a second of drift. Try two matching lines instead.','《末班渡轮》的两条字幕在片头相差 372 毫秒，到了片尾却差了 1,332 毫秒。用两句对应的对白试试。'],
@@ -55,6 +62,8 @@ export const tools = [
   },
   {
     id:'prompt-race', name:'Prompt Race', category:'developer', medium:'JSONL → HTML / JSON',
+    topics:['ai'],
+    coverAlt:['Two answers score 6/8 yet give return windows of 30 and 14 days.','两份回答同得 6 分，退货期限分别是 30 天和 14 天。'],
     description:['Compare saved model answers and find regressions one case at a time.','逐题比较两批模型回复，找出改提示词后答错的题。'],
     title:['Both scored 6/8. Which one changed the refund policy?','同样答对六道题，谁把退货期改短了？'],
     intro:['Two improvements can hide two regressions. Inspect the four answers that changed a pass into a fail or a fail into a pass.','两处进步恰好抵消两处退步。打开四个结果发生变化的样例，看看总分漏掉了什么。'],
@@ -63,6 +72,8 @@ export const tools = [
   },
   {
     id:'shape-merge', name:'Shape Merge', category:'developer', medium:'JSON → TYPESCRIPT / SCHEMA',
+    topics:['data'],
+    coverAlt:['A set of JSON records becomes a type with an optional role.','多条 JSON 记录合并成带可选 role 字段的类型。'],
     description:['Generate TypeScript and JSON Schema. Trace each optional field to the sample that left it out.','用多份 JSON 生成 TypeScript 和 JSON Schema，点开字段看哪份样本漏了它。'],
     title:['Why does role need both a question mark and null?','role 已经可选，为什么还要允许 null？'],
     intro:['Four crew members, three role fields and two job titles. Find the missing field and the explicit null, then change one sample to see what happens.','四名船员，三个 role 字段，只有两个职位名称。找出缺失和空值各出现在哪儿，改一处样本，再看看类型怎么变。'],
@@ -70,6 +81,8 @@ export const tools = [
   },
   {
     id:'frame-delta', name:'Frame Delta', category:'developer', medium:'SCREENSHOTS → GIF / PNG',
+    topics:['screenshots'],
+    coverAlt:['Two ferry tickets have a different pier number under a magnifier.','放大镜圈出了两张船票的码头编号差异。'],
     description:['Find a small change in two screenshots. Share a close-up GIF or a two-color outline.','找出两张截图里的细小变化，导出局部对比动图或双色轮廓图。'],
     title:['Which 441 pixels can we ignore?','截图里哪 441 个像素可以忽略？'],
     intro:['A status light changes every time a boarding pass loads. Exclude its 21 × 21 square and inspect three remaining edits.','船票右上角的状态灯每次加载都会变。排除这个 21 × 21 的小方块，再看还剩哪三处变化。'],
@@ -128,6 +141,7 @@ export const tools = [
   },
   {
     id:'inkveil', name:'Inkveil', category:'visual', medium:'SCREENSHOT → PNG',
+    topics:['screenshots'],
     description:['Mark a bug with numbered arrows and check every redacted pixel in the exported PNG.','用编号和箭头标出报错，导出 PNG 前逐个核验已遮挡的像素。'],
     title:['How can you check a redaction before sharing a screenshot?','发报错截图前，怎样确认邮箱已经遮住？'],
     intro:['A fictional build fails with a 413 error. Keep the upload size and limit visible while covering the email and preview URL.','这张虚构的构建截图里有一个 413 报错。保留上传大小和限制，遮住邮箱和预览地址，试着做一张可以放进 Issue 的配图。'],

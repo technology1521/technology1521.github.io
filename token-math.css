@@ -1,0 +1,67 @@
+.math-note h1{text-wrap:balance;font-size:clamp(34px,5vw,60px);line-height:1.1}
+.math-note .crumb{gap:8px;flex-wrap:wrap}
+.math-lead,.math-batch,.math-cost{--green:#113128;--acid:#d4ff6a;--warm:#fff9e9;--warn:#ffb089;--rule:#b4baab}
+.math-lead{display:grid;grid-template-columns:46% 1fr;align-items:stretch;background:var(--warm);border:1px solid var(--rule);padding:12px;border-radius:9px;gap:clamp(14px,3vw,28px)}
+.math-ticket{color:var(--warm);background:var(--green);padding:18px 21px;display:flex;flex-direction:column;gap:12px;justify-content:space-between;position:relative;min-width:0}
+.math-ticket::after{position:absolute;bottom:-1px;inset-inline:0;height:6px;background:radial-gradient(circle at bottom,var(--warm) 4px,transparent 4.5px) 0 0/12px 6px;content:""}
+.math-code,.math-sum,.math-pair,.math-lines label,.math-cost,.math-batch label{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.math-code,.math-sum{font:600 15px/1.3 var(--code)}
+.math-code{color:var(--acid);letter-spacing:.05em;font-size:13px;border-bottom:1px dashed #84a192;padding-bottom:11px}
+.math-value{display:grid;gap:3px}
+.math-value b{font:700 clamp(46px,7.5vw,74px)/1.1 var(--code);letter-spacing:-.065em}
+#sheet-state{justify-self:start;color:var(--warn);font-weight:bold}
+.balanced #sheet-state{color:var(--acid)}
+.math-sum{border-top:1px dashed #84a192;padding:12px 0 6px}
+.math-lines{padding:8px 12px 6px 0;align-self:center;min-width:0}
+.math-pair{padding:5px 0;font-size:18px}
+.math-pair b,.math-lines label b{font:700 19px/1.2 var(--code)}
+.math-note fieldset{border:0;margin:0;padding:0;min-width:0}
+.math-note legend{font-size:15px;font-weight:600;padding:0;margin-bottom:8px;line-height:1.4}
+.math-lines fieldset{margin-top:24px}
+.math-lines fieldset legend{border-top:1px dashed var(--rule);padding-top:13px;width:100%}
+.math-note input{width:20px;height:20px;flex-shrink:0;accent-color:var(--green);cursor:pointer;margin:0}
+.math-note label{min-height:44px;cursor:pointer}
+.math-lines label b{margin-left:auto;font-size:17px}
+.math-lines label:has(:checked) b{color:var(--deep)}
+.math-lines label:has(:not(:checked)[type=checkbox]) b{text-decoration:line-through;color:var(--muted)}
+.math-raw{border-block:1px solid var(--line);padding:10px 0}
+.math-raw summary{font-weight:600;cursor:pointer;padding:6px 0}
+.math-raw figure{margin-top:4px}
+.math-table{border-collapse:collapse;width:100%;font-size:16px}
+.math-table caption{text-align:left;color:var(--muted);font-size:15px;margin-bottom:10px}
+.math-table th,.math-table td{padding:10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.math-table td{font:16px var(--code)}
+.math-table thead th{background:#e5e6dd;white-space:normal}
+.math-table tr th:first-child{text-align:left}
+.math-equation{border-inline-start:4px solid #295b46;line-height:1.6;padding:8px 14px;background:#e8eee1}
+.math-equation code{font:600 17px/1.7 var(--code)}
+.math-cost,.math-batch{padding:18px 22px;background:var(--warm);border:1px solid var(--rule);border-radius:7px;gap:16px;flex-wrap:wrap}
+.math-cost label{display:inline-flex;align-items:center;gap:8px;margin-right:18px}
+.math-cost label:last-child{margin-right:0}
+.math-cost div{margin-left:auto;text-align:right}
+.math-cost b,.math-batch b{display:block;color:var(--green);font:700 clamp(26px,4vw,36px)/1.3 var(--code);letter-spacing:-.05em}
+.math-batch label{justify-content:start;font-weight:600;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--rule)}
+.math-batch .math-pair{flex-wrap:wrap;font-weight:600;gap:4px 12px}
+#pending{color:var(--deep);font-weight:600}
+@media(max-width:700px){
+  .math-lead{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}
+  .math-lines{padding:2px 6px 0}
+  .math-lines fieldset{margin-top:12px}
+  .math-ticket{gap:10px;padding:14px 16px 17px}
+  .math-value{grid-template-columns:auto auto;align-items:center;gap:0 8px}
+  .math-value b{font-size:clamp(42px,11vw,60px);grid-row:2}
+  #sheet-state{grid-column:2;grid-row:1/3;padding-top:12px;text-align:right;justify-self:end;font-size:15px;text-wrap:balance}
+  .math-pair{font-size:16px}
+  .math-table td,.math-table th{font-size:14px;padding:8px 6px}
+  .math-cost,.math-batch{padding:14px}
+}
+@media(max-width:360px){
+  .math-lines label{font-size:15px;gap:6px}
+  .math-lines label b{font-size:16px}
+  .math-cost div{text-align:left;margin-left:0}
+}
+@media print{
+  .math-ticket,.math-lead,.math-batch,.math-cost,.math-equation{color:black;background:white;break-inside:avoid}
+  .math-code,#sheet-state,.math-batch b,.math-cost b{color:black}
+  .math-ticket::after{content:none}
+}

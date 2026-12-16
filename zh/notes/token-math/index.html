@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>怎么多算了 9,000 个 token？ · Token Receipt</title>
+<meta name="description" content="一条用量记录合计 15,000，表格却算出 24,000。试着取消勾选两项已经算过的明细，把数字对上。">
+<link rel="canonical" href="https://technology1521.github.io/zh/notes/token-math/">
+<link rel="alternate" type="application/atom+xml" title="technology1521 · 动手实测" href="https://technology1521.github.io/zh/feed.xml">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/token-math/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/token-math/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/token-math/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="怎么多算了 9,000 个 token？ · Token Receipt">
+<meta property="og:description" content="一条用量记录合计 15,000，表格却算出 24,000。试着取消勾选两项已经算过的明细，把数字对上。">
+<meta property="og:url" content="https://technology1521.github.io/zh/notes/token-math/">
+<meta property="og:image" content="https://technology1521.github.io/share/token-math-zh.png">
+<meta property="og:image:alt" content="重复加上 8,000 个缓存读取和 1,000 个推理 token，合计虚增 60%。">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../site.css">
+<script src="../../../site.js" defer></script>
+<link rel="stylesheet" href="../../../token-math.css">
+<script src="../../../token-math.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">跳到正文</a>
+<header>
+  <a class="brand" href="../../index.html"><img src="../../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="主导航">
+    <a class="wide" href="../../experiments/index.html">实测</a>
+    <a class="wide" href="../../index.html#guides">案例</a>
+    <a class="translation" href="../../../notes/token-math/index.html" lang="en" hreflang="en">EN</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><article class="note math-note">
+  <div class="crumb"><a href="../../index.html#experiments">← 动手实测</a><span>Token Receipt</span></div>
+  <h1>怎么多算了 9,000 个 token？</h1>
+  <p class="intro">一条用量记录合计 15,000，表格却算出 24,000。试着取消勾选两项已经算过的明细，把数字对上。</p>
+  <section class="math-lead" aria-label="核对第 1 行">
+    <div class="math-ticket" data-base="15000">
+      <div class="math-code"><span>CHAT / 01</span><span>用量</span></div>
+      <div class="math-value" aria-live="polite" aria-atomic="true">
+        <span>表格合计</span>
+        <b id="sheet-total">24,000</b>
+        <span id="sheet-state">多算 9,000 · +60%</span>
+      </div>
+      <div class="math-sum"><span>记录合计</span><b>15,000</b></div>
+    </div>
+    <div class="math-lines">
+      <div class="math-pair"><span>输入</span><b>12,000</b></div>
+      <div class="math-pair"><span>输出</span><b>3,000</b></div>
+      <fieldset hidden id="sheet-items">
+        <legend>还要再加这些明细吗？</legend>
+        <label for="double-cache"><input type="checkbox" id="double-cache" value="8000" checked><span>缓存读取</span><b>+8,000</b></label>
+        <label for="double-reason"><input type="checkbox" id="double-reason" value="1000" checked><span>推理</span><b>+1,000</b></label>
+      </fieldset>
+      <noscript>表格又加了 8,000 个缓存读取和 1,000 个推理 token。</noscript>
+    </div>
+  </section>
+  <p>12,000 个输入里有 8,000 个来自缓存，3,000 个输出里有 1,000 个用于推理。把这两项明细各加一次，就会多出 60%。这条记录实际共 <b>15,000 个 token</b>。</p>
+  <details class="math-raw"><summary>查看第 1 行的用量字段</summary>
+    <figure><figcaption>Chat · usage<button hidden data-copy>复制</button></figcaption><pre tabindex="0"><code>{
+  &quot;prompt_tokens&quot;: 12000,
+  &quot;prompt_tokens_details&quot;: {
+    &quot;cached_tokens&quot;: 8000
+  },
+  &quot;completion_tokens&quot;: 3000,
+  &quot;completion_tokens_details&quot;: {
+    &quot;reasoning_tokens&quot;: 1000
+  }
+}</code></pre></figure>
+  </details>
+  <h2>第 3 行怎么只写了 4,000？</h2>
+  <p>前三条合成记录的文本 token 数相同。Messages 把缓存读取单列，输入字段只写普通输入，要加上单列的 8,000 才是完整输入。这三行的缓存写入都是零。</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="对照三种格式"><table class="math-table">
+    <caption>第 1 至 3 行 · 输入均为 12,000，输出均为 3,000</caption>
+    <thead><tr><th scope="col">格式</th><th scope="col">输入字段</th><th scope="col">另加读取</th><th scope="col">输出</th><th scope="col">其中推理</th></tr></thead>
+    <tbody><tr><th scope="row">Chat</th><td>12,000</td><td>—</td><td>3,000</td><td>1,000</td></tr><tr><th scope="row">Responses</th><td>12,000</td><td>—</td><td>3,000</td><td>1,000</td></tr><tr><th scope="row">Messages</th><td>4,000</td><td>+ 8,000</td><td>3,000</td><td>未报告</td></tr></tbody>
+  </table></div>
+  <p>表中的横线表示读取已包含在输入字段中。第 3 行没报告推理数，若把已知明细再加一遍，这一行会得到 23,000。无法据此推断推理用了多少 token。</p>
+  <h2>用量相同，估价也相同吗？</h2>
+  <p>假设每百万 token 的普通输入、缓存读取和输出分别为 2、0.25 和 6 美元。前三行每行估价都是 <b>0.028 美元</b>。这里用虚构费率演示算法，实际金额以服务商账单为准。</p>
+  <div class="math-equation"><code>(4,000 × 2 + 8,000 × 0.25 + 3,000 × 6) ÷ 1,000,000 = 0.028</code></div>
+  <p>把其中 2,000 个缓存读取改成写入。第 4、5 行只差一个条件，缓存保存多久。切换时长，观察估价的变化。</p>
+  <div class="math-cost">
+    <fieldset id="lifetimes" hidden>
+      <legend>缓存保存时长</legend>
+      <label><input name="ttl" type="radio" value="32500" checked><span>30 分钟</span></label>
+      <label><input name="ttl" type="radio" value="38500"><span>12 小时</span></label>
+    </fieldset>
+    <div aria-live="polite" aria-atomic="true">
+      <span id="row-rate">第 4 行 · 30 分钟</span><b id="row-price">$0.0325</b>
+    </div>
+  </div>
+  <p>每百万写入按 2.5 美元计，第 4 行是 0.0325 美元。按 5.5 美元计，第 5 行是 0.0385 美元。2,000 个写入的价差是 <b>0.006 美元</b>，两条记录各有 15,000 个 token。</p>
+  <h2>两个空白，能补哪一个？</h2>
+  <p>第 6 行写明有 2,000 个写入，却没有时长。第 7 行连写入数也没给。试着只把缺失的写入数当成零，看看小计能补上哪一行。</p>
+  <div class="math-batch" data-subtotal="155000" data-extra="28000">
+    <label hidden><input type="checkbox" id="zero-write">假设缺失的写入数为零</label>
+    <div aria-live="polite" aria-atomic="true">
+      <div class="math-pair"><span id="row-count">小计 · 5 / 7</span><b id="subtotal">$0.155</b></div>
+      <span id="pending">待核实 · 第 6、7 行</span>
+    </div>
+  </div>
+  <p>按这个假设计入第 7 行后，小计从 0.155 增至 0.183 美元。第 6 行仍需补充写入时长，两次都无法算出整批金额。</p>
+  <h2>自己复算这七行</h2>
+  <p>先看 <a data-sample download="usage.jsonl" href="../../../data/token-math/usage.jsonl">七条 JSONL 记录</a>和<a data-sample download="rates.json" href="../../../data/token-math/rates.json">示例费率</a>，再对照<a data-sample download="expected.csv" href="../../../data/token-math/expected.csv">参考答案</a>。</p>
+  <template data-file="usage.jsonl">{&quot;id&quot;:&quot;chat-read&quot;,&quot;object&quot;:&quot;chat.completion&quot;,&quot;usage&quot;:{&quot;prompt_tokens&quot;:12000,&quot;prompt_tokens_details&quot;:{&quot;cached_tokens&quot;:8000},&quot;completion_tokens&quot;:3000,&quot;completion_tokens_details&quot;:{&quot;reasoning_tokens&quot;:1000}}}
+{&quot;id&quot;:&quot;responses-read&quot;,&quot;object&quot;:&quot;response&quot;,&quot;usage&quot;:{&quot;input_tokens&quot;:12000,&quot;input_tokens_details&quot;:{&quot;cached_tokens&quot;:8000,&quot;cache_write_tokens&quot;:0},&quot;output_tokens&quot;:3000,&quot;output_tokens_details&quot;:{&quot;reasoning_tokens&quot;:1000}}}
+{&quot;id&quot;:&quot;messages-read&quot;,&quot;type&quot;:&quot;message&quot;,&quot;usage&quot;:{&quot;input_tokens&quot;:4000,&quot;cache_read_input_tokens&quot;:8000,&quot;cache_creation_input_tokens&quot;:0,&quot;output_tokens&quot;:3000}}
+{&quot;id&quot;:&quot;write-30m&quot;,&quot;object&quot;:&quot;response&quot;,&quot;usage&quot;:{&quot;input_tokens&quot;:12000,&quot;input_tokens_details&quot;:{&quot;cached_tokens&quot;:6000,&quot;cache_write_tokens&quot;:2000,&quot;cache_write_tokens_details&quot;:{&quot;ttl_30m_tokens&quot;:2000,&quot;ttl_12h_tokens&quot;:0}},&quot;output_tokens&quot;:3000,&quot;output_tokens_details&quot;:{&quot;reasoning_tokens&quot;:1000}}}
+{&quot;id&quot;:&quot;write-12h&quot;,&quot;object&quot;:&quot;response&quot;,&quot;usage&quot;:{&quot;input_tokens&quot;:12000,&quot;input_tokens_details&quot;:{&quot;cached_tokens&quot;:6000,&quot;cache_write_tokens&quot;:2000,&quot;cache_write_tokens_details&quot;:{&quot;ttl_30m_tokens&quot;:0,&quot;ttl_12h_tokens&quot;:2000}},&quot;output_tokens&quot;:3000,&quot;output_tokens_details&quot;:{&quot;reasoning_tokens&quot;:1000}}}
+{&quot;id&quot;:&quot;missing-ttl&quot;,&quot;object&quot;:&quot;response&quot;,&quot;usage&quot;:{&quot;input_tokens&quot;:12000,&quot;input_tokens_details&quot;:{&quot;cached_tokens&quot;:6000,&quot;cache_write_tokens&quot;:2000},&quot;output_tokens&quot;:3000,&quot;output_tokens_details&quot;:{&quot;reasoning_tokens&quot;:1000}}}
+{&quot;id&quot;:&quot;missing-write&quot;,&quot;object&quot;:&quot;response&quot;,&quot;usage&quot;:{&quot;input_tokens&quot;:12000,&quot;input_tokens_details&quot;:{&quot;cached_tokens&quot;:8000},&quot;output_tokens&quot;:3000,&quot;output_tokens_details&quot;:{&quot;reasoning_tokens&quot;:1000}}}
+</template><template data-file="rates.json">{
+  &quot;chat&quot;:      {&quot;regular&quot;:&quot;2&quot;, &quot;read&quot;:&quot;0.25&quot;, &quot;output&quot;:&quot;6&quot;},
+  &quot;responses&quot;: {&quot;regular&quot;:&quot;2&quot;, &quot;read&quot;:&quot;0.25&quot;, &quot;output&quot;:&quot;6&quot;, &quot;writeShort&quot;:&quot;2.5&quot;, &quot;writeLong&quot;:&quot;5.5&quot;},
+  &quot;messages&quot;:  {&quot;regular&quot;:&quot;2&quot;, &quot;read&quot;:&quot;0.25&quot;, &quot;output&quot;:&quot;6&quot;, &quot;writeShort&quot;:&quot;2.5&quot;, &quot;writeLong&quot;:&quot;5.5&quot;}
+}
+</template><template data-file="expected.csv">case,raw_input,input,output,reasoning,total,duplicate_extra,duplicate_total,usd,review,usd_assume_no_writes
+chat-read,12000,12000,3000,1000,15000,9000,24000,0.028,,0.028
+responses-read,12000,12000,3000,1000,15000,9000,24000,0.028,,0.028
+messages-read,4000,12000,3000,,15000,8000,23000,0.028,,0.028
+write-30m,12000,12000,3000,1000,15000,9000,24000,0.0325,,0.0325
+write-12h,12000,12000,3000,1000,15000,9000,24000,0.0385,,0.0385
+missing-ttl,12000,12000,3000,1000,15000,9000,24000,,unknownTTL,
+missing-write,12000,12000,3000,1000,15000,9000,24000,,missingWrite,0.028
+</template>
+  <div class="actions">
+    <a class="open" href="../../../data/token-math/token-math.zip" download>离线练习包 · 45 KiB <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
+    <a href="../../../data/token-math/SHA256SUMS.txt">SHA-256</a>
+  </div>
+  <p>完整解压后，在该目录执行第一条命令，用 Python 3.7 或以上版本复算。装有 Node.js 22 或以上版本时，第二条命令还能调用随包提供的 Token Receipt 命令行程序，逐行核对七条记录和两种批量结果。</p>
+  <figure><figcaption>离线核对<button hidden data-copy>复制</button></figcaption><pre tabindex="0"><code>python compare.py
+python compare.py --cli</code></pre></figure>
+  <a class="related" href="../count-tokens-once/index.html"><small>换一条记录试试 · Token Receipt</small><span>11,000 个 token 怎么变成了 19,400 个？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  <div class="end"><a href="https://github.com/technology1521/token-receipt">Token Receipt · GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="../../index.html#experiments">更多实测 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+</article></main>
+<footer><span>© technology1521</span><a href="../../experiments/index.html">动手实测</a><a href="../../feed.xml">订阅实测 · Atom</a><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Where did the extra 9,000 tokens come from? · Token Receipt</title>
+<meta name="description" content="A usage record says 15,000. A spreadsheet says 24,000. Uncheck the two details that the sheet added twice.">
+<link rel="canonical" href="https://technology1521.github.io/notes/token-math/">
+<link rel="alternate" type="application/atom+xml" title="technology1521 · Experiments" href="https://technology1521.github.io/feed.xml">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/token-math/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/token-math/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/token-math/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Where did the extra 9,000 tokens come from? · Token Receipt">
+<meta property="og:description" content="A usage record says 15,000. A spreadsheet says 24,000. Uncheck the two details that the sheet added twice.">
+<meta property="og:url" content="https://technology1521.github.io/notes/token-math/">
+<meta property="og:image" content="https://technology1521.github.io/share/token-math-en.png">
+<meta property="og:image:alt" content="Counting 8,000 cache reads and 1,000 reasoning tokens twice inflates the total by 60%.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../site.js" defer></script>
+<link rel="stylesheet" href="../../token-math.css">
+<script src="../../token-math.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <a class="brand" href="../../index.html"><img src="../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="Main">
+    <a class="wide" href="../../experiments/index.html">Experiments</a>
+    <a class="wide" href="../../index.html#guides">Guides</a>
+    <a class="translation" href="../../zh/notes/token-math/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><article class="note math-note">
+  <div class="crumb"><a href="../../index.html#experiments">← Experiments</a><span>Token Receipt</span></div>
+  <h1>Where did the extra 9,000 tokens come from?</h1>
+  <p class="intro">A usage record says 15,000. A spreadsheet says 24,000. Uncheck the two details that the sheet added twice.</p>
+  <section class="math-lead" aria-label="Reconcile the first row">
+    <div class="math-ticket" data-base="15000">
+      <div class="math-code"><span>CHAT / 01</span><span>TOKENS</span></div>
+      <div class="math-value" aria-live="polite" aria-atomic="true">
+        <span>Spreadsheet</span>
+        <b id="sheet-total">24,000</b>
+        <span id="sheet-state">9,000 extra · +60%</span>
+      </div>
+      <div class="math-sum"><span>Record</span><b>15,000</b></div>
+    </div>
+    <div class="math-lines">
+      <div class="math-pair"><span>Input</span><b>12,000</b></div>
+      <div class="math-pair"><span>Output</span><b>3,000</b></div>
+      <fieldset hidden id="sheet-items">
+        <legend>Add these details again?</legend>
+        <label for="double-cache"><input type="checkbox" id="double-cache" value="8000" checked><span>Cache reads</span><b>+8,000</b></label>
+        <label for="double-reason"><input type="checkbox" id="double-reason" value="1000" checked><span>Reasoning</span><b>+1,000</b></label>
+      </fieldset>
+      <noscript>The sheet also adds 8,000 reads and 1,000 reasoning tokens.</noscript>
+    </div>
+  </section>
+  <p>Of the 12,000 input tokens, 8,000 came from cache. Of the 3,000 output tokens, 1,000 went to reasoning. The two smaller counts describe parts of the larger ones. The record still has <b>15,000 tokens</b>.</p>
+  <details class="math-raw"><summary>See the original usage fields</summary>
+    <figure><figcaption>Chat · usage<button hidden data-copy>Copy</button></figcaption><pre tabindex="0"><code>{
+  &quot;prompt_tokens&quot;: 12000,
+  &quot;prompt_tokens_details&quot;: {
+    &quot;cached_tokens&quot;: 8000
+  },
+  &quot;completion_tokens&quot;: 3000,
+  &quot;completion_tokens_details&quot;: {
+    &quot;reasoning_tokens&quot;: 1000
+  }
+}</code></pre></figure>
+  </details>
+  <h2>Why does line 3 start at 4,000?</h2>
+  <p>These three synthetic examples describe the same volume of text tokens. In the Messages row, the input field counts only fresh input. Add the 8,000 cache reads once to reach 12,000. All three rows have zero cache writes.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Compare three formats"><table class="math-table">
+    <caption>Lines 1–3 · Each has 12,000 input and 3,000 output tokens</caption>
+    <thead><tr><th scope="col">Format</th><th scope="col">Input field</th><th scope="col">Separate reads</th><th scope="col">Output</th><th scope="col">Of which reasoning</th></tr></thead>
+    <tbody><tr><th scope="row">Chat</th><td>12,000</td><td>—</td><td>3,000</td><td>1,000</td></tr><tr><th scope="row">Responses</th><td>12,000</td><td>—</td><td>3,000</td><td>1,000</td></tr><tr><th scope="row">Messages</th><td>4,000</td><td>+ 8,000</td><td>3,000</td><td>Unknown</td></tr></tbody>
+  </table></div>
+  <p>A dash means the reads are already in the input field. Line 3 omits the reasoning count. Counting all known details twice gives 23,000 there. You cannot infer how many tokens went to reasoning.</p>
+  <h2>Same total, different estimate</h2>
+  <p>Try fictional rates of $2 per million fresh input tokens, $0.25 for cache reads and $6 for output. The first three rows each cost an estimated <b>$0.028</b>. These numbers illustrate the arithmetic. Actual charges depend on your provider and plan.</p>
+  <div class="math-equation"><code>(4,000 × 2 + 8,000 × 0.25 + 3,000 × 6) ÷ 1,000,000 = 0.028</code></div>
+  <p>Now turn 2,000 of those reads into writes. Lines 4 and 5 differ only in how long the cache lasts. Switch the duration to see what changes.</p>
+  <div class="math-cost">
+    <fieldset id="lifetimes" hidden>
+      <legend>Cache lifetime</legend>
+      <label><input name="ttl" type="radio" value="32500" checked><span>30 min</span></label>
+      <label><input name="ttl" type="radio" value="38500"><span>12 hours</span></label>
+    </fieldset>
+    <div aria-live="polite" aria-atomic="true">
+      <span id="row-rate">Line 4 · 30 min</span><b id="row-price">$0.0325</b>
+    </div>
+  </div>
+  <p>At $2.50 per million writes, line 4 comes to $0.0325. At $5.50, line 5 reaches $0.0385. The difference is <b>$0.006</b> for 2,000 writes. Both records still have 15,000 tokens.</p>
+  <h2>Two blanks with different meanings</h2>
+  <p>Line 6 reports 2,000 writes but leaves out the lifetime. Line 7 omits the write count. Try treating only a missing count as zero and watch which row you can add.</p>
+  <div class="math-batch" data-subtotal="155000" data-extra="28000">
+    <label hidden><input type="checkbox" id="zero-write">Assume zero writes when the count is missing</label>
+    <div aria-live="polite" aria-atomic="true">
+      <div class="math-pair"><span id="row-count">Subtotal · 5 / 7</span><b id="subtotal">$0.155</b></div>
+      <span id="pending">Pending · lines 6 and 7</span>
+    </div>
+  </div>
+  <p>The subtotal rises from $0.155 to $0.183 when you include line 7 under that assumption. Line 6 still needs the lifetime. Neither number covers the entire batch.</p>
+  <h2>Run the seven rows yourself</h2>
+  <p>Start with the <a data-sample download="usage.jsonl" href="../../data/token-math/usage.jsonl">seven JSONL records</a> and the <a data-sample download="rates.json" href="../../data/token-math/rates.json">example rates</a>. Check your totals against the <a data-sample download="expected.csv" href="../../data/token-math/expected.csv">answer sheet</a>.</p>
+  <template data-file="usage.jsonl">{&quot;id&quot;:&quot;chat-read&quot;,&quot;object&quot;:&quot;chat.completion&quot;,&quot;usage&quot;:{&quot;prompt_tokens&quot;:12000,&quot;prompt_tokens_details&quot;:{&quot;cached_tokens&quot;:8000},&quot;completion_tokens&quot;:3000,&quot;completion_tokens_details&quot;:{&quot;reasoning_tokens&quot;:1000}}}
+{&quot;id&quot;:&quot;responses-read&quot;,&quot;object&quot;:&quot;response&quot;,&quot;usage&quot;:{&quot;input_tokens&quot;:12000,&quot;input_tokens_details&quot;:{&quot;cached_tokens&quot;:8000,&quot;cache_write_tokens&quot;:0},&quot;output_tokens&quot;:3000,&quot;output_tokens_details&quot;:{&quot;reasoning_tokens&quot;:1000}}}
+{&quot;id&quot;:&quot;messages-read&quot;,&quot;type&quot;:&quot;message&quot;,&quot;usage&quot;:{&quot;input_tokens&quot;:4000,&quot;cache_read_input_tokens&quot;:8000,&quot;cache_creation_input_tokens&quot;:0,&quot;output_tokens&quot;:3000}}
+{&quot;id&quot;:&quot;write-30m&quot;,&quot;object&quot;:&quot;response&quot;,&quot;usage&quot;:{&quot;input_tokens&quot;:12000,&quot;input_tokens_details&quot;:{&quot;cached_tokens&quot;:6000,&quot;cache_write_tokens&quot;:2000,&quot;cache_write_tokens_details&quot;:{&quot;ttl_30m_tokens&quot;:2000,&quot;ttl_12h_tokens&quot;:0}},&quot;output_tokens&quot;:3000,&quot;output_tokens_details&quot;:{&quot;reasoning_tokens&quot;:1000}}}
+{&quot;id&quot;:&quot;write-12h&quot;,&quot;object&quot;:&quot;response&quot;,&quot;usage&quot;:{&quot;input_tokens&quot;:12000,&quot;input_tokens_details&quot;:{&quot;cached_tokens&quot;:6000,&quot;cache_write_tokens&quot;:2000,&quot;cache_write_tokens_details&quot;:{&quot;ttl_30m_tokens&quot;:0,&quot;ttl_12h_tokens&quot;:2000}},&quot;output_tokens&quot;:3000,&quot;output_tokens_details&quot;:{&quot;reasoning_tokens&quot;:1000}}}
+{&quot;id&quot;:&quot;missing-ttl&quot;,&quot;object&quot;:&quot;response&quot;,&quot;usage&quot;:{&quot;input_tokens&quot;:12000,&quot;input_tokens_details&quot;:{&quot;cached_tokens&quot;:6000,&quot;cache_write_tokens&quot;:2000},&quot;output_tokens&quot;:3000,&quot;output_tokens_details&quot;:{&quot;reasoning_tokens&quot;:1000}}}
+{&quot;id&quot;:&quot;missing-write&quot;,&quot;object&quot;:&quot;response&quot;,&quot;usage&quot;:{&quot;input_tokens&quot;:12000,&quot;input_tokens_details&quot;:{&quot;cached_tokens&quot;:8000},&quot;output_tokens&quot;:3000,&quot;output_tokens_details&quot;:{&quot;reasoning_tokens&quot;:1000}}}
+</template><template data-file="rates.json">{
+  &quot;chat&quot;:      {&quot;regular&quot;:&quot;2&quot;, &quot;read&quot;:&quot;0.25&quot;, &quot;output&quot;:&quot;6&quot;},
+  &quot;responses&quot;: {&quot;regular&quot;:&quot;2&quot;, &quot;read&quot;:&quot;0.25&quot;, &quot;output&quot;:&quot;6&quot;, &quot;writeShort&quot;:&quot;2.5&quot;, &quot;writeLong&quot;:&quot;5.5&quot;},
+  &quot;messages&quot;:  {&quot;regular&quot;:&quot;2&quot;, &quot;read&quot;:&quot;0.25&quot;, &quot;output&quot;:&quot;6&quot;, &quot;writeShort&quot;:&quot;2.5&quot;, &quot;writeLong&quot;:&quot;5.5&quot;}
+}
+</template><template data-file="expected.csv">case,raw_input,input,output,reasoning,total,duplicate_extra,duplicate_total,usd,review,usd_assume_no_writes
+chat-read,12000,12000,3000,1000,15000,9000,24000,0.028,,0.028
+responses-read,12000,12000,3000,1000,15000,9000,24000,0.028,,0.028
+messages-read,4000,12000,3000,,15000,8000,23000,0.028,,0.028
+write-30m,12000,12000,3000,1000,15000,9000,24000,0.0325,,0.0325
+write-12h,12000,12000,3000,1000,15000,9000,24000,0.0385,,0.0385
+missing-ttl,12000,12000,3000,1000,15000,9000,24000,,unknownTTL,
+missing-write,12000,12000,3000,1000,15000,9000,24000,,missingWrite,0.028
+</template>
+  <div class="actions">
+    <a class="open" href="../../data/token-math/token-math.zip" download>Offline lab · 45 KiB <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
+    <a href="../../data/token-math/SHA256SUMS.txt">SHA-256</a>
+  </div>
+  <p>Extract the ZIP. Run the first command in that folder using Python 3.7 or later. With Node.js 22 or later, the second command also compares all seven rows and both batches to the bundled Token Receipt CLI.</p>
+  <figure><figcaption>Offline check<button hidden data-copy>Copy</button></figcaption><pre tabindex="0"><code>python compare.py
+python compare.py --cli</code></pre></figure>
+  <a class="related" href="../count-tokens-once/index.html"><small>Try a different receipt · Token Receipt</small><span>How did 11,000 tokens turn into 19,400?</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  <div class="end"><a href="https://github.com/technology1521/token-receipt">Token Receipt · GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="../../index.html#experiments">More experiments <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+</article></main>
+<footer><span>© technology1521</span><a href="../../experiments/index.html">Experiments</a><a href="../../feed.xml">Subscribe via Atom</a><a href="https://github.com/technology1521/technology1521.github.io">Site source <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>

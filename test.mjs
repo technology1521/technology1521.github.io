@@ -268,6 +268,53 @@ test('each reader gets the same studies as the site in the language they selecte
     }
   }
 })
+test('seven usage records reproduce the two partial estimates with integer microdollars',()=>{
+  const dir='data/token-math/'
+  const kit=readFileSync(new URL(dir+'token-math.zip',import.meta.url))
+  const sha=createHash('sha256').update(kit).digest('hex')
+  assert.equal(page(dir+'SHA256SUMS.txt').trim(),sha+'  token-math.zip')
+  const records=page(dir+'usage.jsonl').trim().split(/\r?\n/).map(line=>JSON.parse(line))
+  const rates=JSON.parse(page(dir+'rates.json'))
+  const [header,...lines]=page(dir+'expected.csv').trimEnd().split(/\r?\n/)
+  assert.equal(lines.length,7)
+  assert.equal(records.length,7)
+  const asMicros=usd=>usd===''?null:Math.round(Number(usd)*1e6)
+  const totals=[[],[]]
+  for(const [i,{id,usage:u,type}] of records.entries()){
+    const ref=Object.fromEntries(header.split(',').map((key,j)=>[key,lines[i].split(',')[j]]))
+    const raw=u.prompt_tokens??u.input_tokens
+    const out=u.completion_tokens??u.output_tokens
+    const fields=u.prompt_tokens_details??u.input_tokens_details
+    const reads=fields?.cached_tokens??u.cache_read_input_tokens
+    const thoughts=(u.completion_tokens_details??u.output_tokens_details)?.reasoning_tokens
+    const fmt=type==='message'?'messages':u.prompt_tokens?'chat':'responses'
+    const writes=fmt==='messages'?u.cache_creation_input_tokens:fmt==='chat'?0:fields.cache_write_tokens
+    const input=raw+(fmt==='messages'?reads+writes:0)
+    const price=rates[fmt]
+    const ttl=fields?.cache_write_tokens_details
+    assert.equal(ref.case,id)
+    assert.equal(input+out,15000)
+    assert.equal(String(input+out+reads+(thoughts??0)+(writes??0)),ref.duplicate_total)
+    assert.equal(ref.reasoning,thoughts?.toString()??'')
+    for(const assume of [0,1]){
+      const missing=writes===undefined&&!assume
+      const amount=missing||writes&&!ttl?null:
+        (input-reads-(writes??0))*Number(price.regular)+reads*Number(price.read)+out*Number(price.output)+
+        (ttl?ttl.ttl_30m_tokens*Number(price.writeShort)+ttl.ttl_12h_tokens*Number(price.writeLong):0)
+      assert.equal(amount,asMicros(assume?ref.usd_assume_no_writes:ref.usd),id)
+      if(amount!==null)totals[assume].push(amount)
+    }
+  }
+  assert.deepEqual(totals.map(v=>[v.length,v.reduce((sum,n)=>sum+n,0)]),[[5,155000],[6,183000]])
+  assert.equal(totals[0][4]-totals[0][3],6000)
+  for(const prefix of ['','zh/']){
+    const detail=page(prefix+'notes/token-math/index.html')
+    for(const name of ['token-math.zip','rates.json','usage.jsonl','expected.csv','SHA256SUMS.txt'])assert(detail.includes(dir+name+'"'))
+    for(const name of ['usage.jsonl','rates.json','expected.csv'])assert(detail.includes('<template data-file="'+name+'">'+
+      page(dir+name).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')+'</template>'))
+    assert(detail.includes('href="../count-tokens-once/index.html"'))
+  }
+})
 test('token receipts use three pricing models and keep the offline examples reachable',()=>{
   const tool=tools.find(t=>t.id==='token-receipt')
   for(const lang of ['en','zh']){

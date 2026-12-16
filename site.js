@@ -278,26 +278,50 @@ const filters=document.querySelector('.filters')
 if (filters) {
   const buttons=[...filters.querySelectorAll('[data-show]')]
   const cards=[...document.querySelectorAll('.tool')]
-  function show(category) {
-    const selected=buttons.some(b=>b.dataset.show===category)?category:'all'
+  const translation=document.querySelector('a.translation')
+  const alternate=translation?.getAttribute('href')?.split('#')[0]
+  const canonical=document.querySelector('link[rel=canonical]')?.getAttribute('href')
+  const groups=new Map(buttons.map(button=>{
+    const key=button.dataset.show
+    return [key==='all'?'#tools':'#tools='+key,key]
+  }))
+  const destinations=new Set(['#main','#experiments','#guides',...cards.map(card=>'#'+card.id)])
+  const share=filters.querySelector('a[data-filter-link]') || document.createElement('a')
+  if (canonical?.startsWith('https://')) {
+    share.dataset.filterLink=''
+    share.textContent=zh?'本组链接':'Group link'
+    share.title=zh?'右键或长按复制链接':'Right-click or press and hold to copy the link'
+    if (!share.parentNode) filters.append(share)
+    share.hidden=false
+  } else share.hidden=true
+
+  function restore() {
+    const hash=location.hash
+    const selected=groups.get(hash) || 'all'
+    const fragment=groups.has(hash)||destinations.has(hash)?hash:hash.startsWith('#tools=')?'#tools':''
+    if (fragment==='#tools' && hash!==fragment) history.replaceState(history.state,'',fragment)
     let shown=0
     for (const card of cards) {
-      card.hidden=selected!=='all'&&card.dataset.category!==selected
+      const topics=(card.dataset.topics || '').split(/\s+/)
+      card.hidden=selected!=='all' && card.dataset.category!==selected && !topics.includes(selected)
       if (!card.hidden) shown++
     }
     for (const button of buttons) button.setAttribute('aria-pressed',String(button.dataset.show===selected))
     filters.querySelector('output').textContent=zh?'共 '+shown+' 款':shown+(shown===1?' TOOL':' TOOLS')
+    if (alternate) translation.setAttribute('href',alternate+fragment)
+    // Share only a published URL and a whitelisted group. Never include a query or local path.
+    if (!share.hidden) share.href=canonical.split(/[?#]/)[0]+(groups.has(hash)?hash:'#tools')
   }
-  for (const button of buttons) button.addEventListener('click',()=>show(button.dataset.show))
-  function reveal() {
-    const match=cards.find(card=>'#'+card.id===location.hash)
-    if (match&&match.hidden) {
-      show('all')
-      match.scrollIntoView()
-    }
-  }
-  window.addEventListener('hashchange',reveal)
-  show('all')
+  for (const button of buttons) button.addEventListener('click',()=>{
+    const key=button.dataset.show
+    const hash=key==='all'?'#tools':'#tools='+key
+    // Setting location.hash would scroll to the filter bar when clearing a selection.
+    if (hash!==location.hash) history.pushState(null,'',hash)
+    restore()
+  })
+  window.addEventListener('popstate',restore)
+  window.addEventListener('hashchange',restore)
+  restore()
   filters.hidden=false
 }
 for (const button of document.querySelectorAll('button[data-copy]')) {

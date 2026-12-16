@@ -18,6 +18,9 @@
 <meta property="og:description" content="给两张唱片设定相同的起止月日，先看同一天的提交次数，再把同期统计导成一张可以放进 README 的图。">
 <meta property="og:url" content="https://technology1521.github.io/zh/notes/compare-git-years/">
 <meta property="og:image" content="https://technology1521.github.io/share/compare-git-years.png">
+<meta property="og:image:alt" content="两张唱片比较截至 9 月 30 日的记录，2025 年有 690 次提交，2026 年有 698 次。">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../site.css">
@@ -52,7 +55,8 @@
 2024-03-01,4
 2025-03-01,2</code></pre></figure><p>把日期换成这三行，选择 2024 年和 2025 年，截止日设为 <code>03-01</code>。2025 年在 2 月 29 日的位置显示横线。两年的 3 月 1 日依然对齐，累计提交分别为九次和两次。</p><h2>保存图片与统计口径</h2><p>下载 2880 × 1640 的 PNG，或将 SVG 放在 README 旁边，再复制生成的 Markdown。图注里保留截止日期。如果只导出了半个月的数据，请手动填上最后覆盖的日期。没有提交和缺少导出记录会看起来一样。</p><figure><figcaption><b>在 Commit Vinyl 源码目录运行</b><button hidden data-copy>复制</button></figcaption><pre tabindex="0"><code>node cli.cjs --sample --zh --compare 2025 --year 2026 --through 09-30 --theme lagoon --title &quot;潮汐电台&quot; --out pair.svg</code></pre></figure>
     <a class="related" href="../year-in-git/index.html"><small>更多案例 · Commit Vinyl</small><span>元旦凌晨的提交，刻在哪一年的唱片上？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><div class="end"><a class="open" href="https://technology1521.github.io/commit-vinyl/?layout=compare#zh">打开年度对照 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">浏览全部工具 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    <p class="feedback">结果和示例不同？ <a href="https://github.com/technology1521/commit-vinyl/issues">反馈给 Commit Vinyl</a>。请写明示例名、操作步骤、预期和实际结果，只附虚构数据。</p>
   </article></main>
-<footer><span>© technology1521</span><a href="../../experiments/index.html">动手实测</a><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+<footer><span>© technology1521</span><a href="../../experiments/index.html">动手实测</a><a href="../../feed.xml">订阅实测 · Atom</a><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
 </body>
 </html>

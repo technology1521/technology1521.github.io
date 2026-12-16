@@ -18,6 +18,9 @@
 <meta property="og:description" content="Four crew members, three role fields and two job titles. Find the missing field and the explicit null, then change one sample to see what happens.">
 <meta property="og:url" content="https://technology1521.github.io/notes/optional-or-null/">
 <meta property="og:image" content="https://technology1521.github.io/share/shape-merge.png">
+<meta property="og:image:alt" content="A set of JSON records becomes a type with an optional role.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css">
@@ -53,7 +56,8 @@
 {&quot;voyage&quot;:&quot;HB-29&quot;,&quot;pier&quot;:&quot;B2&quot;,&quot;eta&quot;:&quot;09:40&quot;,&quot;fare&quot;:7.5,&quot;crew&quot;:[]}
 {&quot;voyage&quot;:&quot;HB-32&quot;,&quot;eta&quot;:&quot;10:15&quot;,&quot;fare&quot;:11,&quot;crew&quot;:[{&quot;name&quot;:&quot;Liv&quot;,&quot;role&quot;:&quot;guide&quot;}]}</code></pre></figure><div class="scroll"><table><thead><tr><th scope="col">Crew member</th><th scope="col">Has role?</th><th scope="col">Observed value</th></tr></thead><tbody><tr><th scope="row">Ada</th><td>Yes</td><td>“pilot”</td></tr><tr><th scope="row">Kai</th><td>No</td><td>—</td></tr><tr><th scope="row">Jin</th><td>Yes</td><td><code>null</code></td></tr><tr><th scope="row">Liv</th><td>Yes</td><td>“guide”</td></tr></tbody></table></div><p>The third arrival has an empty list. It contributes zero crew members, so it cannot add a missing role. There are four people in total. The field occurs three times, once with a null value.</p><h2>Change one fact at a time</h2><figure><figcaption><b>TypeScript</b><button hidden data-copy>Copy</button></figcaption><pre tabindex="0"><code>role?: string | null;</code></pre></figure><p>In <b>Edit samples</b>, add <code>,"role":"mate"</code> after <code>"Kai"</code> inside the first line. Select <b>Generate</b>. Every person now has the field, so the question mark disappears. Jin still needs <code>null</code>. Replace that null with <code>"pilot"</code> and generate again to get <code>role: string</code>.</p><h2>Check another field</h2><p>The ticket price <code>fare</code> appears in all four arrivals. Three values are numbers and one is a quoted string. Decide whether your API intends to allow both before using the inferred schema to validate new data.</p>
     <div class="end"><a class="open" href="https://technology1521.github.io/shape-merge/?lang=en">Open Shape Merge <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">Browse all tools <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    <p class="feedback">Got a different result? <a href="https://github.com/technology1521/shape-merge/issues">Report it to Shape Merge</a>. Include the sample name, steps and what you saw. Use fictional data only.</p>
   </article></main>
-<footer><span>© technology1521</span><a href="../../experiments/index.html">Experiments</a><a href="https://github.com/technology1521/technology1521.github.io">Site source <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+<footer><span>© technology1521</span><a href="../../experiments/index.html">Experiments</a><a href="../../feed.xml">Subscribe via Atom</a><a href="https://github.com/technology1521/technology1521.github.io">Site source <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
 </body>
 </html>

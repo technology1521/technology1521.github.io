@@ -9,6 +9,7 @@ function make(id, data) {
 export const labs = [
   make('prompt-race', {
     note: 'blind-review',
+    coverAlt: ['Two anonymous replies give different delivery dates, this Friday and next week.','两份匿名回答分别承诺周五中午前和下周内送达。'],
     title: ['Which answer moved the delivery date?', '哪份回答把周五送达改成了下周？'],
     intro: ['Vote on four pairs before you see who wrote them. One answer changes a date. Another quietly guarantees a refund.', '先盲评四组回答，再揭晓来源。一份回答改了送达日期，还有一份把申请退货写成了保证退款。'],
     anchor: lang => lang === 'zh' ? '#blind-zh' : '#blind',
@@ -27,6 +28,7 @@ export const labs = [
   }),
   make('commit-vinyl', {
     note: 'compare-git-years',
+    coverAlt: ['By September 30, the sample has 690 commits in 2025 and 698 in 2026, with 20 more active days.','两张唱片比较截至 9 月 30 日的记录，2025 年有 690 次提交，2026 年有 698 次。'],
     title: ['How do two years of Git activity compare by September?', '同样到九月底，两年的 Git 提交差了多少？'],
     intro: ['Give both records the same start and end dates. Compare daily activity and turn the result into a single image for your README.', '给两张唱片设定相同的起止月日，先看同一天的提交次数，再把同期统计导成一张可以放进 README 的图。'],
     anchor: lang => '?layout=compare#' + lang,
@@ -45,6 +47,7 @@ export const labs = [
   }),
   make('stream-tape', {
     note: 'share-sse-timing',
+    coverAlt: ['Events 19 and 20 are 820 ms apart. The text pause from 18 to 20 is 895 ms.','第 19、20 个事件相隔 820 毫秒，从 2,561 毫秒到 3,381 毫秒。'],
     title: ['How can you show a pause without sharing the reply?', '怎样展示一段停顿，又不公开回复原文？'],
     intro: ['Step through events 19 and 20, then save a timeline and a Markdown table. Both reports leave out the conversation.', '逐条查看第 19 和第 20 个事件，导出一张时间轴和一份 Markdown 表格。两份报告都省去了对话原文。'],
     action: ['Inspect event 20', '查看第 20 个事件'],

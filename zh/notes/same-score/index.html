@@ -18,6 +18,9 @@
 <meta property="og:description" content="两处进步恰好抵消两处退步。打开四个结果发生变化的样例，看看总分漏掉了什么。">
 <meta property="og:url" content="https://technology1521.github.io/zh/notes/same-score/">
 <meta property="og:image" content="https://technology1521.github.io/share/prompt-race.png">
+<meta property="og:image:alt" content="两份回答同得 6 分，退货期限分别是 30 天和 14 天。">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../site.css">
@@ -62,7 +65,8 @@
   }
 ]</code></pre></figure><p>这些规则检查字面文本。“Not eligible within 30 days” 也能通过第一条。确认是否正确，仍需要读完整的句子。</p><h2>在本地复现</h2><p>解压 Prompt Race 源码，在项目目录用 Node.js 22 或更新版本运行。示例文件里的回答都是模拟数据。</p><figure><figcaption><b>CLI</b><button hidden data-copy>复制</button></figcaption><pre tabindex="0"><code>node race.mjs examples/support.json examples/baseline.jsonl examples/swift.jsonl --html review.html</code></pre></figure><p>命令会生成报告，并因原先通过的检查出现失败而返回退出码 1。打开 <code>review.html</code> 就能查看两处退步。若文件已存在，请换用新的输出文件名。</p>
     <a class="related" href="../blind-review/index.html"><small>更多案例 · Prompt Race</small><span>哪份回答把周五送达改成了下周？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="related research" href="../check-the-checks/index.html"><small>AI 评测 · Prompt Race</small><span>三条回答全错，怎么都通过了？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="related research" href="../eight-minutes/index.html"><small>JSON 类型 · Prompt Race + Stream Tape</small><span>八分钟加一分钟，怎么变成了 81？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="related research" href="../missing-citation/index.html"><small>SSE 解析 · Stream Tape + Prompt Race</small><span>消失的 [1]</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><div class="end"><a class="open" href="https://technology1521.github.io/prompt-race/?lang=zh">打开 Prompt Race <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">浏览全部工具 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    <p class="feedback">结果和示例不同？ <a href="https://github.com/technology1521/prompt-race/issues">反馈给 Prompt Race</a>。请写明示例名、操作步骤、预期和实际结果，只附虚构数据。</p>
   </article></main>
-<footer><span>© technology1521</span><a href="../../experiments/index.html">动手实测</a><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+<footer><span>© technology1521</span><a href="../../experiments/index.html">动手实测</a><a href="../../feed.xml">订阅实测 · Atom</a><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
 </body>
 </html>
