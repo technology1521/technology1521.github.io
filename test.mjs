@@ -46,6 +46,9 @@ test('relative links work from a local checkout and translations agree',()=>{
   }
 })
 test('worked examples reproduce the published numbers',()=>{
+  const crew=examples['optional-or-null'].split('\n').map(s=>JSON.parse(s)).flatMap(v=>v.crew)
+  assert.deepEqual(crew.filter(p=>!Object.hasOwn(p,'role')).map(p=>p.name),['Kai'])
+  assert.deepEqual(crew.filter(p=>p.role===null).map(p=>p.name),['Jin'])
   const dates=examples['year-in-git'].split('\n')
   assert.equal(dates.filter(x=>x.startsWith('2026')).length,3)
   assert.equal(dates.filter(x=>new Date(x).getUTCFullYear()===2026).length,1)

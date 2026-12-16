@@ -31,7 +31,7 @@ function page(lang, current) {
   const link=target=>posix.relative(dir||'.',target)||'.'
   const index=(lng,tool)=>link(pathFor(lng,tool)+'index.html')
   const title=current?current.title[i]+' · '+current.name:t('Offline tools for local files','离线工具箱')+' · technology1521'
-  const summary=current?current.intro[i]:t('Open-source browser tools for Git art, photo palettes, CSV comparison, streaming logs, bilingual subtitles and saved AI responses.','用 Git 记录制作唱片封面、从照片取色、对比 CSV、回放流式日志、校正双语字幕、比较 AI 回复。浏览器里直接试用，下载后也能离线运行。')
+  const summary=current?current.intro[i]:t('Open-source browser tools for Git art, photo palettes, CSV comparison, streaming logs, bilingual subtitles, AI responses and JSON types.','用 Git 记录制作唱片封面、从照片取色、对比 CSV、回放流式日志、校正双语字幕、比较 AI 回复、从 JSON 推导类型。浏览器里直接试用，下载后也能离线运行。')
   const alt=t('zh','en')
   const langName=t('zh-CN','en')
   const categories={all:t('All tools','全部工具'),visual:t('Creative','创作'),developer:t('Developer','开发'),data:t('Data','数据')}

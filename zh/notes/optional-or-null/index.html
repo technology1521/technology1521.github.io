@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>role 已经可选，为什么还要允许 null？ · Shape Merge</title>
+<meta name="description" content="四名船员，三个 role 字段，只有两个职位名称。找出缺失和空值各出现在哪儿，改一处样本，再看看类型怎么变。">
+<link rel="canonical" href="https://technology1521.github.io/zh/notes/optional-or-null/">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/optional-or-null/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/optional-or-null/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/optional-or-null/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="role 已经可选，为什么还要允许 null？ · Shape Merge">
+<meta property="og:description" content="四名船员，三个 role 字段，只有两个职位名称。找出缺失和空值各出现在哪儿，改一处样本，再看看类型怎么变。">
+<meta property="og:url" content="https://technology1521.github.io/zh/notes/optional-or-null/">
+<meta property="og:image" content="https://technology1521.github.io/share/shape-merge.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../site.css">
+<script src="../../../site.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">跳到正文</a>
+<header>
+  <a class="brand" href="../../index.html"><img src="../../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="主导航">
+    <a class="wide" href="../../index.html#guides">案例</a>
+    <a class="translation" href="../../../notes/optional-or-null/index.html" lang="en" hreflang="en">EN</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><article class="note">
+    <div class="crumb"><a href="../../index.html#guides">← 动手复现</a><span>Shape Merge</span></div>
+    <h1>role 已经可选，为什么还要允许 null？</h1>
+    <p class="intro">四名船员，三个 role 字段，只有两个职位名称。找出缺失和空值各出现在哪儿，改一处样本，再看看类型怎么变。</p>
+    <div class="actions"><a class="open" href="https://technology1521.github.io/shape-merge/">打开 Shape Merge <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/technology1521/shape-merge" aria-label="Shape Merge 源码"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg> GitHub</a><a href="https://github.com/technology1521/shape-merge/releases/latest/download/shape-merge.html" aria-label="Shape Merge 离线 HTML"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg> 离线 HTML</a></div>
+    <div class="clip">
+      <video width="1920" height="1080" preload="none" controls playsinline muted poster="../../../art/shape-merge.webp" src="../../../video/shape-merge.mp4" aria-label="Shape Merge 操作演示"></video>
+      <div class="row"><span>12 秒 · 示例数据 · 静音</span><a href="../../../video/shape-merge.mp4" download>下载视频 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a></div>
+    </div>
+    <h2>先看船员名单</h2><p>打开渡轮示例，选择 <code>$.crew[].role</code>。点 <b>#1[1]</b> 找到第一趟船的第二名船员 Kai。这条记录只有姓名，缺少 role 字段。再点 <b>#2[0]</b> 找到 Jin。这次字段存在，值为 null。</p><figure><figcaption><b>四份到港记录 · JSONL</b><button hidden data-copy>复制</button></figcaption><pre tabindex="0"><code>{&quot;voyage&quot;:&quot;HB-17&quot;,&quot;pier&quot;:&quot;D4&quot;,&quot;eta&quot;:&quot;08:55&quot;,&quot;fare&quot;:9,&quot;crew&quot;:[{&quot;name&quot;:&quot;Ada&quot;,&quot;role&quot;:&quot;pilot&quot;},{&quot;name&quot;:&quot;Kai&quot;}]}
+{&quot;voyage&quot;:&quot;HB-21&quot;,&quot;eta&quot;:null,&quot;fare&quot;:&quot;12.50&quot;,&quot;crew&quot;:[{&quot;name&quot;:&quot;Jin&quot;,&quot;role&quot;:null}]}
+{&quot;voyage&quot;:&quot;HB-29&quot;,&quot;pier&quot;:&quot;B2&quot;,&quot;eta&quot;:&quot;09:40&quot;,&quot;fare&quot;:7.5,&quot;crew&quot;:[]}
+{&quot;voyage&quot;:&quot;HB-32&quot;,&quot;eta&quot;:&quot;10:15&quot;,&quot;fare&quot;:11,&quot;crew&quot;:[{&quot;name&quot;:&quot;Liv&quot;,&quot;role&quot;:&quot;guide&quot;}]}</code></pre></figure><div class="scroll"><table><thead><tr><th scope="col">船员</th><th scope="col">含 role 字段</th><th scope="col">观察到的值</th></tr></thead><tbody><tr><th scope="row">Ada</th><td>是</td><td>“pilot”</td></tr><tr><th scope="row">Kai</th><td>否</td><td>—</td></tr><tr><th scope="row">Jin</th><td>是</td><td><code>null</code></td></tr><tr><th scope="row">Liv</th><td>是</td><td>“guide”</td></tr></tbody></table></div><p>第三趟船的名单是空数组，没有船员，也就没有人缺少职位。四名船员中有三人的记录含 role 字段，其中一个值为 null。</p><h2>每次只改一处</h2><figure><figcaption><b>TypeScript</b><button hidden data-copy>复制</button></figcaption><pre tabindex="0"><code>role?: string | null;</code></pre></figure><p>点「编辑样本」，在第一行的 <code>"Kai"</code> 后、右花括号前加上 <code>,"role":"mate"</code>。点「生成结果」，四个人都填了字段，问号就消失了。Jin 的值仍是 <code>null</code>。把它改为 <code>"pilot"</code> 再生成，结果变成 <code>role: string</code>。</p><h2>再看另一个字段</h2><p>票价 <code>fare</code> 在四份记录里都有。三个值是数字，一个带引号，是字符串。用生成的 Schema 校验新数据前，请先核实接口约定是否允许这两种类型。</p>
+    <div class="end"><a class="open" href="https://technology1521.github.io/shape-merge/">打开 Shape Merge <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">浏览全部工具 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </article></main>
+<footer><span>© technology1521</span><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>

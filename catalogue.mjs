@@ -2,7 +2,7 @@
 export const tools = [
   {
     id:'commit-vinyl', name:'Commit Vinyl', category:'visual', medium:'GIT → SVG / PNG',
-    description:['Turn a year of Git commits into a record sleeve.','把一年的 Git 提交日期刻成黑胶唱片封面。'],
+    description:['Turn a year of Git commits into a record sleeve or a README banner.','把一年的 Git 提交日期做成黑胶唱片封面或 GitHub 主页横幅。'],
     title:['Which year gets the first groove?','元旦凌晨的提交，刻在哪一年的唱片上？'],
     intro:['A single commit at 12:20 am on January 1 can land on the previous record. Try a four-line history with two time zones.','把四条提交时间放进两张唱片里，看看时区怎样改变一年中最忙的那一天。'],
     anchor:lang=>'#'+lang,
@@ -44,6 +44,13 @@ export const tools = [
     intro:['Two improvements can hide two regressions. Inspect the four answers that changed a pass into a fail or a fail into a pass.','两处进步恰好抵消两处退步。打开四个结果发生变化的样例，看看总分漏掉了什么。'],
     note:'same-score',
     file:'prompt-race-demo.html',
+  },
+  {
+    id:'shape-merge', name:'Shape Merge', category:'developer', medium:'JSON → TYPESCRIPT / SCHEMA',
+    description:['Generate TypeScript and JSON Schema. Trace each optional field to the sample that left it out.','用多份 JSON 生成 TypeScript 和 JSON Schema，点开字段看哪份样本漏了它。'],
+    title:['Why does role need both a question mark and null?','role 已经可选，为什么还要允许 null？'],
+    intro:['Four crew members, three role fields and two job titles. Find the missing field and the explicit null, then change one sample to see what happens.','四名船员，三个 role 字段，只有两个职位名称。找出缺失和空值各出现在哪儿，改一处样本，再看看类型怎么变。'],
+    note:'optional-or-null',
   }
 ]
 export const home = 'https://technology1521.github.io/'

@@ -41,7 +41,7 @@
       <video width="1920" height="1080" preload="none" controls playsinline muted poster="../../../art/hueprint.webp" src="../../../video/hueprint.mp4" aria-label="Hueprint 操作演示"></video>
       <div class="row"><span>12 秒 · 示例数据 · 静音</span><a href="../../../video/hueprint.mp4" download>下载视频 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a></div>
     </div>
-    <h2>点选一个像素</h2><p>打开「柑橘海岸」，选中第一个色块，再点插画底部盘子里的一颗橙子。看到锁定标记后复制色值，方便换图后核对。</p><h2>试试暮色里的橙色</h2><p>切到「暮色山湖」。第一个色块的色值应该和刚才一致，其余位置会从湖面、山和天空重新提取。切换取色模式，比较同一张图的两种配色。</p><p>自动取色会考虑整张原图，包括海报裁切范围之外的部分。需要某个细节的颜色时，可以直接点选。想让这个色块重新参与自动取色时，再次点击锁定按钮。</p><h2>把配色用到网页上</h2><p>把保留的颜色移到第一位，导出 CSS。网页先加载下载的样式表，再加下面这条规则。左侧的色条会采用第一个色块。</p><figure><figcaption><b>CSS</b><button hidden data-copy>复制</button></figcaption><pre tabindex="0"><code>.photo-caption {
+    <h2>点选一个像素</h2><p>打开「柑橘海岸」，选中第一个色块，再点插画底部盘子里的一颗橙子。看到锁定标记后复制色值，方便换图后核对。</p><h2>试试暮色里的橙色</h2><p>切到「暮色山湖」。第一个色块的色值应该和刚才一致，其余位置会从湖面、山和天空重新提取。切换取色模式，比较同一张图的两种配色。</p><p>自动取色会考虑整张原图，包括海报裁切范围之外的部分。需要某个细节的颜色时，可以直接点选。想让这个色块重新参与自动取色时，再次点击锁定按钮。</p><h2>把五种颜色发给朋友</h2><p>将色块数量调到 5 个，点「复制色板链接」。地址中的井号后只有五个 HEX 色值。<a href="https://technology1521.github.io/hueprint/#182F29-396D63-C7DDB2-F5C66A-E7502B">试试收到的配色</a>，改掉第五个颜色，导出一张独立色卡。收件人也能直接复制 CSS。</p><h2>把配色用到网页上</h2><p>把保留的颜色移到第一位，导出 CSS。网页先加载下载的样式表，再加下面这条规则。左侧的色条会采用第一个色块。</p><figure><figcaption><b>CSS</b><button hidden data-copy>复制</button></figcaption><pre tabindex="0"><code>.photo-caption {
   border-inline-start: 6px solid var(--color-1);
   padding-inline-start: 1rem;
 }</code></pre></figure><p>想分享方形海报时，选择 1:1，导出 3000 × 3000 的 PNG。关闭页面前记得核对构图和说明文字。</p>

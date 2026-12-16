@@ -14,6 +14,7 @@ A bilingual collection of local-first browser tools and reproducible examples. E
 | [Rowshift](https://technology1521.github.io/rowshift/) | [Compare inventory across two stores](https://technology1521.github.io/notes/compare-csv-by-key/) |
 | [Subtitle Loom](https://technology1521.github.io/subtitle-loom/) | [Two lines to correct subtitle drift](https://technology1521.github.io/notes/subtitle-drift/) |
 | [Prompt Race](https://technology1521.github.io/prompt-race/) | [Two runs with the same score](https://technology1521.github.io/notes/same-score/) |
+| [Shape Merge](https://technology1521.github.io/shape-merge/) | [Optional fields and explicit nulls](https://technology1521.github.io/notes/optional-or-null/) |
 
 ## Run the catalogue locally
 
