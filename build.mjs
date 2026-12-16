@@ -47,11 +47,11 @@ function page(lang, current) {
   const index=(lng,tool)=>link(pathFor(lng,tool)+'index.html')
   const title=current?current.title[i]+' · '+current.name:t('Offline tools for local files','离线工具箱')+' · technology1521'
   const summary=current?current.intro[i]:t(
-    tools.length+' offline tools for screenshot redaction and comparison, folder sizes, Git diff images, podcast chapters, CSV, token usage, AI evaluation, JSON types, SSE logs, Git art, palettes and subtitles.',
-    tools.length+' 款开源离线工具。遮挡截图隐私、查找大文件夹、用 Git 改动做配图、标记播客章节、对比 CSV 和截图、核对 token 用量、盲评 AI 回复、从 JSON 推导类型、回放流式日志、制作 Git 唱片封面、从照片取色和校正字幕。')
+    tools.length+' offline tools for meeting times, screenshot redaction and comparison, folder sizes, Git diff images, podcast chapters, CSV, token usage, AI evaluation, JSON types, SSE logs, Git art, palettes and subtitles.',
+    tools.length+' 款开源离线工具。安排跨时区周会、遮挡截图隐私、查找大文件夹、用 Git 改动做配图、标记播客章节、对比 CSV 和截图、核对 token 用量、盲评 AI 回复、从 JSON 推导类型、回放流式日志、制作 Git 唱片封面、从照片取色和校正字幕。')
   const alt=t('zh','en')
   const langName=t('zh-CN','en')
-  const categories={all:t('All tools','全部工具'),ai:'AI',screenshots:t('Screenshots','截图'),data:t('Data','数据'),visual:t('Creative','创作'),developer:t('Developer','开发')}
+  const categories={all:t('All tools','全部工具'),ai:'AI',time:t('Time','时间'),screenshots:t('Screenshots','截图'),data:t('Data','数据'),visual:t('Creative','创作'),developer:t('Developer','开发')}
   const href=home+dir
   const cover=current===challenge?'challenge-'+lang:coverFor(current,lang)
   const coverAlt=current?.coverAlt?.[i]??t('Six illustrated tools for Git, streams, screenshots, subtitles, CSV and model comparisons.','六款工具的插图展示 Git、流式回复、截图、字幕、CSV 和模型对比。')
@@ -125,7 +125,7 @@ function page(lang, current) {
     const poster=link(tool.clip?'share/'+coverFor(tool,lang)+'.png':'art/'+tool.id+'.webp')
     const portrait=tool===short||tool.portrait
     const track=portrait?tool.id:tool.clip
-    const captionFile=tool.id==='token-receipt'?tool.id:track
+    const captionFile=['token-receipt','meeting-drift'].includes(tool.id)?tool.id:track
     const caption=captionFile?`<a href="${link('captions/'+captionFile+'.'+lang+'.vtt')}" download>${t('English subtitles','中文字幕')} ${save}</a>`:''
     const size=portrait?'width="1080" height="1920"':'width="1920" height="1080"'
     const name=tool===short?short.title[i]:tool.name+' '+t('demonstration','操作演示')
@@ -229,6 +229,8 @@ for (const lang of langs) {
   emit('captions/'+short.id+'.'+lang+'.vtt',filmTrack(lang))
   emit('captions/'+fieldFilm.id+'.'+lang+'.vtt',subtitles(fieldFilm,lang))
   emit('captions/'+yearFilm.id+'.'+lang+'.vtt',subtitles(yearFilm,lang))
+  const meeting=tools.find(t=>t.id==='meeting-drift')
+  emit('captions/'+meeting.id+'.'+lang+'.vtt',subtitles(meeting,lang))
   for (const tool of [null,short,directory,challenge,...studies.map(s=>s.article),...guides]) {
     const path=pathFor(lang,tool)
     pages.push(home+path)

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>纽约周会没变，伦敦为什么要调两次？ · Meeting Drift</title>
+<meta name="description" content="纽约每周一 09:00 开会，伦敦从 14:00 提前到 13:00，又回到 14:00。怎样安排才能让上海每周都在 21:00 前开完 45 分钟的会？">
+<link rel="canonical" href="https://technology1521.github.io/zh/notes/five-mondays/">
+<link rel="alternate" type="application/atom+xml" title="technology1521 · 动手实测" href="https://technology1521.github.io/zh/feed.xml">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/five-mondays/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/five-mondays/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/five-mondays/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="纽约周会没变，伦敦为什么要调两次？ · Meeting Drift">
+<meta property="og:description" content="纽约每周一 09:00 开会，伦敦从 14:00 提前到 13:00，又回到 14:00。怎样安排才能让上海每周都在 21:00 前开完 45 分钟的会？">
+<meta property="og:url" content="https://technology1521.github.io/zh/notes/five-mondays/">
+<meta property="og:image" content="https://technology1521.github.io/share/meeting-drift-zh.png">
+<meta property="og:image:alt" content="2027 年 3 月 8、15、29 日，纽约固定为 09:00，伦敦依次为 14:00、13:00、14:00。">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../site.css">
+<script src="../../../site.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">跳到正文</a>
+<header>
+  <a class="brand" href="../../index.html"><img src="../../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="主导航">
+    <a class="wide" href="../../experiments/index.html">实测</a>
+    <a class="wide" href="../../index.html#guides">案例</a>
+    <a class="translation" href="../../../notes/five-mondays/index.html" lang="en" hreflang="en">EN</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><article class="note">
+    <div class="crumb"><a href="../../index.html#guides">← 动手复现</a><span>Meeting Drift</span></div>
+    <h1>纽约周会没变，伦敦为什么要调两次？</h1>
+    <p class="intro">纽约每周一 09:00 开会，伦敦从 14:00 提前到 13:00，又回到 14:00。怎样安排才能让上海每周都在 21:00 前开完 45 分钟的会？</p>
+    <div class="actions"><a class="open" href="https://technology1521.github.io/meeting-drift/?lang=zh">打开 Meeting Drift <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/technology1521/meeting-drift" aria-label="Meeting Drift 源码"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg> GitHub</a><a href="https://github.com/technology1521/meeting-drift/releases/latest/download/meeting-drift.html" aria-label="Meeting Drift 离线 HTML"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg> 离线 HTML</a></div>
+    <div class="clip">
+      <video width="1920" height="1080" preload="none" controls playsinline muted data-bilingual data-end="12" poster="../../../art/meeting-drift.webp" src="../../../video/meeting-drift.mp4" aria-label="Meeting Drift 操作演示"></video>
+      <div class="row"><span>12 秒 · 示例数据 · 静音</span>
+        <button type="button" class="copy-time" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M10 6l1.8-1.8a5.65 5.65 0 0 1 8 8L16 16a5.65 5.65 0 0 1-8 0M14 18l-1.8 1.8a5.65 5.65 0 0 1-8-8L8 8a5.65 5.65 0 0 1 8 0"/></svg><span>复制案例链接</span></button>
+        <a href="../../../captions/meeting-drift.zh.vtt" download>中文字幕 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a><a href="../../../video/meeting-drift.mp4" download>下载视频 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
+      </div>
+      <div class="link-result" role="status" aria-live="polite" aria-atomic="true"></div>
+      <input class="link-field" type="text" readonly hidden aria-label="公开案例链接">
+      <details class="transcript"><summary>逐步说明与分段跳转</summary><ol><li><span data-at="0">0:00</span> 五个周一，纽约都在 09:00 开会。</li><li><span data-at="2">0:02</span> 伦敦从 14:00 提前到 13:00，再回到 14:00。</li><li><span data-at="4">0:04</span> 每半小时试一次，三地都在 08:00 到 20:00 开完会，排不开。</li><li><span data-at="6">0:06</span> 把时段放宽到 07:00 至 21:00，再比较一次。</li><li><span data-at="8">0:08</span> 采用唯一合适的方案，纽约 07:00。</li><li><span data-at="10">0:10</span> 上海最晚的一次会议在 20:45 结束。</li></ol></details></div>
+    <h2>先看连续五个周一</h2><p>第一次开会，伦敦是下午两点。如果每周一都订两点的会议室，就会错过两场。点「显示 UTC 偏移」，对照下面两次变化。</p><div class="scroll"><table><thead><tr><th scope="col">2027 年</th><th scope="col">纽约</th><th scope="col">伦敦</th><th scope="col">上海</th></tr></thead><tbody><tr><th scope="row">3 月 8 日</th><td>09:00</td><td>14:00</td><td>22:00</td></tr><tr><th scope="row">3 月 15 日</th><td>09:00</td><td><b>13:00</b></td><td><b>21:00</b></td></tr><tr><th scope="row">3 月 22 日</th><td>09:00</td><td>13:00</td><td>21:00</td></tr><tr><th scope="row">3 月 29 日</th><td>09:00</td><td><b>14:00</b></td><td>21:00</td></tr><tr><th scope="row">4 月 5 日</th><td>09:00</td><td>14:00</td><td>21:00</td></tr></tbody></table></div><p>3 月 15 日，纽约已经从 UTC−05:00 切到 UTC−04:00。当地上午九点改为世界时 13:00，伦敦还在用世界时。到 3 月 29 日，伦敦也进入夏令时，变成 UTC+01:00，开会时间就回到了两点。上海始终是 UTC+08:00。</p><h2>别漏算最后 45 分钟</h2><p>先要求<a href="https://technology1521.github.io/meeting-drift/?lang=zh#date=2027-03-08&amp;time=09%3A00&amp;zones=America%2FNew_York%2CEurope%2FLondon%2CAsia%2FShanghai&amp;weeks=5&amp;duration=45&amp;fold=earlier&amp;open=480&amp;close=1200">三地都在 08:00 到 20:00 开完会 ↗</a>。点「比较时间」。只看第一个周一就知道为什么排不开，纽约刚到早上八点，上海已经是晚上九点。</p><p>再试<a href="https://technology1521.github.io/meeting-drift/?lang=zh#date=2027-03-08&amp;time=09%3A00&amp;zones=America%2FNew_York%2CEurope%2FLondon%2CAsia%2FShanghai&amp;weeks=5&amp;duration=45&amp;fold=earlier&amp;open=420&amp;close=1260">放宽到 07:00 至 21:00 ↗</a>。3 月 8 日，纽约最早 07:00 能开会。上海最迟 20:15 就得开始，对应纽约 07:15。这个区间里，整点或半点的选择只有 <b>07:00</b>。</p><p>打开<a href="https://technology1521.github.io/meeting-drift/?lang=zh#date=2027-03-08&amp;time=07%3A00&amp;zones=America%2FNew_York%2CEurope%2FLondon%2CAsia%2FShanghai&amp;weeks=5&amp;duration=45&amp;fold=earlier&amp;open=420&amp;close=1260">调整后的五周排期 ↗</a>。上海第一周 20:45 结束，之后四周都是 19:45。把会议时长改成 61 分钟再比较，第一周哪怕 07:00 开始，也会晚一分钟结束。</p><h2>分享核对过的时间表</h2><p>可以把五周时间表保存为图片，也可以导出五个 UTC 日历事件。导入前请在设备上核对时区规则。每次导出的编号不同，同一份安排只需导入一次。</p>
+    <div class="end"><a class="open" href="https://technology1521.github.io/meeting-drift/?lang=zh">打开 Meeting Drift <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">浏览全部工具 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    <p class="feedback">结果和示例不同？ <a href="https://github.com/technology1521/meeting-drift/issues">反馈给 Meeting Drift</a>。请写明示例名、操作步骤、预期和实际结果，只附虚构数据。</p>
+  </article></main>
+<footer><span>© technology1521</span><a href="../../experiments/index.html">动手实测</a><a href="../../feed.xml">订阅实测 · Atom</a><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>

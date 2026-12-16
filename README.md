@@ -2,7 +2,7 @@
 
 [English](https://technology1521.github.io/) · [简体中文](https://technology1521.github.io/zh/) · [MIT license](LICENSE)
 
-Try 13 open-source browser tools, 16 worked examples and eleven experiments in English and Chinese. All run in your browser. The catalogue has no external dependencies, analytics or service worker.
+Try 14 open-source browser tools, 17 worked examples and eleven experiments in English and Chinese. All run in your browser. The catalogue has no external dependencies, analytics or service worker.
 
 **[Six debugging puzzles](https://technology1521.github.io/challenge/) · [六道排错题](https://technology1521.github.io/zh/challenge/)** — Why do two order sheets with the same total hide four changes? Answer first, then check the original files and save a personal review sheet.
 
@@ -38,6 +38,7 @@ Extract `offline-tools.zip` and open `index.html`. Each tool also runs as a stan
 
 | Try a tool | Work through an example |
 | --- | --- |
+| [Meeting Drift](https://technology1521.github.io/meeting-drift/) | [Five Mondays across three time zones](https://technology1521.github.io/notes/five-mondays/) |
 | [Commit Vinyl](https://technology1521.github.io/commit-vinyl/) | [A New Year commit and two calendars](https://technology1521.github.io/notes/year-in-git/) |
 | [Stream Tape](https://technology1521.github.io/stream-tape/) | [The 820 ms pause](https://technology1521.github.io/notes/sse-timing/) |
 | [Token Receipt](https://technology1521.github.io/token-receipt/) | [Why 11,000 tokens can look like 19,400](https://technology1521.github.io/notes/count-tokens-once/) |
@@ -82,7 +83,7 @@ The generator writes both languages, canonical links, alternate links and the si
 
 [27 秒看三个例子](https://technology1521.github.io/zh/watch/)。给时钟补个零，找出 AI 回复里 820 毫秒的停顿，给播客标一章。点片段旁的「看操作结果」就能直接看到这一步的画面。
 
-作品集里有 13 款工具、16 篇中文案例和十一篇实测。用[用量小票](https://technology1521.github.io/zh/notes/count-tokens-once/)找出重复累加的 8,400 个 token。切换时区，看看[跨年提交](https://technology1521.github.io/zh/notes/git-year-count/)去了哪一年。拖动[截图遮挡框](https://technology1521.github.io/zh/notes/mask-check/)，看第几列开始露出字迹。用 [Repo Loom](https://technology1521.github.io/repo-loom/#zh) 打开源码 ZIP，复核[四张图片占了压缩包的 84.6%](https://technology1521.github.io/zh/notes/source-zip-vs-html/)。
+作品集里有 14 款工具、17 篇中文案例和十一篇实测。试着为[纽约、伦敦和上海](https://technology1521.github.io/zh/notes/five-mondays/)排一场周会。用[用量小票](https://technology1521.github.io/zh/notes/count-tokens-once/)找出重复累加的 8,400 个 token。切换时区，看看[跨年提交](https://technology1521.github.io/zh/notes/git-year-count/)去了哪一年。拖动[截图遮挡框](https://technology1521.github.io/zh/notes/mask-check/)，看第几列开始露出字迹。用 [Repo Loom](https://technology1521.github.io/repo-loom/#zh) 打开源码 ZIP，复核[四张图片占了压缩包的 84.6%](https://technology1521.github.io/zh/notes/source-zip-vs-html/)。
 
 [挑战六道排错题](https://technology1521.github.io/zh/challenge/)，先自己推算，再对照原始样本，最后保存复习笔记。[下载离线工作坊](https://technology1521.github.io/data/challenge/debugging-workshop-v1.zip)，完整解压后打开 `zh/index.html`。带团队练习时，可打开 `workshop.html` 投屏，用 A4 纸按原尺寸单面打印 `workshop-cards-zh.pdf`，先发前两页，讲完再发答案。
 

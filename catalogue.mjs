@@ -1,7 +1,25 @@
 // All examples use fictional data, either built into the tool or supplied in the guide.
 export const tools = [
   {
+    id:'meeting-drift', name:'Meeting Drift', category:'time', medium:'TIME ZONES → ICS / PNG',
+    coverAlt:['New York stays at 09:00 while London shifts from 14:00 to 13:00 and back on March 8, 15 and 29, 2027.','2027 年 3 月 8、15、29 日，纽约固定为 09:00，伦敦依次为 14:00、13:00、14:00。'],
+    description:['See when a weekly meeting moves in another city. Find shared hours and save a calendar.','对照每周开会时间的变化，找出各地都合适的时段，保存日历或图片。'],
+    title:['Why does London move twice in five Mondays?','纽约周会没变，伦敦为什么要调两次？'],
+    intro:['New York stays at 09:00 while London moves from 14:00 to 13:00 and back. Can a 45-minute meeting finish by 21:00 in Shanghai every week?','纽约每周一 09:00 开会，伦敦从 14:00 提前到 13:00，又回到 14:00。怎样安排才能让上海每周都在 21:00 前开完 45 分钟的会？'],
+    note:'five-mondays',
+    duration:12,
+    scenes:[
+      [0,'New York stays at 09:00 for five Mondays.','五个周一，纽约都在 09:00 开会。'],
+      [2,'London moves from 14:00 to 13:00 and back.','伦敦从 14:00 提前到 13:00，再回到 14:00。'],
+      [4,'No half-hour start fits 08:00–20:00 in every city.','每半小时试一次，三地都在 08:00 到 20:00 开完会，排不开。'],
+      [6,'Compare 07:00–21:00 instead.','把时段放宽到 07:00 至 21:00，再比较一次。'],
+      [8,'Select 07:00 in New York. Only this start fits.','采用唯一合适的方案，纽约 07:00。'],
+      [10,'Shanghai finishes by 20:45 every week.','上海最晚的一次会议在 20:45 结束。']
+    ]
+  },
+  {
     id:'commit-vinyl', name:'Commit Vinyl', category:'visual', medium:'GIT → SVG / PNG',
+    topics:['time'],
     coverAlt:['A vinyl record turns a year of Git commits into grooves.','一年的 Git 提交记录变成一张黑胶唱片。'],
     description:['Turn a year of Git commits into a record sleeve or a README banner.','把一年的 Git 提交日期做成黑胶唱片封面或 GitHub 主页横幅。'],
     title:['Which year gets the first groove?','元旦凌晨的提交，刻在哪一年的唱片上？'],
@@ -54,6 +72,7 @@ export const tools = [
   },
   {
     id:'subtitle-loom', name:'Subtitle Loom', category:'visual', medium:'SRT / VTT → SRT / VTT',
+    topics:['time'],
     coverAlt:['Two subtitle tracks align under a sunset scene.','日落画面下的两条字幕轨道按时间对齐。'],
     description:['Sync two drifting subtitle tracks and export a bilingual file.','用首尾两句对白校准逐渐错位的字幕，导出双语文件。'],
     title:['The first line is in sync. Why is the last one late?','片头对上了，片尾为什么还是慢一拍？'],
@@ -108,6 +127,7 @@ export const tools = [
   },
   {
     id:'cuefold', name:'Cuefold', category:'visual', medium:'AUDIO → TXT / VTT',
+    topics:['time'],
     description:['Mark podcast chapters on a waveform and export timestamps or WebVTT.','听播客时在波形上标出章节，导出时间戳列表或 WebVTT。'],
     title:['Where does a new podcast chapter end?','给播客补一章，结束时间怎么算？'],
     intro:['Add Harbor Lights to a 36-second sample. Move its start to 15 seconds and check why the WebVTT chapter ends at 18 seconds.','给 36 秒的示例曲补上 Harbor Lights 这一章。把起点改到第 15 秒，再看导出的 WebVTT 为什么在第 18 秒结束这一章。'],

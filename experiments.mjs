@@ -59,7 +59,7 @@ export const studies=[
 ]
 
 export const coverFor=(item,lang)=>[directory,calendar,chunk,orders,drift,ferry,checks,citation,minutes,math].includes(item)
-  ?item.id+'-'+lang:item?.clip?item.clip+(lang==='zh'?'':'-en'):item?.id||'collection'
+  ?item.id+'-'+lang:item?.id==='meeting-drift'&&lang==='zh'?'meeting-drift-zh':item?.clip?item.clip+(lang==='zh'?'':'-en'):item?.id||'collection'
 export const feedPath=lang=>(lang==='zh'?'zh/':'')+'feed.xml'
 export const feedTitle=lang=>'technology1521 · '+directory.title[Number(lang==='zh')]
 

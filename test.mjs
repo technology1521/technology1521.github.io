@@ -327,9 +327,27 @@ test('token receipts use three pricing models and keep the offline examples reac
     assert(html.includes('captions/token-receipt.'+lang+'.vtt'))
   }
 })
+test('the five Mondays guide opens the original, wider hours and the proposed meeting',()=>{
+  const meeting=tools.find(t=>t.id==='meeting-drift')
+  for(const lang of ['en','zh']){
+    const html=page((lang==='zh'?'zh/':'')+'notes/'+meeting.note+'/index.html')
+    const links=Array.from(html.matchAll(/href="([^"]+meeting-drift\/\?lang=\w+#date=[^"]+)"/g),m=>new URL(m[1].replaceAll('&amp;','&')))
+    assert.deepEqual(links.map(link=>{
+      assert.equal(link.searchParams.get('lang'),lang)
+      const p=new URLSearchParams(link.hash.slice(1))
+      assert.equal(p.get('date'),'2027-03-08')
+      assert.equal(p.get('zones'),'America/New_York,Europe/London,Asia/Shanghai')
+      return ['time','open','close','duration','weeks'].map(k=>p.get(k))
+    }),[['09:00','480','1200','45','5'],['09:00','420','1260','45','5'],['07:00','420','1260','45','5']])
+    assert(html.includes('20:45')&&html.includes('19:45'))
+    const track=page('captions/meeting-drift.'+lang+'.vtt')
+    for (const scene of meeting.scenes)assert(track.includes(scene[lang==='zh'?2:1]))
+    assert(html.includes('share/meeting-drift'+(lang==='zh'?'-zh':'')+'.png'))
+  }
+})
 test('captions cover each walkthrough continuously in both languages',()=>{
   const ms=s=>s.split(':').reduce((total,n)=>total*60+Number(n),0)
-  for(const lab of [...labs,short,fieldFilm,yearFilm])for(const lang of ['en','zh']){
+  for(const lab of [...labs,short,fieldFilm,yearFilm,tools.find(t=>t.id==='meeting-drift')])for(const lang of ['en','zh']){
     const blocks=page('captions/'+(lab.clip||lab.id)+'.'+lang+'.vtt').trim().split('\n\n')
     assert.equal(blocks.shift(),'WEBVTT')
     let time=0

@@ -46,6 +46,33 @@ export function note(tool, lang) {
   const block=(label,value)=>`<figure><figcaption><b>${label}</b><button hidden data-copy>${t('Copy','复制')}</button></figcaption><pre tabindex="0"><code>${escape(value)}</code></pre></figure>`
   const tryLink=(anchor,label)=>`<a href="${escape(home+tool.id+'/#'+anchor+'&lang='+lang)}">${label} ↗</a>`
   switch (tool.note) {
+    case 'five-mondays': {
+      const loadPlan=(start,open,close,label)=>{
+        const query=new URLSearchParams({
+          date:'2027-03-08',time:start,zones:'America/New_York,Europe/London,Asia/Shanghai',
+          weeks:'5',duration:'45',fold:'earlier',open:String(open),close:String(close)
+        })
+        return `<a href="${escape(home+tool.id+'/?lang='+lang+'#'+query)}">${label} ↗</a>`
+      }
+      return [
+        h(t('Check the next five Mondays','先看连续五个周一')),
+        p(t('The first call starts at 14:00 in London. Book that same room for 14:00 every Monday and you will miss two meetings. Open <b>Show offsets</b> and read across the two highlighted dates.','第一次开会，伦敦是下午两点。如果每周一都订两点的会议室，就会错过两场。点「显示 UTC 偏移」，对照下面两次变化。')),
+        table([t('Date in 2027','2027 年'),t('New York','纽约'),t('London','伦敦'),t('Shanghai','上海')],[
+          [t('Mar 8','3 月 8 日'),'09:00','14:00','22:00'],
+          [t('Mar 15','3 月 15 日'),'09:00','<b>13:00</b>','<b>21:00</b>'],
+          [t('Mar 22','3 月 22 日'),'09:00','13:00','21:00'],
+          [t('Mar 29','3 月 29 日'),'09:00','<b>14:00</b>','21:00'],
+          [t('Apr 5','4 月 5 日'),'09:00','14:00','21:00']
+        ]),
+        p(t('By March 15, New York has moved from UTC−05:00 to UTC−04:00. Its 09:00 meeting now starts at 13:00 UTC. London still uses UTC until its own switch. By March 29, London is on UTC+01:00. Shanghai stays on UTC+08:00 throughout.','3 月 15 日，纽约已经从 UTC−05:00 切到 UTC−04:00。当地上午九点改为世界时 13:00，伦敦还在用世界时。到 3 月 29 日，伦敦也进入夏令时，变成 UTC+01:00，开会时间就回到了两点。上海始终是 UTC+08:00。')),
+        h(t('Count the last 45 minutes','别漏算最后 45 分钟')),
+        p(t('Start with '+loadPlan('09:00',480,1200,'08:00–20:00 in every city')+'. Press <b>Compare times</b>. The first Monday alone rules out every option. When New York reaches 08:00, Shanghai is already at 21:00.','先要求'+loadPlan('09:00',480,1200,'三地都在 08:00 到 20:00 开完会')+'。点「比较时间」。只看第一个周一就知道为什么排不开，纽约刚到早上八点，上海已经是晚上九点。')),
+        p(t('Now try '+loadPlan('09:00',420,1260,'07:00–21:00')+'. On March 8 the earliest start in New York is 07:00. Shanghai needs to start by 20:15, so New York has until 07:15. Only <b>07:00</b> lands on a half hour.','再试'+loadPlan('09:00',420,1260,'放宽到 07:00 至 21:00')+'。3 月 8 日，纽约最早 07:00 能开会。上海最迟 20:15 就得开始，对应纽约 07:15。这个区间里，整点或半点的选择只有 <b>07:00</b>。')),
+        p(t('Open '+loadPlan('07:00',420,1260,'the five-week answer')+'. Shanghai finishes at 20:45 on March 8 and 19:45 on the other four Mondays. Change the duration to 61 minutes and repeat the comparison. Even 07:00 now finishes one minute late that first week.','打开'+loadPlan('07:00',420,1260,'调整后的五周排期')+'。上海第一周 20:45 结束，之后四周都是 19:45。把会议时长改成 61 分钟再比较，第一周哪怕 07:00 开始，也会晚一分钟结束。')),
+        h(t('Share the checked schedule','分享核对过的时间表')),
+        p(t('Save a PNG for the team or export five UTC events. Recheck time zone rules on your device before importing. Each export uses new IDs, so import the calendar only once.','可以把五周时间表保存为图片，也可以导出五个 UTC 日历事件。导入前请在设备上核对时区规则。每次导出的编号不同，同一份安排只需导入一次。'))
+      ].join('')
+    }
     case 'count-tokens-once': {
       const sample=(name,label)=>`<a href="${home}token-receipt/?lang=${lang}&amp;sample=${name}">${label} ↗</a>`
       return [
