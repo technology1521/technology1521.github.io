@@ -76,7 +76,7 @@ ${entries.join('\n')}
 `
 }
 
-export function readingRoom({lang,index,link,arrow,next}){
+export function readingRoom({lang,index,link,arrow,next,quiz}){
   const i=Number(lang==='zh')
   const t=(en,zh)=>i?zh:en
   const atom=home+'<wbr>'+feedPath(lang)
@@ -99,6 +99,7 @@ export function readingRoom({lang,index,link,arrow,next}){
         <a class="return" href="${index(lang)}">← ${t('Offline tools','离线工具箱')}</a>
         <h1>${directory.title[i]}<span class="dot">.</span></h1>
         <p>${directory.intro[i]}</p>
+        ${quiz}
       </div>
       <div class="journal-sub">
         <a href="${link(feedPath(lang))}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2" fill="currentColor"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" stroke="currentColor" stroke-width="3" fill="none"/></svg>${t('Subscribe in English','订阅中文实测')}</a>

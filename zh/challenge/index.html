@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>六道排错题 · technology1521</title>
+<meta name="description" content="从一条夜航通知到一张打包单。先用题目里的线索判断，再打开原始实验验证。">
+<link rel="canonical" href="https://technology1521.github.io/zh/challenge/">
+<link rel="alternate" type="application/atom+xml" title="technology1521 · 动手实测" href="https://technology1521.github.io/zh/feed.xml">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/challenge/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/challenge/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/challenge/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="六道排错题 · technology1521">
+<meta property="og:description" content="从一条夜航通知到一张打包单。先用题目里的线索判断，再打开原始实验验证。">
+<meta property="og:url" content="https://technology1521.github.io/zh/challenge/">
+<meta property="og:image" content="https://technology1521.github.io/share/challenge-zh.png">
+<meta property="og:image:alt" content="六道题的线索，渡船、收据、字幕、唱片、遮挡和压缩包。">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../site.js" defer></script>
+<link rel="stylesheet" href="../../challenge.css">
+<script src="../../challenge.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">跳到正文</a>
+<header>
+  <a class="brand" href="../index.html"><img src="../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="主导航">
+    <a class="wide" href="../experiments/index.html">实测</a>
+    <a class="wide" href="../index.html#guides">案例</a>
+    <a class="translation" href="../../challenge/index.html" lang="en" hreflang="en">EN</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><div class="challenge" data-address="https://technology1521.github.io/zh/challenge/">
+    <div class="q-header">
+      <div><h1>六道排错题<span class="dot">.</span></h1>
+        <p>先选答案，再用原始文件核对。</p></div>
+      <div class="q-tools" hidden><output class="q-score" aria-live="polite"></output>
+        <button class="q-copy">复制本题链接</button>
+      </div>
+    </div>
+    <div class="q-fallback" hidden><input readonly aria-label="公开题目链接"></div>
+    <nav class="q-map" aria-label="选题"><a href="#sse-byte-split" class="q-jump"><b>01</b><span>流式文本</span></a><a href="#csv-order-lines" class="q-jump"><b>02</b><span>订单对账</span></a><a href="#subtitle-gap" class="q-jump"><b>03</b><span>字幕校时</span></a><a href="#git-year-count" class="q-jump"><b>04</b><span>Git 记录</span></a><a href="#mask-check" class="q-jump"><b>05</b><span>截图遮挡</span></a><a href="#source-zip-vs-html" class="q-jump"><b>06</b><span>下载体积</span></a></nav>
+    <div class="q-deck"><article class="q-problem" id="sse-byte-split" data-answer="2">
+      <section class="q-prompt">
+        <small>01 / 06　·　流式文本</small>
+        <h2 tabindex="-1">码头会收到几条消息？</h2>
+        <p>夜航通知原有 4 条 SSE 消息，含最后的 [DONE]。其中一条有两行 data。读取时正好切在两行之间的 CR 和 LF 中间，程序把两边各转成一次换行。空行会结束一条消息。</p>
+      </section>
+      <div class="q-media"><svg class="q-illustration" viewBox="0 0 500 302" aria-hidden="true" focusable="false"><rect x="0" y="0" width="500" height="302" rx="0" fill="#132e32"/><circle cx="393" cy="57" r="30" fill="#ffd06a"/><circle cx="406" cy="45" r="29" fill="#132e32"/>
+        <path d="M-10 156 q 14 12 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0" stroke="#428786" stroke-width="2" fill="none" /><path d="M-10 167 q 14 12 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0" stroke="#428786" stroke-width="2" fill="none" /><path d="M-10 178 q 14 12 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0" stroke="#428786" stroke-width="2" fill="none" />
+        <rect x="160" y="91" width="152" height="37" rx="5" fill="#fff7db"/><rect x="221" y="64" width="72" height="37" rx="3" fill="#fff7db"/><rect x="236" y="48" width="27" height="16" rx="0" fill="#fa7146"/>
+        <rect x="171" y="99" width="14" height="14" rx="2" fill="#132e32"/><rect x="194" y="99" width="14" height="14" rx="2" fill="#132e32"/><rect x="217" y="99" width="14" height="14" rx="2" fill="#132e32"/><rect x="240" y="99" width="14" height="14" rx="2" fill="#132e32"/><rect x="263" y="99" width="14" height="14" rx="2" fill="#132e32"/><rect x="286" y="99" width="14" height="14" rx="2" fill="#132e32"/><rect x="231" y="72" width="13" height="11" rx="2" fill="#132e32"/><rect x="251" y="72" width="13" height="11" rx="2" fill="#132e32"/><rect x="271" y="72" width="13" height="11" rx="2" fill="#132e32"/>
+        <path fill="#fa7146" d="M112 119h251l-37 37H151Z"/><circle cx="188" cy="136" r="4" fill="#fff7db"/><circle cx="213" cy="136" r="4" fill="#fff7db"/><circle cx="238" cy="136" r="4" fill="#fff7db"/><circle cx="263" cy="136" r="4" fill="#fff7db"/><circle cx="288" cy="136" r="4" fill="#fff7db"/>
+        <path d="M250 167V282" stroke="#ffd06a" stroke-width="3" fill="none" stroke-dasharray="5 5"/>
+        <text x="125" y="208" font-size="17" fill="#9be4ca" text-anchor="middle">01 / 52 B</text><text x="375" y="208" font-size="17" fill="#9be4ca" text-anchor="middle">02 / 31 B</text>
+        <text x="125" y="256" font-size="30" fill="#fff7db" text-anchor="middle">Last  CR</text><text x="375" y="256" font-size="30" fill="#fff7db" text-anchor="middle">LF  data:</text></svg><p>原来只有一个换行，分两次读入。</p></div>
+      <div class="q-options">
+        <div class="q-picks" role="group" aria-label="选择一个答案" hidden><button type="button" data-option="0"><b>A</b><span>三条</span><span class="q-status"></span></button><button type="button" data-option="1"><b>B</b><span>四条</span><span class="q-status"></span></button><button type="button" data-option="2"><b>C</b><span>五条</span><span class="q-status"></span></button></div>
+        <div class="q-static"><p>A · 三条</p><p>B · 四条</p><p>C · 五条</p></div>
+        <details class="q-explain"><summary>查看答案</summary>
+          <div class="q-response" tabindex="-1">
+            <strong>答案 C · 五条</strong>
+            <p>两次换行形成一个空行，把原来同一条消息的两行拆成了两条。[DONE] 从第 4 条变成第 5 条。打开实测，选第 52 字节就能复现。</p>
+            <p class="q-habit">记录上一段末尾的 CR，读到下一个字节再处理。</p>
+            <div class="q-links"><a href="../notes/sse-byte-split/index.html#cut=52" target="_blank" rel="noopener">打开实验 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+              <button data-next hidden>下一题 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
+          </div>
+        </details>
+      </div>
+    </article>
+<article class="q-problem" id="csv-order-lines" data-answer="0">
+      <section class="q-prompt">
+        <small>02 / 06　·　订单对账</small>
+        <h2 tabindex="-1">用哪几列才能认出同一条明细？</h2>
+        <p>两张表各有 8 条明细、27 件商品。一笔订单有多条明细，不同订单会重复使用相同的明细号。明细号固定，数量和行的位置都可能变。</p>
+      </section>
+      <div class="q-media"><svg class="q-illustration" viewBox="0 0 500 302" aria-hidden="true" focusable="false"><rect x="0" y="0" width="500" height="302" rx="0" fill="#9be4ca"/><rect x="59" y="35" width="388" height="238" rx="6" fill="#132e32"/><rect x="53" y="28" width="388" height="238" rx="6" fill="#fff7db"/>
+        <circle cx="67" cy="27" r="6" fill="#9be4ca"/><circle cx="88" cy="27" r="6" fill="#9be4ca"/><circle cx="109" cy="27" r="6" fill="#9be4ca"/><circle cx="130" cy="27" r="6" fill="#9be4ca"/><circle cx="151" cy="27" r="6" fill="#9be4ca"/><circle cx="172" cy="27" r="6" fill="#9be4ca"/><circle cx="193" cy="27" r="6" fill="#9be4ca"/><circle cx="214" cy="27" r="6" fill="#9be4ca"/><circle cx="235" cy="27" r="6" fill="#9be4ca"/><circle cx="256" cy="27" r="6" fill="#9be4ca"/><circle cx="277" cy="27" r="6" fill="#9be4ca"/><circle cx="298" cy="27" r="6" fill="#9be4ca"/><circle cx="319" cy="27" r="6" fill="#9be4ca"/><circle cx="340" cy="27" r="6" fill="#9be4ca"/><circle cx="361" cy="27" r="6" fill="#9be4ca"/><circle cx="382" cy="27" r="6" fill="#9be4ca"/><circle cx="403" cy="27" r="6" fill="#9be4ca"/><circle cx="424" cy="27" r="6" fill="#9be4ca"/><circle cx="67" cy="265" r="6" fill="#132e32"/><circle cx="88" cy="265" r="6" fill="#132e32"/><circle cx="109" cy="265" r="6" fill="#132e32"/><circle cx="130" cy="265" r="6" fill="#132e32"/><circle cx="151" cy="265" r="6" fill="#132e32"/><circle cx="172" cy="265" r="6" fill="#132e32"/><circle cx="193" cy="265" r="6" fill="#132e32"/><circle cx="214" cy="265" r="6" fill="#132e32"/><circle cx="235" cy="265" r="6" fill="#132e32"/><circle cx="256" cy="265" r="6" fill="#132e32"/><circle cx="277" cy="265" r="6" fill="#132e32"/><circle cx="298" cy="265" r="6" fill="#132e32"/><circle cx="319" cy="265" r="6" fill="#132e32"/><circle cx="340" cy="265" r="6" fill="#132e32"/><circle cx="361" cy="265" r="6" fill="#132e32"/><circle cx="382" cy="265" r="6" fill="#132e32"/><circle cx="403" cy="265" r="6" fill="#132e32"/><circle cx="424" cy="265" r="6" fill="#132e32"/>
+        <text x="148" y="70" font-size="19" fill="#81521f" text-anchor="middle">OrderID</text><text x="279" y="70" font-size="19" fill="#81521f" text-anchor="middle">Line</text><text x="377" y="70" font-size="19" fill="#81521f" text-anchor="middle">Qty</text><text x="148" y="111" font-size="25" fill="#132e32" text-anchor="middle">0012</text><text x="279" y="111" font-size="25" fill="#132e32" text-anchor="middle">01</text><text x="377" y="111" font-size="25" fill="#132e32" text-anchor="middle">2</text><text x="148" y="152" font-size="25" fill="#132e32" text-anchor="middle">0012</text><text x="279" y="152" font-size="25" fill="#132e32" text-anchor="middle">02</text><text x="377" y="152" font-size="25" fill="#132e32" text-anchor="middle">1</text><text x="148" y="193" font-size="25" fill="#132e32" text-anchor="middle">0042</text><text x="279" y="193" font-size="25" fill="#132e32" text-anchor="middle">01</text><text x="377" y="193" font-size="25" fill="#132e32" text-anchor="middle">9</text><text x="148" y="234" font-size="25" fill="#132e32" text-anchor="middle">12</text><text x="279" y="234" font-size="25" fill="#132e32" text-anchor="middle">01</text><text x="377" y="234" font-size="25" fill="#132e32" text-anchor="middle">4</text>
+        <path d="M73 84H420" stroke="#132e32" stroke-width="1" fill="none" stroke-dasharray="5 5"/></svg><p>订单号是文本，要保留前导零。</p></div>
+      <div class="q-options">
+        <div class="q-picks" role="group" aria-label="选择一个答案" hidden><button type="button" data-option="0"><b>A</b><span>订单号和明细号</span><span class="q-status"></span></button><button type="button" data-option="1"><b>B</b><span>只用订单号</span><span class="q-status"></span></button><button type="button" data-option="2"><b>C</b><span>明细号和数量</span><span class="q-status"></span></button></div>
+        <div class="q-static"><p>A · 订单号和明细号</p><p>B · 只用订单号</p><p>C · 明细号和数量</p></div>
+        <details class="q-explain"><summary>查看答案</summary>
+          <div class="q-response" tabindex="-1">
+            <strong>答案 A · 订单号和明细号</strong>
+            <p>订单 0012 有 01 和 02 两条明细，0042 也有 01。用两列一起配对，能找到两处修改、一处新增和一处删除，尽管总件数没变。</p>
+            <p class="q-habit">看到零变更时，先检查有没有重复键和被排除的行。</p>
+            <div class="q-links"><a href="../notes/csv-order-lines/index.html" target="_blank" rel="noopener">打开实验 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+              <button data-next hidden>下一题 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
+          </div>
+        </details>
+      </div>
+    </article>
+<article class="q-problem" id="subtitle-gap" data-answer="1">
+      <section class="q-prompt">
+        <small>03 / 06　·　字幕校时</small>
+        <h2 tabindex="-1">第 4 句还晚了多久？</h2>
+        <p>基准首句和末句从 2 秒和 32 秒开始，译文从 2.5 秒和 34 秒开始。对齐首尾时，把译文经过的时间乘以 30 ÷ 31.5。第 4 句译文原本从 19 秒开始，基准从 17 秒开始。</p>
+      </section>
+      <div class="q-media"><svg class="q-illustration" viewBox="0 0 500 302" aria-hidden="true" focusable="false"><rect x="0" y="0" width="500" height="302" rx="0" fill="#132e32"/>
+        <path d="M69 50v174" stroke="#36585b" stroke-width="1" fill="none" /><path d="M105 50v174" stroke="#36585b" stroke-width="1" fill="none" /><path d="M141 50v174" stroke="#36585b" stroke-width="1" fill="none" /><path d="M177 50v174" stroke="#36585b" stroke-width="1" fill="none" /><path d="M213 50v174" stroke="#36585b" stroke-width="1" fill="none" /><path d="M249 50v174" stroke="#36585b" stroke-width="1" fill="none" /><path d="M285 50v174" stroke="#36585b" stroke-width="1" fill="none" /><path d="M321 50v174" stroke="#36585b" stroke-width="1" fill="none" /><path d="M357 50v174" stroke="#36585b" stroke-width="1" fill="none" /><path d="M393 50v174" stroke="#36585b" stroke-width="1" fill="none" /><path d="M429 50v174" stroke="#36585b" stroke-width="1" fill="none" />
+        <text x="31" y="94" font-size="25" fill="#9be4ca" text-anchor="middle">A</text><text x="31" y="185" font-size="25" fill="#ffd06a" text-anchor="middle">B</text>
+        <rect x="68" y="69" width="365" height="38" rx="4" fill="#9be4ca"/><rect x="68" y="160" width="365" height="38" rx="4" fill="#ffd06a"/>
+        <text x="253" y="95" font-size="24" fill="#132e32" text-anchor="middle">2 s  →  32 s</text><text x="253" y="186" font-size="24" fill="#132e32" text-anchor="middle">2.5 s  →  34 s</text>
+        <path d="M250 53v60" stroke="#fff7db" stroke-width="3" fill="none" /><path d="M260 141v80" stroke="#fff7db" stroke-width="3" fill="none" />
+        <text x="250" y="138" font-size="22" fill="#9be4ca" text-anchor="middle">17 s</text><text x="260" y="246" font-size="22" fill="#ffd06a" text-anchor="middle">19 s</text>
+        <text x="250" y="281" font-size="17" fill="#fff7db" text-anchor="middle">校时前</text></svg><p>新起点 = 2 + (19 − 2.5) × 30 ÷ 31.5</p></div>
+      <div class="q-options">
+        <div class="q-picks" role="group" aria-label="选择一个答案" hidden><button type="button" data-option="0"><b>A</b><span>完全对齐</span><span class="q-status"></span></button><button type="button" data-option="1"><b>B</b><span>约晚 714 毫秒</span><span class="q-status"></span></button><button type="button" data-option="2"><b>C</b><span>晚 2 秒</span><span class="q-status"></span></button></div>
+        <div class="q-static"><p>A · 完全对齐</p><p>B · 约晚 714 毫秒</p><p>C · 晚 2 秒</p></div>
+        <details class="q-explain"><summary>查看答案</summary>
+          <div class="q-response" tabindex="-1">
+            <strong>答案 B · 约晚 714 毫秒</strong>
+            <p>校时后的起点是 17.714 秒。两点校时没有消除译文中途多出的一次停顿。即使偏晚，这两句仍可能因为重叠够长而成功配对。</p>
+            <p class="q-habit">在场景切换前后各选一句，分别检查。</p>
+            <div class="q-links"><a href="../notes/subtitle-gap/index.html" target="_blank" rel="noopener">打开实验 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+              <button data-next hidden>下一题 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
+          </div>
+        </details>
+      </div>
+    </article>
+<article class="q-problem" id="git-year-count" data-answer="2">
+      <section class="q-prompt">
+        <small>04 / 06　·　Git 记录</small>
+        <h2 tabindex="-1">还有几条提交算在 2025 年？</h2>
+        <p>A 已在 12 月。B、C、D 写于东八区元旦零点刚过，E 在 UTC 元旦 00:04 合并两条分支。按作者时间换成 UTC，再排除合并提交，2025 年还剩几条？</p>
+      </section>
+      <div class="q-media"><svg class="q-illustration" viewBox="0 0 500 302" aria-hidden="true" focusable="false"><rect x="0" y="0" width="500" height="302" rx="0" fill="#ffd06a"/><circle cx="147" cy="150" r="123" fill="#132e32"/>
+        <circle cx="147" cy="150" r="64" fill="none" stroke="#47615a"/><circle cx="147" cy="150" r="69" fill="none" stroke="#47615a"/><circle cx="147" cy="150" r="74" fill="none" stroke="#47615a"/><circle cx="147" cy="150" r="79" fill="none" stroke="#47615a"/><circle cx="147" cy="150" r="84" fill="none" stroke="#47615a"/><circle cx="147" cy="150" r="89" fill="none" stroke="#47615a"/><circle cx="147" cy="150" r="94" fill="none" stroke="#47615a"/><circle cx="147" cy="150" r="99" fill="none" stroke="#47615a"/><circle cx="147" cy="150" r="104" fill="none" stroke="#47615a"/><circle cx="147" cy="150" r="109" fill="none" stroke="#47615a"/><circle cx="147" cy="150" r="114" fill="none" stroke="#47615a"/>
+        <circle cx="147" cy="150" r="60" fill="#fa7146"/><circle cx="147" cy="122" r="6" fill="#132e32"/><text x="147" y="168" font-size="32" fill="#132e32" text-anchor="middle">2025</text>
+        <text x="385" y="78" font-size="22" fill="#132e32" text-anchor="middle">B 00:01 +08</text><text x="385" y="129" font-size="22" fill="#132e32" text-anchor="middle">C 00:02 +08</text><text x="385" y="180" font-size="22" fill="#132e32" text-anchor="middle">D 00:03 +08</text><text x="385" y="231" font-size="22" fill="#132e32" text-anchor="middle">E 00:04 UTC</text>
+        <path d="M290 201h187" stroke="#132e32" stroke-width="2" fill="none" /></svg><p>2025 年 1 月 1 日 · 作者记录的时间</p></div>
+      <div class="q-options">
+        <div class="q-picks" role="group" aria-label="选择一个答案" hidden><button type="button" data-option="0"><b>A</b><span>4 条</span><span class="q-status"></span></button><button type="button" data-option="1"><b>B</b><span>1 条</span><span class="q-status"></span></button><button type="button" data-option="2"><b>C</b><span>0 条</span><span class="q-status"></span></button></div>
+        <div class="q-static"><p>A · 4 条</p><p>B · 1 条</p><p>C · 0 条</p></div>
+        <details class="q-explain"><summary>查看答案</summary>
+          <div class="q-response" tabindex="-1">
+            <strong>答案 C · 0 条</strong>
+            <p>B、C、D 减去 8 小时都回到了 12 月 31 日。UTC 下唯一还在 1 月的是 E，排除合并后它也被跳过了。仓库里依然有五条记录。</p>
+            <p class="q-habit">在统计数字旁写清时间字段、时区和合并规则。</p>
+            <div class="q-links"><a href="../notes/git-year-count/index.html" target="_blank" rel="noopener">打开实验 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+              <button data-next hidden>下一题 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
+          </div>
+        </details>
+      </div>
+    </article>
+<article class="q-problem" id="mask-check" data-answer="1">
+      <section class="q-prompt">
+        <small>05 / 06　·　截图遮挡</small>
+        <h2 tabindex="-1">露出几列时能看到第一笔？</h2>
+        <p>虚构邮箱上盖了一块纯黑遮挡。左边缘下方的前四列像素是白色，第五列出现字迹。把左边缘每次往右收 1 像素，框内仍然全部是纯黑。</p>
+      </section>
+      <div class="q-media"><svg class="q-illustration" viewBox="0 0 500 302" aria-hidden="true" focusable="false"><rect x="0" y="0" width="500" height="302" rx="0" fill="#fdc3ae"/>
+        <text x="70" y="47" font-size="19" fill="#132e32" text-anchor="middle">1</text><text x="110" y="47" font-size="19" fill="#132e32" text-anchor="middle">2</text><text x="150" y="47" font-size="19" fill="#132e32" text-anchor="middle">3</text><text x="190" y="47" font-size="19" fill="#132e32" text-anchor="middle">4</text><text x="230" y="47" font-size="19" fill="#132e32" text-anchor="middle">5</text><text x="270" y="47" font-size="19" fill="#132e32" text-anchor="middle">6</text><text x="310" y="47" font-size="19" fill="#132e32" text-anchor="middle">7</text><text x="350" y="47" font-size="19" fill="#132e32" text-anchor="middle">8</text><text x="390" y="47" font-size="19" fill="#132e32" text-anchor="middle">9</text><text x="430" y="47" font-size="19" fill="#132e32" text-anchor="middle">10</text>
+        <rect x="51" y="63" width="38" height="38" rx="1" fill="#fff"/><rect x="91" y="63" width="38" height="38" rx="1" fill="#fff"/><rect x="131" y="63" width="38" height="38" rx="1" fill="#fff"/><rect x="171" y="63" width="38" height="38" rx="1" fill="#fff"/><rect x="211" y="63" width="38" height="38" rx="1" fill="#132e32"/><rect x="251" y="63" width="38" height="38" rx="1" fill="#132e32"/><rect x="291" y="63" width="38" height="38" rx="1" fill="#132e32"/><rect x="331" y="63" width="38" height="38" rx="1" fill="#132e32"/><rect x="371" y="63" width="38" height="38" rx="1" fill="#132e32"/><rect x="411" y="63" width="38" height="38" rx="1" fill="#132e32"/><rect x="51" y="103" width="38" height="38" rx="1" fill="#fff"/><rect x="91" y="103" width="38" height="38" rx="1" fill="#fff"/><rect x="131" y="103" width="38" height="38" rx="1" fill="#fff"/><rect x="171" y="103" width="38" height="38" rx="1" fill="#fff"/><rect x="211" y="103" width="38" height="38" rx="1" fill="#132e32"/><rect x="251" y="103" width="38" height="38" rx="1" fill="#132e32"/><rect x="291" y="103" width="38" height="38" rx="1" fill="#132e32"/><rect x="331" y="103" width="38" height="38" rx="1" fill="#132e32"/><rect x="371" y="103" width="38" height="38" rx="1" fill="#132e32"/><rect x="411" y="103" width="38" height="38" rx="1" fill="#132e32"/><rect x="51" y="143" width="38" height="38" rx="1" fill="#fff"/><rect x="91" y="143" width="38" height="38" rx="1" fill="#fff"/><rect x="131" y="143" width="38" height="38" rx="1" fill="#fff"/><rect x="171" y="143" width="38" height="38" rx="1" fill="#fff"/><rect x="211" y="143" width="38" height="38" rx="1" fill="#fff"/><rect x="251" y="143" width="38" height="38" rx="1" fill="#fff"/><rect x="291" y="143" width="38" height="38" rx="1" fill="#fff"/><rect x="331" y="143" width="38" height="38" rx="1" fill="#fff"/><rect x="371" y="143" width="38" height="38" rx="1" fill="#132e32"/><rect x="411" y="143" width="38" height="38" rx="1" fill="#132e32"/><rect x="51" y="183" width="38" height="38" rx="1" fill="#fff"/><rect x="91" y="183" width="38" height="38" rx="1" fill="#fff"/><rect x="131" y="183" width="38" height="38" rx="1" fill="#fff"/><rect x="171" y="183" width="38" height="38" rx="1" fill="#fff"/><rect x="211" y="183" width="38" height="38" rx="1" fill="#fff"/><rect x="251" y="183" width="38" height="38" rx="1" fill="#fff"/><rect x="291" y="183" width="38" height="38" rx="1" fill="#fff"/><rect x="331" y="183" width="38" height="38" rx="1" fill="#132e32"/><rect x="371" y="183" width="38" height="38" rx="1" fill="#132e32"/><rect x="411" y="183" width="38" height="38" rx="1" fill="#fff"/><rect x="51" y="223" width="38" height="38" rx="1" fill="#fff"/><rect x="91" y="223" width="38" height="38" rx="1" fill="#fff"/><rect x="131" y="223" width="38" height="38" rx="1" fill="#fff"/><rect x="171" y="223" width="38" height="38" rx="1" fill="#fff"/><rect x="211" y="223" width="38" height="38" rx="1" fill="#fff"/><rect x="251" y="223" width="38" height="38" rx="1" fill="#fff"/><rect x="291" y="223" width="38" height="38" rx="1" fill="#132e32"/><rect x="331" y="223" width="38" height="38" rx="1" fill="#132e32"/><rect x="371" y="223" width="38" height="38" rx="1" fill="#fff"/><rect x="411" y="223" width="38" height="38" rx="1" fill="#fff"/>
+        <path d="M49 56v216" stroke="#132e32" stroke-width="4" fill="none" /><path d="M50 282h150m-10-10 11 10-11 10" stroke="#132e32" stroke-width="3" fill="none" /></svg><p>原图局部放大 · 一格代表一个像素</p></div>
+      <div class="q-options">
+        <div class="q-picks" role="group" aria-label="选择一个答案" hidden><button type="button" data-option="0"><b>A</b><span>露出 4 列时</span><span class="q-status"></span></button><button type="button" data-option="1"><b>B</b><span>露出 5 列时</span><span class="q-status"></span></button><button type="button" data-option="2"><b>C</b><span>只要检查通过就看不到</span><span class="q-status"></span></button></div>
+        <div class="q-static"><p>A · 露出 4 列时</p><p>B · 露出 5 列时</p><p>C · 只要检查通过就看不到</p></div>
+        <details class="q-explain"><summary>查看答案</summary>
+          <div class="q-response" tabindex="-1">
+            <strong>答案 B · 露出 5 列时</strong>
+            <p>前四列只能看到背景，第五列开始露出笔画。核验只覆盖选中的范围。这份样本的缺口扩大到 24 像素时，已经能认出数字 7。</p>
+            <p class="q-habit">沿每个遮挡框的四边查看，再重新打开导出的图片。</p>
+            <div class="q-links"><a href="../notes/mask-check/index.html" target="_blank" rel="noopener">打开实验 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+              <button data-next hidden>下一题 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
+          </div>
+        </details>
+      </div>
+    </article>
+<article class="q-problem" id="source-zip-vs-html" data-answer="0">
+      <section class="q-prompt">
+        <small>06 / 06　·　下载体积</small>
+        <h2 tabindex="-1">四张图占了下载包的多少？</h2>
+        <p>源码 ZIP 含文件头等开销，共 301,499 字节。四张 PNG 压缩后的内容共 254,931 字节。它们占整个下载包多少？结果保留一位小数。</p>
+      </section>
+      <div class="q-media"><svg class="q-illustration" viewBox="0 0 500 302" aria-hidden="true" focusable="false"><rect x="0" y="0" width="500" height="302" rx="0" fill="#a4cee4"/><rect x="48" y="55" width="401" height="211" rx="12" fill="#132e32"/>
+        <rect x="42" y="48" width="401" height="211" rx="12" fill="#fff7db"/><rect x="42" y="28" width="142" height="53" rx="9" fill="#fff7db"/>
+        <text x="77" y="67" font-size="23" fill="#132e32" text-anchor="middle">ZIP</text><text x="420" y="79" font-size="25" fill="#132e32" text-anchor="end">301,499 B</text>
+        <rect x="66" y="107" width="78" height="78" rx="4" fill="#fa7146"/><circle cx="85" cy="126" r="8" fill="#fff7db"/><path d="M73 171l19-19 13 10 16-26 17 35" stroke="#132e32" stroke-width="4" fill="none" /><rect x="156" y="107" width="78" height="78" rx="4" fill="#9be4ca"/><circle cx="175" cy="126" r="8" fill="#fff7db"/><path d="M163 171l19-19 13 10 16-26 17 35" stroke="#132e32" stroke-width="4" fill="none" /><rect x="246" y="107" width="78" height="78" rx="4" fill="#fa7146"/><circle cx="265" cy="126" r="8" fill="#fff7db"/><path d="M253 171l19-19 13 10 16-26 17 35" stroke="#132e32" stroke-width="4" fill="none" /><rect x="336" y="107" width="78" height="78" rx="4" fill="#9be4ca"/><circle cx="355" cy="126" r="8" fill="#fff7db"/><path d="M343 171l19-19 13 10 16-26 17 35" stroke="#132e32" stroke-width="4" fill="none" />
+        <text x="244" y="231" font-size="26" fill="#132e32" text-anchor="middle">4 PNG  /  254,931 B</text></svg><p>Frame Delta v1.1.0 · 压缩后字节数</p></div>
+      <div class="q-options">
+        <div class="q-picks" role="group" aria-label="选择一个答案" hidden><button type="button" data-option="0"><b>A</b><span>84.6%</span><span class="q-status"></span></button><button type="button" data-option="1"><b>B</b><span>15.4%</span><span class="q-status"></span></button><button type="button" data-option="2"><b>C</b><span>54.0%</span><span class="q-status"></span></button></div>
+        <div class="q-static"><p>A · 84.6%</p><p>B · 15.4%</p><p>C · 54.0%</p></div>
+        <details class="q-explain"><summary>查看答案</summary>
+          <div class="q-response" tabindex="-1">
+            <strong>答案 A · 84.6%</strong>
+            <p>254,931 ÷ 301,499 × 100 约为 84.6%。余下 15.4% 包括其他文件和 ZIP 封装开销。四张 PNG 都在独立 HTML 之外。</p>
+            <p class="q-habit">测量实际下载文件，说明是否计入压缩包的封装开销。</p>
+            <div class="q-links"><a href="../notes/source-zip-vs-html/index.html" target="_blank" rel="noopener">打开实验 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+              <button data-next hidden>下一题 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
+          </div>
+        </details>
+      </div>
+    </article></div>
+    <section class="q-finish" hidden>
+      <h2 tabindex="-1"></h2>
+      <p>点上方任意题号，就能回看你的选择和解释。</p>
+      <div class="q-recap"></div>
+      <div class="q-links">
+        <button class="q-replay">重新练习</button>
+        <button class="q-save">保存复习笔记</button>
+      </div>
+    </section>
+    <p class="q-footnote" hidden>按首次选择计分。刷新或切换语言会清空成绩，分享链接只包含本题地址。</p>
+    <noscript><p class="q-footnote">展开每道题下方的“查看答案”，即可自行核对。</p></noscript>
+    <div class="q-extras"><h2>带大家练 12 分钟</h2>
+        <p>包含 6 个实测、12 页投屏讲解、A4 题卡和主持人讲稿，均有中英文版。完整解压后打开 zh/index.html。</p>
+        <a href="../../data/challenge/debugging-workshop-v1.zip" download><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg> 离线工作坊 · ZIP · 6.24 MB</a>
+        <a href="../../data/challenge/debugging-workshop-v1-sha256.txt">SHA-256</a></div>
+    <div class="q-out"><a href="../experiments/index.html">全部实测 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="../index.html">查看全部工具 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </div></main>
+<footer><span>© technology1521</span><a href="../experiments/index.html">动手实测</a><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>

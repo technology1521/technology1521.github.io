@@ -12,6 +12,7 @@ import { directory, studies, feed, feedPath, feedTitle, readingRoom, coverFor } 
 import { chunk, chunkPage } from './chunk.mjs'
 import { orders, ordersPage } from './orders.mjs'
 import { drift, driftPage } from './drift.mjs'
+import { challenge, practicePage } from './challenge.mjs'
 const root=dirname(fileURLToPath(import.meta.url))
 const check=process.argv.includes('--check')
 const pages=[]
@@ -47,9 +48,10 @@ function page(lang, current) {
   const langName=t('zh-CN','en')
   const categories={all:t('All tools','全部工具'),visual:t('Creative','创作'),developer:t('Developer','开发'),data:t('Data','数据')}
   const href=home+dir
-  const cover=coverFor(current,lang)
-  const moduleName=current===chunk?'chunk':current===orders?'orders':current===drift?'drift':''
+  const cover=current===challenge?'challenge-'+lang:coverFor(current,lang)
+  const moduleName=new Map([[chunk,'chunk'],[orders,'orders'],[drift,'drift'],[challenge,'challenge']]).get(current)
   const allStudies=`<a class="see-studies" href="${index(lang,directory)}">${t('All experiments','全部实测')} ${next}</a>`
+  const quiz=`<a class="see-studies" href="${index(lang,challenge)}">${t('Try six puzzles','挑战六道题')} ${next}</a>`
   const image=tool=>`<img width="1000" height="510" alt="" src="${link('art/'+tool.id+'.webp')}">`
   const notesLink=tool=>index(lang,tool)
   const open=tool=>`<a class="open" href="${e(demo(tool,lang))}">${tool.action?.[i] || t('Open','打开')+' '+tool.name} ${arrow}</a>`
@@ -74,6 +76,7 @@ function page(lang, current) {
     <div><h1>${t('Offline tools','离线工具箱')}<span class="dot">.</span></h1>
       <a class="watch" href="${index(lang,short)}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M10 7v10l7-5Z" fill="white"/></svg>${t('Watch three examples in 27 seconds','27 秒看三个例子')}</a>
       ${allStudies}
+      ${quiz}
     </div>
     <div class="takeaway">
       <p>${t('Try '+tools.length+' open-source tools in your browser or download the collection. Your files stay on your device.','在线试用 '+tools.length+' 款开源工具，或下载离线合集。文件只在本机处理。')}</p>
@@ -139,7 +142,15 @@ function page(lang, current) {
   </article>`
   const articleFor=id=>({lang,index,link,tool:tools.find(t=>t.id===id),next,save,open})
   function content(){
-    if(current===directory)return readingRoom({lang,index,link,arrow,next})
+    if(current===directory)return readingRoom({lang,index,link,arrow,next,quiz})
+    if(current===challenge){
+      const materials='data/challenge/debugging-workshop-v1'
+      const resources=`<h2>${t('Run a 12-minute workshop','带大家练 12 分钟')}</h2>
+        <p>${t('Get all six experiments, 12 slides, printable A4 cards and presenter notes in English and Chinese. Unzip the entire folder and open index.html.','包含 6 个实测、12 页投屏讲解、A4 题卡和主持人讲稿，均有中英文版。完整解压后打开 zh/index.html。')}</p>
+        <a href="${link(materials+'.zip')}" download>${save} ${t('Offline workshop','离线工作坊')} · ZIP · 6.24 MB</a>
+        <a href="${link(materials+'-sha256.txt')}">SHA-256</a>`
+      return practicePage({lang,index,link,arrow,next,resources})
+    }
     if(current===chunk)return chunkPage(articleFor('stream-tape'))
     if(current===orders)return ordersPage(articleFor('rowshift'))
     if(current===drift)return driftPage(articleFor('subtitle-loom'))
@@ -203,7 +214,7 @@ for (const lang of langs) {
   emit('captions/'+short.id+'.'+lang+'.vtt',filmTrack(lang))
   emit('captions/'+fieldFilm.id+'.'+lang+'.vtt',subtitles(fieldFilm,lang))
   emit('captions/'+yearFilm.id+'.'+lang+'.vtt',subtitles(yearFilm,lang))
-  for (const tool of [null,short,directory,...studies.map(s=>s.article),...guides]) {
+  for (const tool of [null,short,directory,challenge,...studies.map(s=>s.article),...guides]) {
     const path=pathFor(lang,tool)
     pages.push(home+path)
     emit(path+'index.html',page(lang,tool))

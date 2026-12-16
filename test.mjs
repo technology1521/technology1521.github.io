@@ -10,9 +10,37 @@ import { mask, fieldFilm, ink, full, gap } from './mask.mjs'
 import { calendar, commits, results, yearFilm } from './calendar.mjs'
 import { createHash } from 'node:crypto'
 import { studies, feedPath } from './experiments.mjs'
+import { questions } from './challenge.mjs'
 const page=path=>readFileSync(new URL('./'+path,import.meta.url),'utf8')
 const siteMap=[...page('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 const urls=new Set(siteMap)
+test('puzzles lead to the matching experiment in both languages and the kit is intact',()=>{
+  const ids=questions.map(q=>q.id)
+  assert.equal(new Set(ids).size,6)
+  assert.deepEqual(ids.slice().sort(),studies.map(s=>s.article.note).sort())
+  const file='debugging-workshop-v1.zip'
+  const data=readFileSync(new URL('./data/challenge/'+file,import.meta.url))
+  const sha=createHash('sha256').update(data).digest('hex')
+  assert.equal(page('data/challenge/debugging-workshop-v1-sha256.txt'),sha+'  '+file+'\n')
+  for(const prefix of ['','zh/']){
+    const path=prefix+'challenge/'
+    assert(urls.has(home+path))
+    const html=page(path+'index.html')
+    assert(html.includes('data-address="'+home+path+'"'))
+    assert(html.includes('data/challenge/'+file+'" download'))
+    assert(html.includes((data.length/1e6).toFixed(2)+' MB'))
+    assert(page(prefix+'index.html').includes('href="challenge/index.html"'))
+    assert(page(prefix+'experiments/index.html').includes('href="../challenge/index.html"'))
+    const cards=html.match(/<article class="q-problem"[\s\S]+?<\/article>/g)
+    assert.equal(cards.length,6)
+    for(const [n,card] of cards.entries()){
+      assert(card.includes('id="'+ids[n]+'"'))
+      assert(card.includes('href="../notes/'+ids[n]+'/index.html'+(questions[n].hash||'')+'"'))
+      assert.equal((card.match(/data-option="/g)||[]).length,3)
+      assert(card.includes('data-answer="'+[2,0,1,2,1,0][n]+'"'))
+    }
+  }
+})
 test('links to a shared moment use a public route and a timestamp within the clip',()=>{
   const links=[...page('README.md').matchAll(/\]\((https:[^\s()]+\/)#t=(\d+(?:\.\d{1,3})?)\)/g)]
   assert(links.length>=2)
@@ -25,7 +53,7 @@ test('links to a shared moment use a public route and a timestamp within the cli
   }
 })
 test('an English and Chinese page for each guide, the short and the homepages',()=>{
-  assert.equal(urls.size,2*(guides.length+studies.length+3))
+  assert.equal(urls.size,2*(guides.length+studies.length+4))
   assert.equal(urls.size,siteMap.length)
   for(const prefix of ['', 'zh/']){
     const index=page(prefix+'index.html')
@@ -185,6 +213,10 @@ test('relative links work from a local checkout and translations agree',()=>{
           assert.match(target.hash,/^#t=\d+(?:\.\d{1,3})?$/)
           const video=readFileSync(target,'utf8').match(/<video [^>]*data-end="(\d+)"/)
           assert(video && Number(target.hash.slice(3))<Number(video[1]),value)
+        }else if(target.hash.startsWith('#cut=')){
+          assert(target.pathname.endsWith('/notes/sse-byte-split/index.html'))
+          assert.match(target.hash,/^#cut=[1-9]\d?$/)
+          assert(+target.hash.slice(5)<statSync(new URL('./data/sse-byte-split/pier.sse',import.meta.url)).size)
         }else if(target.hash)assert(readFileSync(target,'utf8').includes('id="'+target.hash.slice(1)+'"'),value)
       }else assert.equal(target.protocol,'https:')
     }

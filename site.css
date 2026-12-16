@@ -38,7 +38,7 @@ h1,h2{font-family:var(--display);line-height:1.04;text-wrap:balance}
 .headline .see-studies{margin:4px 0 0 22px}
 .see-studies:hover,nav [aria-current=page]{text-decoration:underline}
 .fieldwork .study-title{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:12px}
-@media(max-width:650px){.headline .see-studies{margin-left:0}.watch{margin-right:14px}.wide{display:none}}
+@media(max-width:650px){.headline .see-studies{margin-left:0;margin-right:14px}.watch{margin-right:14px}.wide{display:none}}
 .headline p{font-size:clamp(16px,1.45vw,20px);color:#44473f;line-height:1.43;max-width:35ch;padding-bottom:.4em}
 :lang(zh-CN) .headline p{line-height:1.65}
 .takeaway{min-width:0}
