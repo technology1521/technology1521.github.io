@@ -46,6 +46,26 @@ export function note(tool, lang) {
   const block=(label,value)=>`<figure><figcaption><b>${label}</b><button hidden data-copy>${t('Copy','复制')}</button></figcaption><pre tabindex="0"><code>${escape(value)}</code></pre></figure>`
   const tryLink=(anchor,label)=>`<a href="${escape(home+tool.id+'/#'+anchor+'&lang='+lang)}">${label} ↗</a>`
   switch (tool.note) {
+    case 'count-tokens-once': {
+      const sample=(name,label)=>`<a href="${home}token-receipt/?lang=${lang}&amp;sample=${name}">${label} ↗</a>`
+      return [
+        h(t('Which columns can you add?','哪些列可以相加？')),
+        p(t('Imagine a usage export with four columns. Add all four and the spreadsheet reports 19,400 tokens. The last two columns describe subsets of the first two.','假设用量表里有下面四列。对整行求和会得到 19,400。看一眼字段的层级，后两列其实在前两列里面。')),
+        table([t('Input','输入'),t('Output','输出'),t('Cache reads','缓存读取'),t('Reasoning','推理')],[['10,000','1,000','8,000','400']]),
+        p(t('Cross out the 8,000 reads already in input and the 400 reasoning tokens already in output. The total is <b>10,000 + 1,000 = 11,000</b>. The extra 8,400 tells you about the spreadsheet formula. Only a provider statement can tell you what you paid.','先划掉已经计入输入的 8,000 个缓存读取，再划掉已经计入输出的 400 个推理 token。总量为 <b>10,000 + 1,000 = 11,000</b>。多出的 8,400 说明求和公式算重了，实际扣款还要看账单。')),
+        h(t('Keep cache reads when pricing','算费用时要保留缓存读取')),
+        p(t('Expand <b>Cost breakdown</b>. At fictional rates of $2 for ordinary input, $0.50 for reads and $6 for output per million tokens, the three costs are $0.004, $0.004 and $0.006. The receipt adds up to <b>$0.014</b>.','展开「查看分项费用」。普通输入、缓存读取、输出的虚构单价分别为每百万 2、0.5、6 美元。对应的三笔费用是 0.004、0.004、0.006 美元，小票合计 <b>0.014 美元</b>。')),
+        p(t('Change the read rate from 0.5 to 0. The amount drops to $0.010 while the count stays at 11,000. Clear the rate instead and the amount disappears until you enter a price.','把缓存读取单价从 0.5 改成 0，费用降至 0.01 美元，总数仍是 11,000。再把单价删空，小票会等你补齐价格才显示金额。')),
+        h(t('Where did the other 8,000 go?','另一个输入字段为什么少了 8,000？')),
+        table([t('Open sample','打开示例'),'input_tokens',t('Read + write','读取 + 写入'),t('Full input','输入总量')],[
+          [sample('responses','Responses'),'10,000','6,000 + 2,000','10,000'],
+          [sample('messages','Messages'),'2,000','6,000 + 2,000','10,000']
+        ]),
+        p(t('Responses includes the cache in its input field. Messages gives ordinary input separately, so add both cache counts. With the sample rates each receipt shows $0.01875. Check the field definition before combining exports from different APIs.','Responses 已把缓存算进输入。Messages 单列普通输入，要再加上缓存读取和写入。按内置示例单价，两张小票都是 0.01875 美元。合并不同接口的导出表之前，先核对输入字段的含义。')),
+        h(t('Find the one row you can price','找出唯一能计价的一行')),
+        p(t('Open '+sample('review','Bad rows')+'. Row 2 repeats an ID. Row 3 omits its cache read count. Row 4 reports 12 reads in just 10 inputs. Only row 1 can be priced. Look for <code>complete: false</code> in the downloaded JSON before using a subtotal.','打开'+sample('review','异常行')+'。第 2 行重复了 ID，第 3 行缺少缓存读取量，第 4 行只有 10 个输入却命中了 12 个。只有第 1 行能计价。下载 JSON 后留意 <code>complete: false</code>，这时的小计只覆盖部分记录。'))
+      ].join('')
+    }
     case 'redact-a-screenshot':
       return [
         h(t('Keep the evidence in view','留下复现问题的线索')),

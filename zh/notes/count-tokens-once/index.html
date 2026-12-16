@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>11,000 个 token 怎么变成了 19,400 个？ · Token Receipt</title>
+<meta name="description" content="Chat 示例里有 10,000 个输入和 1,000 个输出。找出已经计入总数的两项明细，再把小票保存下来。">
+<link rel="canonical" href="https://technology1521.github.io/zh/notes/count-tokens-once/">
+<link rel="alternate" type="application/atom+xml" title="technology1521 · 动手实测" href="https://technology1521.github.io/zh/feed.xml">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/count-tokens-once/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/count-tokens-once/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/count-tokens-once/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="11,000 个 token 怎么变成了 19,400 个？ · Token Receipt">
+<meta property="og:description" content="Chat 示例里有 10,000 个输入和 1,000 个输出。找出已经计入总数的两项明细，再把小票保存下来。">
+<meta property="og:url" content="https://technology1521.github.io/zh/notes/count-tokens-once/">
+<meta property="og:image" content="https://technology1521.github.io/share/token-receipt.png">
+<meta property="og:image:alt" content="小票显示 11,000，划掉了重复累加的 19,400。">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../site.css">
+<script src="../../../site.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">跳到正文</a>
+<header>
+  <a class="brand" href="../../index.html"><img src="../../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="主导航">
+    <a class="wide" href="../../experiments/index.html">实测</a>
+    <a class="wide" href="../../index.html#guides">案例</a>
+    <a class="translation" href="../../../notes/count-tokens-once/index.html" lang="en" hreflang="en">EN</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><article class="note">
+    <div class="crumb"><a href="../../index.html#guides">← 动手复现</a><span>Token Receipt</span></div>
+    <h1>11,000 个 token 怎么变成了 19,400 个？</h1>
+    <p class="intro">Chat 示例里有 10,000 个输入和 1,000 个输出。找出已经计入总数的两项明细，再把小票保存下来。</p>
+    <div class="actions"><a class="open" href="https://technology1521.github.io/token-receipt/?lang=zh">打开 Token Receipt <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/technology1521/token-receipt" aria-label="Token Receipt 源码"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg> GitHub</a><a href="https://github.com/technology1521/token-receipt/releases/latest/download/token-receipt.html" aria-label="Token Receipt 离线 HTML"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg> 离线 HTML</a></div>
+    <div class="clip">
+      <video width="1920" height="1080" preload="none" controls playsinline muted data-bilingual data-end="12" poster="../../../art/token-receipt.webp" src="../../../video/token-receipt.mp4" aria-label="Token Receipt 操作演示"></video>
+      <div class="row"><span>12 秒 · 示例数据 · 静音</span>
+        <button type="button" class="copy-time" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M10 6l1.8-1.8a5.65 5.65 0 0 1 8 8L16 16a5.65 5.65 0 0 1-8 0M14 18l-1.8 1.8a5.65 5.65 0 0 1-8-8L8 8a5.65 5.65 0 0 1 8 0"/></svg><span>复制案例链接</span></button>
+        <a href="../../../captions/token-receipt.zh.vtt" download>中文字幕 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a><a href="../../../video/token-receipt.mp4" download>下载视频 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
+      </div>
+      <div class="link-result" role="status" aria-live="polite" aria-atomic="true"></div>
+      <input class="link-field" type="text" readonly hidden aria-label="公开案例链接">
+      <details class="transcript"><summary>逐步说明与分段跳转</summary><ol><li><span data-at="0">0:00</span> 打开内置的 Chat 示例。</li><li><span data-at="2">0:02</span> 输入已含 8,000 个缓存令牌，输出已含 400 个推理令牌。</li><li><span data-at="5">0:05</span> 重复相加才会得到 19,400。</li><li><span data-at="7">0:07</span> 按示例费率估算为 0.014 美元。</li><li><span data-at="9">0:09</span> 把合计 11,000 个令牌的小票保存为 PNG。</li></ol></details></div>
+    <h2>哪些列可以相加？</h2><p>假设用量表里有下面四列。对整行求和会得到 19,400。看一眼字段的层级，后两列其实在前两列里面。</p><div class="scroll"><table><thead><tr><th scope="col">输入</th><th scope="col">输出</th><th scope="col">缓存读取</th><th scope="col">推理</th></tr></thead><tbody><tr><th scope="row">10,000</th><td>1,000</td><td>8,000</td><td>400</td></tr></tbody></table></div><p>先划掉已经计入输入的 8,000 个缓存读取，再划掉已经计入输出的 400 个推理 token。总量为 <b>10,000 + 1,000 = 11,000</b>。多出的 8,400 说明求和公式算重了，实际扣款还要看账单。</p><h2>算费用时要保留缓存读取</h2><p>展开「查看分项费用」。普通输入、缓存读取、输出的虚构单价分别为每百万 2、0.5、6 美元。对应的三笔费用是 0.004、0.004、0.006 美元，小票合计 <b>0.014 美元</b>。</p><p>把缓存读取单价从 0.5 改成 0，费用降至 0.01 美元，总数仍是 11,000。再把单价删空，小票会等你补齐价格才显示金额。</p><h2>另一个输入字段为什么少了 8,000？</h2><div class="scroll"><table><thead><tr><th scope="col">打开示例</th><th scope="col">input_tokens</th><th scope="col">读取 + 写入</th><th scope="col">输入总量</th></tr></thead><tbody><tr><th scope="row"><a href="https://technology1521.github.io/token-receipt/?lang=zh&amp;sample=responses">Responses ↗</a></th><td>10,000</td><td>6,000 + 2,000</td><td>10,000</td></tr><tr><th scope="row"><a href="https://technology1521.github.io/token-receipt/?lang=zh&amp;sample=messages">Messages ↗</a></th><td>2,000</td><td>6,000 + 2,000</td><td>10,000</td></tr></tbody></table></div><p>Responses 已把缓存算进输入。Messages 单列普通输入，要再加上缓存读取和写入。按内置示例单价，两张小票都是 0.01875 美元。合并不同接口的导出表之前，先核对输入字段的含义。</p><h2>找出唯一能计价的一行</h2><p>打开<a href="https://technology1521.github.io/token-receipt/?lang=zh&amp;sample=review">异常行 ↗</a>。第 2 行重复了 ID，第 3 行缺少缓存读取量，第 4 行只有 10 个输入却命中了 12 个。只有第 1 行能计价。下载 JSON 后留意 <code>complete: false</code>，这时的小计只覆盖部分记录。</p>
+    <div class="end"><a class="open" href="https://technology1521.github.io/token-receipt/?lang=zh">打开 Token Receipt <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">浏览全部工具 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </article></main>
+<footer><span>© technology1521</span><a href="../../experiments/index.html">动手实测</a><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>

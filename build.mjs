@@ -46,8 +46,8 @@ function page(lang, current) {
   const index=(lng,tool)=>link(pathFor(lng,tool)+'index.html')
   const title=current?current.title[i]+' · '+current.name:t('Offline tools for local files','离线工具箱')+' · technology1521'
   const summary=current?current.intro[i]:t(
-    tools.length+' offline tools for screenshot redaction and comparison, folder sizes, Git diff images, podcast chapters, CSV, AI evaluation, JSON types, SSE logs, Git art, palettes and subtitles.',
-    tools.length+' 款开源离线工具。遮挡截图隐私、查找大文件夹、用 Git 改动做配图、标记播客章节、对比 CSV 和截图、盲评 AI 回复、从 JSON 推导类型、回放流式日志、制作 Git 唱片封面、从照片取色和校正字幕。')
+    tools.length+' offline tools for screenshot redaction and comparison, folder sizes, Git diff images, podcast chapters, CSV, token usage, AI evaluation, JSON types, SSE logs, Git art, palettes and subtitles.',
+    tools.length+' 款开源离线工具。遮挡截图隐私、查找大文件夹、用 Git 改动做配图、标记播客章节、对比 CSV 和截图、核对 token 用量、盲评 AI 回复、从 JSON 推导类型、回放流式日志、制作 Git 唱片封面、从照片取色和校正字幕。')
   const alt=t('zh','en')
   const langName=t('zh-CN','en')
   const categories={all:t('All tools','全部工具'),visual:t('Creative','创作'),developer:t('Developer','开发'),data:t('Data','数据')}
@@ -123,7 +123,8 @@ function page(lang, current) {
     const poster=link(zh&&tool.clip?'share/'+tool.clip+'.png':'art/'+tool.id+'.webp')
     const portrait=tool===short||tool.portrait
     const track=portrait?tool.id:tool.clip
-    const caption=track?`<a href="${link('captions/'+track+'.'+lang+'.vtt')}" download>${t('English subtitles','中文字幕')} ${save}</a>`:''
+    const captionFile=tool.id==='token-receipt'?tool.id:track
+    const caption=captionFile?`<a href="${link('captions/'+captionFile+'.'+lang+'.vtt')}" download>${t('English subtitles','中文字幕')} ${save}</a>`:''
     const size=portrait?'width="1080" height="1920"':'width="1920" height="1080"'
     const name=tool===short?short.title[i]:tool.name+' '+t('demonstration','操作演示')
     const details=tool.music?t('seconds · Music and effects · No speech','秒 · 配乐和音效 · 无人声'):t('seconds · Sample data · No audio','秒 · 示例数据 · 静音')

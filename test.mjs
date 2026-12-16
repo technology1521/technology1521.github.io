@@ -268,6 +268,18 @@ test('each reader gets the same studies as the site in the language they selecte
     }
   }
 })
+test('token receipts use three pricing models and keep the offline examples reachable',()=>{
+  const tool=tools.find(t=>t.id==='token-receipt')
+  for(const lang of ['en','zh']){
+    const html=page((lang==='zh'?'zh/':'')+'notes/'+tool.note+'/index.html')
+    for(const n of ['11,000','19,400','8,400','0.014','0.01875'])assert(html.includes(n))
+    for(const name of ['messages','responses','review'])assert(html.includes(demo(tool,lang)+'&amp;sample='+name))
+    assert(html.includes(download(tool)))
+    const track=page('captions/token-receipt.'+lang+'.vtt')
+    for(const scene of tool.scenes)assert(track.includes(scene[lang==='en'?1:2]))
+    assert(html.includes('captions/token-receipt.'+lang+'.vtt'))
+  }
+})
 test('captions cover each walkthrough continuously in both languages',()=>{
   const ms=s=>s.split(':').reduce((total,n)=>total*60+Number(n),0)
   for(const lab of [...labs,short,fieldFilm,yearFilm])for(const lang of ['en','zh']){

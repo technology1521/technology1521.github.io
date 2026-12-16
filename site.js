@@ -146,7 +146,9 @@ for (const outline of document.querySelectorAll('.transcript')) {
     const start=Number(stamp.dataset.at)
     const end=Number(moments[i+1]?.dataset.at ?? video.dataset.end)
     if (track) {
-      const cue=new VTTCue(start,end,label)
+      // Leave a millisecond before the next cue when a browser seeks to a boundary.
+      const stop=i+1<moments.length && video.hasAttribute('data-bilingual') ? end-0.001 : end
+      const cue=new VTTCue(start,stop,label)
       // The portrait Git film already has Chinese titles below the diagram.
       if (outline.closest('.calendar') && !zh) {
         cue.line=0

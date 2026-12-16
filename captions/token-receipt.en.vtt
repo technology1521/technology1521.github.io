@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.000
+Open the Chat sample.
+
+00:00:02.000 --> 00:00:05.000
+Totals include 8,000 cached and 400 reasoning tokens.
+
+00:00:05.000 --> 00:00:07.000
+Adding them again gives 19,400.
+
+00:00:07.000 --> 00:00:09.000
+The sample rates give $0.014.
+
+00:00:09.000 --> 00:00:12.000
+Save the 11,000-token receipt as a PNG.

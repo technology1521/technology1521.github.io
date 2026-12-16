@@ -17,6 +17,22 @@ export const tools = [
     note:'sse-timing',
   },
   {
+    id:'token-receipt', name:'Token Receipt', category:'developer', medium:'USAGE JSON → PNG / JSON',
+    description:['Check token counts and estimate costs from saved usage records at your own rates.','查看用量记录里的缓存和推理明细，按自己的单价估算费用并导出小票。'],
+    title:['How did 11,000 tokens turn into 19,400?','11,000 个 token 怎么变成了 19,400 个？'],
+    intro:['The Chat sample has 10,000 input tokens and 1,000 output tokens. Spot the two figures that are already included, then save a receipt.','Chat 示例里有 10,000 个输入和 1,000 个输出。找出已经计入总数的两项明细，再把小票保存下来。'],
+    coverAlt:['A token receipt shows 11,000 with the duplicate count of 19,400 crossed out.','小票显示 11,000，划掉了重复累加的 19,400。'],
+    note:'count-tokens-once',
+    duration:12,
+    scenes:[
+      [0,'Open the Chat sample.','打开内置的 Chat 示例。'],
+      [2,'Totals include 8,000 cached and 400 reasoning tokens.','输入已含 8,000 个缓存令牌，输出已含 400 个推理令牌。'],
+      [5,'Adding them again gives 19,400.','重复相加才会得到 19,400。'],
+      [7,'The sample rates give $0.014.','按示例费率估算为 0.014 美元。'],
+      [9,'Save the 11,000-token receipt as a PNG.','把合计 11,000 个令牌的小票保存为 PNG。']
+    ]
+  },
+  {
     id:'hueprint', name:'Hueprint', category:'visual', medium:'PHOTO → CSS / PNG',
     description:['Pick colors from a photo and turn them into a print or CSS palette.','从照片中提取配色，排成海报或导出为 CSS 变量。'],
     title:['How do you keep one color across two photos?','换一张照片，怎么保留喜欢的那抹橙色？'],
