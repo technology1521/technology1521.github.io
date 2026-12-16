@@ -84,6 +84,13 @@ export function chunkPage({lang,index,tool,link,open,next,save}){
     <p>${t('Extract the lab and run <code>node experiment.cjs</code> with Node.js 20 or newer. The script generates six fictional captures and checks the 82 cuts using built-in modules. The JSON includes the failed offsets and the file import results from Stream Tape af430e2.',
       '解压后用 Node.js 20 或更新版本运行 <code>node experiment.cjs</code>。脚本只用内置模块，生成六份合成记录并检查 82 个切点。结果文件包含出错的切点和 Stream Tape af430e2 的导入实测。')}</p>
     <div class="actions"><a class="open" href="${link(dir+'sse-byte-split.zip')}" download>${t('Download lab','下载实验包')} · ${size} KiB ${save}</a>${file('results.json',t('Results · JSON','实测数据 · JSON'),false)}</div>
+    <h2 id="pauses">${t('Why can the text pause for a second between 250 ms events?', '每隔 250 毫秒都有事件，文字为什么停了一秒？')}</h2>
+    <p>${t('The two fictional streams end with the same sentence. In the first, events 2, 3 and 4 carry only metadata. The next word arrives at event 5, a full second after event 1. The second stream adds text every 250 ms.',
+      '两份虚构记录的最终回复相同。第一份的第 2、3、4 条事件都只有元数据，第 5 条才接着写字。读者从第 1 条等到第 5 条，已经过去了整整一秒。另一份每隔 250 毫秒就能看到新文字。')}</p>
+    <p>${t('Extract the whole ZIP, open <code>START.html</code> and select English. Use the included offline tool to compare both samples, then check the Markdown or PNG reports. The timestamps are illustrative.',
+      '完整解压后打开 <code>START.html</code>。用包内的离线工具分别导入两份样本，再对照 Markdown 或 PNG 报告。时间戳是为实验设定的。')}</p>
+    <div class="actions"><a class="open" href="${link('data/stream-tape-pauses/stream-tape-pauses-60140296ec.zip')}" download>${t('Text pause lab','文字停顿实验包')} · 502 KiB ${save}</a>
+      <a href="${link('data/stream-tape-pauses/SHA256SUMS.txt')}">SHA-256</a></div>
     <a class="related" href="${index(lang,tool)}"><small>Stream Tape</small><span>${tool.title[i]}</span>${next}</a>
     <div class="end">${open(tool)}<a href="${index(lang)}#tools">${t('Browse all tools','浏览全部工具')} ${next}</a></div>
   </article>`

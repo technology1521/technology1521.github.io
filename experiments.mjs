@@ -6,6 +6,7 @@ import { mask } from './mask.mjs'
 import { chunk } from './chunk.mjs'
 import { orders } from './orders.mjs'
 import { drift } from './drift.mjs'
+import { ferry } from './ferry.mjs'
 
 export const directory={
   id:'experiments',route:'experiments/',name:'technology1521',
@@ -18,6 +19,9 @@ export const directory={
 
 // Fixed publication dates keep a rebuild from resurfacing old entries.
 export const studies=[
+  {article:ferry,source:'Frame Delta',published:'2026-12-17T04:04:00+08:00',topic:['Spot the changes','找不同'],
+    summary:['Switch between two ferry tickets. Four things changed. The smallest edit affects 246 pixels and could leave you waiting in the wrong place.',
+      '在两张船票间切换，点出四处变化。最小的一处只改了 246 个像素，漏看它可能让你白等一场。']},
   {article:chunk,source:'Stream Tape',published:'2026-12-17T03:08:00+08:00',topic:['Streaming text','流式文本'],
     summary:['Split a ferry announcement into two reads. One cut changes a character. Another adds an event. Try all 82 places to split.',
     '一份 83 字节的夜航通知，切在汉字中间会乱码，切在换行中间可能多出一条消息。试试全部 82 个切点。']},
@@ -38,7 +42,7 @@ export const studies=[
     '对照三个源码包里的 78 个文件。Frame Delta 的压缩包中，四张 PNG 就占了 84.6%。']}
 ]
 
-export const coverFor=(item,lang)=>[directory,calendar,chunk,orders,drift].includes(item)
+export const coverFor=(item,lang)=>[directory,calendar,chunk,orders,drift,ferry].includes(item)
   ?item.id+'-'+lang:item?.clip&&lang==='zh'?item.clip:item?.id||'collection'
 export const feedPath=lang=>(lang==='zh'?'zh/':'')+'feed.xml'
 export const feedTitle=lang=>'technology1521 · '+directory.title[Number(lang==='zh')]

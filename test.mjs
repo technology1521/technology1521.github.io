@@ -17,7 +17,9 @@ const urls=new Set(siteMap)
 test('puzzles lead to the matching experiment in both languages and the kit is intact',()=>{
   const ids=questions.map(q=>q.id)
   assert.equal(new Set(ids).size,6)
-  assert.deepEqual(ids.slice().sort(),studies.map(s=>s.article.note).sort())
+  const workshop=['csv-order-lines','git-year-count','mask-check','source-zip-vs-html','sse-byte-split','subtitle-gap']
+  assert.deepEqual(ids.slice().sort(),workshop)
+  assert(workshop.every(id=>studies.some(s=>s.article.note===id)))
   const file='debugging-workshop-v1.zip'
   const data=readFileSync(new URL('./data/challenge/'+file,import.meta.url))
   const sha=createHash('sha256').update(data).digest('hex')
@@ -157,6 +159,25 @@ test('the first stroke appears five columns in and both saved PNGs match the aud
     assert(html.includes('width="1080" height="1920"'))
     assert(html.includes('data-counts="'+ink.join(',')+'"'))
     assert(page(prefix+'notes/redact-a-screenshot/index.html').includes('../'+mask.note+'/index.html'))
+  }
+})
+test('the ferry board uses the same PNG inputs and GIF as the published Frame Delta example',()=>{
+  for(const [file,digest] of Object.entries({
+    'before.png':'e21a517e0a98e7eb3f3bb852b1dc85afe21b040e5d4f894ec6a91726e5e23d80',
+    'after.png':'b311007373e4e9aa5f94935cd385cb7102872cf8751c07cad46d40c9172b2bdc',
+    'ferry.gif':'eda103eed2bbed71d7e8cc0354c6701557e4ad1e4137d63bf86e145df5e75140'
+  })){
+    const data=readFileSync(new URL('./data/ferry-changes/'+file,import.meta.url))
+    assert.equal(createHash('sha256').update(data).digest('hex'),digest)
+  }
+  for(const prefix of ['','zh/']){
+    assert(urls.has(home+prefix+'notes/ferry-changes/'))
+    const html=page(prefix+'notes/ferry-changes/index.html')
+    assert.equal((html.match(/data-area="/g)||[]).length,4)
+    assert(html.includes('data-src="') && html.includes('ferry.gif'))
+    assert(!/<img [^>]*src="[^"]*\.gif"/.test(html))
+    const order=page(prefix+'notes/csv-order-lines/index.html')
+    for(const preset of ['id','line','reordered'])assert(order.includes(home+'rowshift/#'+(prefix?'zh':'en')+'/orders-'+preset+'"'))
   }
 })
 test('each reader gets the same studies as the site in the language they selected',()=>{

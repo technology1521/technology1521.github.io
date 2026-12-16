@@ -53,8 +53,8 @@ export const tools = [
     note:'optional-or-null',
   },
   {
-    id:'frame-delta', name:'Frame Delta', category:'developer', medium:'SCREENSHOTS → PNG / JSON',
-    description:['Compare two screenshots and exclude moving details from the pixel count.','给两张截图标出差异，框掉动态内容，导出变化轮廓和统计。'],
+    id:'frame-delta', name:'Frame Delta', category:'developer', medium:'SCREENSHOTS → GIF / PNG',
+    description:['Find a small change in two screenshots. Share a close-up GIF or a two-color outline.','找出两张截图里的细小变化，导出局部对比动图或双色轮廓图。'],
     title:['Which 441 pixels can we ignore?','截图里哪 441 个像素可以忽略？'],
     intro:['A status light changes every time a boarding pass loads. Exclude its 21 × 21 square and inspect three remaining edits.','船票右上角的状态灯每次加载都会变。排除这个 21 × 21 的小方块，再看还剩哪三处变化。'],
     anchor:lang=>'#'+lang,

@@ -1,0 +1,71 @@
+.ferry{--navy:#0a3048;--foam:#fbfcf8;--gold:#ffcf69;--sea:#006862}
+.ferry .crumb{flex-wrap:wrap;gap:4px 12px;margin-bottom:20px}
+.ferry h1{font-size:clamp(37px,5vw,61px)}
+:lang(zh-CN) .ferry h1{font-size:clamp(31px,4.6vw,55px)}
+.ferry .intro{margin:16px 0 24px;font-size:clamp(18px,2.2vw,21px)}
+.ferry-lab{border-radius:10px;overflow:hidden;background:var(--navy);color:var(--foam);box-shadow:0 0 0 1px #0a304830}
+.ferry-bar,.ferry-switch,.ferry-response,.ferry-play{display:flex;align-items:center}
+.ferry-bar{gap:14px;padding:10px 16px}
+.ferry-switch{gap:4px}
+.ferry-bar button,#ferry-reset{min-height:44px;padding:0 15px;border-radius:6px;font-size:16px;font-weight:650}
+.ferry-bar button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+.ferry-bar button[aria-pressed=false]:hover,#ferry-reset:hover{background:#204c65}
+.ferry-play{gap:8px}
+.ferry-play::before{content:"";border:6px solid transparent;border-left:9px solid currentColor;border-right:none}
+.ferry-play[aria-pressed=true]::before{width:10px;height:10px;background:currentColor;border:0}
+.ferry-count{margin-left:auto;white-space:nowrap;font:600 16px/1.4 var(--code)}
+.ferry-bar button:focus-visible,#ferry-reset:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#ferry-board{position:relative;background:#fffaf0}
+#ferry-board img{display:block;width:100%;height:auto}
+#ferry-board .ferry-gif{position:absolute;inset:0;pointer-events:none}
+.ferry-zone,.ferry-mark{position:absolute}
+.ferry-zone{cursor:crosshair;z-index:1;border-radius:0}
+.ferry-zone:focus-visible{outline:3px dashed var(--navy);outline-offset:-5px;box-shadow:inset 0 0 0 7px #fffefa}
+.ferry-mark{pointer-events:none;z-index:2;outline:3px solid var(--sea);outline-offset:3px;box-shadow:0 0 0 7px #fffef1;border-radius:2px;color:transparent;font-size:0}
+.ferry-mark::after{content:attr(data-index);position:absolute;top:-7px;left:-7px;transform:translate(-70%,-70%);border-radius:50%;background:var(--sea);color:white;box-shadow:0 0 0 2px white;width:24px;height:24px;text-align:center;font:700 16px/24px var(--code)}
+.ferry-mark.is-answer{outline:3px dashed var(--deep)}
+.ferry-mark.is-answer::after{background:var(--deep)}
+.ferry-mark[data-index="3"]::after{left:auto;right:0;transform:translate(60%,-70%)}
+.ferry-mark[data-index="4"]::after{left:0;transform:translate(-45%,-90%)}
+.ferry-mark[data-index="4"]{outline-offset:0;outline-width:2px;box-shadow:0 0 0 3px white}
+.ferry-response{padding:6px 14px 6px 22px;justify-content:space-between;gap:12px;font-size:16px}
+#ferry-reset{flex:none;color:var(--gold);padding:0 8px}
+.ferry .ferry-keys{font-size:15px;color:var(--muted);margin:12px 0 18px;line-height:1.6}
+.ferry kbd{font:600 14px var(--code);border-bottom:1px solid currentColor;color:var(--navy)}
+#ferry-key{border-block:1px solid var(--line)}
+.ferry summary{color:var(--navy);font-size:18px}
+.ferry summary:hover{color:var(--deep)}
+.ferry-table caption{font-weight:600;text-align:left;margin-bottom:10px}
+.ferry-table th span{display:block;font-weight:400}
+.ferry-table th b{display:inline-block;background:var(--navy);color:white;border-radius:50%;font:600 14px/21px var(--code);min-width:21px;text-align:center}
+.ferry-table tr>:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.ferry-table td code{white-space:nowrap}
+.ferry-table tfoot{background:#dfede7;color:var(--navy)}
+@media(max-width:570px){
+  .ferry .crumb{margin-bottom:14px;font-size:12px}
+  .ferry .intro{margin:12px 0 18px}
+  .ferry-bar{gap:4px;padding:7px 9px;flex-wrap:wrap}
+  .ferry-bar button,#ferry-reset{font-size:14px;padding:0 8px}
+  .ferry-count{font-size:14px}
+  .ferry-response{padding:5px 8px 5px 12px;font-size:14px;gap:4px}
+  .ferry .ferry-keys{font-size:14px}
+  .ferry-table :is(th,td){font-size:14px;padding:9px 4px}
+  .ferry-table td code{font-size:13px}
+  .ferry-mark{outline-width:2px;outline-offset:1px;box-shadow:0 0 0 4px white}
+  .ferry-mark::after{top:-3px;left:-3px;width:18px;height:18px;font-size:12px;line-height:18px}
+  .ferry-mark.is-answer{outline-width:2px}
+}
+@media(max-width:405px){
+  .ferry-bar{padding-inline:5px}
+  .ferry-bar button{padding:0 5px;font-size:13px}
+  .ferry-count{font-size:12px}
+  .ferry-switch,.ferry-play{gap:3px}
+  .ferry-table td code{font-size:12px}
+  .ferry-table :is(th,td){padding-inline:2px;font-size:13px}
+  .ferry-table th b{min-width:17px;font-size:12px;line-height:17px}
+}
+@media print{
+  .ferry-bar,.ferry-response,.ferry-zone,.ferry-keys,#ferry-board .ferry-gif{display:none}
+  #ferry-board img[hidden]{display:block!important}
+  .ferry-mark{display:none}
+}

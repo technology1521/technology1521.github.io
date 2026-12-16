@@ -94,7 +94,13 @@
     <div class="ord-notes"><div><strong>before.csv · line 2</strong><span>蓝卡 / Card, &quot;blue&quot;</span><b>先装盒 / Box first</b></div><div><strong>after.csv · line 7</strong><span>蓝卡 / Card, &quot;blue&quot;</span><b>后装盒 / Box last</b></div></div>
     <p>The tea note contains a comma, double quotes and a line break. Each CSV has ten physical lines, including the header, but only eight records. A CSV parser keeps the two lines of this note together.</p>
     <h2>Try it with the original files</h2>
-    <div class="actions"><a class="open" href="https://technology1521.github.io/rowshift/?lang=en">Open Rowshift <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../data/csv-order-lines/before.csv" download>before.csv</a><a href="../../data/csv-order-lines/after.csv" download>after.csv</a><a href="../../data/csv-order-lines/reordered.csv" download>reordered.csv</a></div>
+    <p>Open a preloaded comparison in Rowshift. Each link selects both files and the matching columns.</p>
+    <div class="actions">
+      <a class="open" href="https://technology1521.github.io/rowshift/#en/orders-id">Order ID only</a>
+      <a href="https://technology1521.github.io/rowshift/#en/orders-line">Order ID + line</a>
+      <a href="https://technology1521.github.io/rowshift/#en/orders-reordered">Reorder only</a>
+    </div>
+    <div class="actions"><a href="../../data/csv-order-lines/before.csv" download>before.csv</a><a href="../../data/csv-order-lines/after.csv" download>after.csv</a><a href="../../data/csv-order-lines/reordered.csv" download>reordered.csv</a></div>
     <p>Load <code>before.csv</code> and <code>after.csv</code> in Rowshift. Under <strong>Match by</strong>, select only <code>OrderID</code>. Check the excluded rows, then add <code>Line</code>. Go back and use <code>reordered.csv</code> as the second file. All eight positions differ after aligning the headers. With both keys, all eight records match.</p>
     <p>Keep the IDs as text. The reference script also tests converting order numbers to integers. This makes <code>0012/01</code> collide with <code>12/01</code>, excluding 4 input rows even with both keys. Rowshift preserves the zeros when opening the original CSVs.</p>
     <details class="key">

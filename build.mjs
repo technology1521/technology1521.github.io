@@ -12,6 +12,7 @@ import { directory, studies, feed, feedPath, feedTitle, readingRoom, coverFor } 
 import { chunk, chunkPage } from './chunk.mjs'
 import { orders, ordersPage } from './orders.mjs'
 import { drift, driftPage } from './drift.mjs'
+import { ferry, ferryPage } from './ferry.mjs'
 import { challenge, practicePage } from './challenge.mjs'
 const root=dirname(fileURLToPath(import.meta.url))
 const check=process.argv.includes('--check')
@@ -49,7 +50,7 @@ function page(lang, current) {
   const categories={all:t('All tools','全部工具'),visual:t('Creative','创作'),developer:t('Developer','开发'),data:t('Data','数据')}
   const href=home+dir
   const cover=current===challenge?'challenge-'+lang:coverFor(current,lang)
-  const moduleName=new Map([[chunk,'chunk'],[orders,'orders'],[drift,'drift'],[challenge,'challenge']]).get(current)
+  const moduleName=new Map([[chunk,'chunk'],[orders,'orders'],[drift,'drift'],[challenge,'challenge'],[ferry,'ferry']]).get(current)
   const allStudies=`<a class="see-studies" href="${index(lang,directory)}">${t('All experiments','全部实测')} ${next}</a>`
   const quiz=`<a class="see-studies" href="${index(lang,challenge)}">${t('Try six puzzles','挑战六道题')} ${next}</a>`
   const image=tool=>`<img width="1000" height="510" alt="" src="${link('art/'+tool.id+'.webp')}">`
@@ -100,7 +101,8 @@ function page(lang, current) {
   <aside><small>${t('More projects','更多项目')}</small><a href="${profile}/esp32-first-fault/blob/main/CASE.md">ESP32 First Fault &nbsp; · &nbsp; ${t('Read a Wi-Fi disconnect log','读懂一次 Wi-Fi 断开日志')} ${arrow}</a></aside>`
   const nextGuide=tool=>{
     if(tool.id==='inkveil')return maskNote
-    if(tool.id==='repo-loom' || tool.id==='frame-delta')return fieldNote
+    if(tool.id==='repo-loom')return fieldNote
+    if(tool.id==='frame-delta')return experimentLink(studies.find(s=>s.article===ferry))+fieldNote
     const study=studies.find(s=>s.source===tool.name)
     const other=tool.base || labs.find(g=>g.base===tool)
     const linked=other ? `<a class="related" href="${notesLink(other)}"><small>${t('Also in','更多案例')} · ${tool.name}</small><span>${other.title[i]}</span>${next}</a>` : ''
@@ -146,11 +148,12 @@ function page(lang, current) {
     if(current===challenge){
       const materials='data/challenge/debugging-workshop-v1'
       const resources=`<h2>${t('Run a 12-minute workshop','带大家练 12 分钟')}</h2>
-        <p>${t('Get all six experiments, 12 slides, printable A4 cards and presenter notes in English and Chinese. Unzip the entire folder and open index.html.','包含 6 个实测、12 页投屏讲解、A4 题卡和主持人讲稿，均有中英文版。完整解压后打开 zh/index.html。')}</p>
+        <p>${t('Get the six experiments in this quiz, 12 slides, printable A4 cards and presenter notes in English and Chinese. Unzip the entire folder and open index.html.','包含这六道题对应的实测、12 页投屏讲解、A4 题卡和主持人讲稿，均有中英文版。完整解压后打开 zh/index.html。')}</p>
         <a href="${link(materials+'.zip')}" download>${save} ${t('Offline workshop','离线工作坊')} · ZIP · 6.24 MB</a>
         <a href="${link(materials+'-sha256.txt')}">SHA-256</a>`
       return practicePage({lang,index,link,arrow,next,resources})
     }
+    if(current===ferry)return ferryPage(articleFor('frame-delta'))
     if(current===chunk)return chunkPage(articleFor('stream-tape'))
     if(current===orders)return ordersPage(articleFor('rowshift'))
     if(current===drift)return driftPage(articleFor('subtitle-loom'))

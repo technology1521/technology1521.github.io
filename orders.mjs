@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { profile } from './catalogue.mjs'
+import { home, profile } from './catalogue.mjs'
 import { escape as e } from './notes.mjs'
 
 export const orders = {
@@ -117,7 +117,13 @@ export function ordersPage({lang,index,tool,link,open,next,save}) {
     <p>${t('The tea note contains a comma, double quotes and a line break. Each CSV has ten physical lines, including the header, but only eight records. A CSV parser keeps the two lines of this note together.',
       '茶样备注里有逗号、双引号和换行。每份 CSV 连表头共 10 个物理行，却只有 8 条明细。用 CSV 解析器读取，备注的两行才会留在同一个单元格里。')}</p>
     <h2>${t('Try it with the original files','下载原表，亲手比一遍')}</h2>
-    <div class="actions">${open(tool)}${file('before.csv')}${file('after.csv')}${file('reordered.csv')}</div>
+    <p>${t('Open a preloaded comparison in Rowshift. Each link selects both files and the matching columns.','在 Rowshift 里直接打开下面三种对比。每个链接都已选好两份表和匹配键。')}</p>
+    <div class="actions">
+      <a class="open" href="${home}rowshift/#${lang}/orders-id">${t('Order ID only','只用订单号')}</a>
+      <a href="${home}rowshift/#${lang}/orders-line">${t('Order ID + line','加上明细号')}</a>
+      <a href="${home}rowshift/#${lang}/orders-reordered">${t('Reorder only','仅重排行列')}</a>
+    </div>
+    <div class="actions">${file('before.csv')}${file('after.csv')}${file('reordered.csv')}</div>
     <p>${t('Load <code>before.csv</code> and <code>after.csv</code> in Rowshift. Under <strong>Match by</strong>, select only <code>OrderID</code>. Check the excluded rows, then add <code>Line</code>. Go back and use <code>reordered.csv</code> as the second file. All eight positions differ after aligning the headers. With both keys, all eight records match.',
       '在 Rowshift 里打开 <code>before.csv</code> 和 <code>after.csv</code>。手动只选 <code>OrderID</code> 作为匹配键，查看排除的行，再勾选 <code>Line</code>。接着把第二份文件换成 <code>reordered.csv</code>。即使按列名对齐，按顺序逐条比也有 8 处不同。用这两个键一起比，8 条记录全部一致。')}</p>
     <p>${t('Keep the IDs as text. The reference script also tests converting order numbers to integers. This makes <code>0012/01</code> collide with <code>12/01</code>, excluding '+collisions+' input rows even with both keys. Rowshift preserves the zeros when opening the original CSVs.',

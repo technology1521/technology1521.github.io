@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>这班渡轮，哪四处变了？ · Frame Delta</title>
+<meta name="description" content="去海鸥岛的渡轮更新了班次信息。有一处只变了 246 个像素，漏看就可能白等一场。先用眼睛找，再用 Frame Delta 核对。">
+<link rel="canonical" href="https://technology1521.github.io/zh/notes/ferry-changes/">
+<link rel="alternate" type="application/atom+xml" title="technology1521 · 动手实测" href="https://technology1521.github.io/zh/feed.xml">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/ferry-changes/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/ferry-changes/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/ferry-changes/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="这班渡轮，哪四处变了？ · Frame Delta">
+<meta property="og:description" content="去海鸥岛的渡轮更新了班次信息。有一处只变了 246 个像素，漏看就可能白等一场。先用眼睛找，再用 Frame Delta 核对。">
+<meta property="og:url" content="https://technology1521.github.io/zh/notes/ferry-changes/">
+<meta property="og:image" content="https://technology1521.github.io/share/ferry-changes-zh.png">
+<meta property="og:image:alt" content="海鸥岛渡轮和班次卡，有四处细节发生了变化。">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../site.css">
+<script src="../../../site.js" defer></script>
+<link rel="stylesheet" href="../../../ferry.css">
+<script src="../../../ferry.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">跳到正文</a>
+<header>
+  <a class="brand" href="../../index.html"><img src="../../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="主导航">
+    <a class="wide" href="../../experiments/index.html">实测</a>
+    <a class="wide" href="../../index.html#guides">案例</a>
+    <a class="translation" href="../../../notes/ferry-changes/index.html" lang="en" hreflang="en">EN</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><article class="note ferry">
+  <div class="crumb"><a href="../../index.html#experiments">← 动手实测</a><span>Frame Delta · 800 × 400</span></div>
+  <h1>这班渡轮，哪四处变了？</h1>
+  <p class="intro">去海鸥岛的渡轮更新了班次信息。有一处只变了 246 个像素，漏看就可能白等一场。先用眼睛找，再用 Frame Delta 核对。</p>
+  <section class="ferry-lab" aria-label="找出渡轮班次卡上的四处变化">
+    <div class="ferry-bar" hidden>
+      <div class="ferry-switch" role="group" aria-label="选择画面">
+        <button type="button" data-frame="a" aria-pressed="true">A · 原图</button>
+        <button type="button" data-frame="b" aria-pressed="false">B · 新图</button>
+      </div>
+      <button type="button" class="ferry-play" data-src="../../../data/ferry-changes/ferry.gif" aria-pressed="false"><span>播放动图</span></button>
+      <b class="ferry-count">找到 <span id="ferry-score">0</span> / 4</b>
+    </div>
+    <div id="ferry-board" role="group" aria-label="海鸥岛班次">
+      <img id="ferry-a" width="800" height="400" src="../../../data/ferry-changes/before.png" alt="A 图。海鸥岛渡轮，08:10 从 03 号码头准点出发，天气晴朗。">
+      <img id="ferry-b" width="800" height="400" src="../../../data/ferry-changes/after.png" alt="B 图。海鸥岛渡轮延误到 08:40，从 04 号码头出发，云遮住了太阳。" hidden>
+      <noscript><img width="800" height="400" src="../../../data/ferry-changes/after.png" alt="B 图。海鸥岛渡轮延误到 08:40，从 04 号码头出发，云遮住了太阳。"></noscript>
+    </div>
+    <div class="ferry-response" hidden>
+      <div id="ferry-live" role="status" aria-atomic="true">切换 A、B 两张图，点出有变化的地方。</div>
+      <button type="button" id="ferry-reset">重来</button>
+    </div>
+  </section>
+  <p class="ferry-keys" hidden>在图中按 <kbd>A</kbd> 或 <kbd>B</kbd> 切换画面，按 <kbd>Tab</kbd> 移动到下一处，按 <kbd>Enter</kbd> 核对。</p>
+  <noscript><p>对照上面两张图片，再展开下方答案。</p></noscript>
+  <details id="ferry-key">
+    <summary>揭晓四处变化和像素数</summary>
+    <p>船晚开了半小时。要是还在 <strong>03 号码头</strong>等，多出的半小时也帮不上忙。最小的一处变化把上船地点改到了 <strong>04 号码头</strong>。</p>
+    <table class="ferry-table">
+      <caption>两张 PNG 原图逐像素比对结果</caption>
+      <thead><tr><th scope="col">变化</th><th scope="col">区域坐标</th><th scope="col">变化像素</th></tr></thead>
+      <tbody>
+        <tr data-area="status" data-box="190,306,172,62"><th scope="row"><b>1</b> 状态<span>准点 → 延误</span></th><td><code>190,306,172,62</code></td><td>9,632</td></tr>
+        <tr data-area="sky" data-box="601,71,158,75"><th scope="row"><b>2</b> 天空<span>云遮住了太阳</span></th><td><code>601,71,158,75</code></td><td>8,248</td></tr>
+        <tr data-area="time" data-box="198,164,67,89"><th scope="row"><b>3</b> 开船时间<span>08:10 → 08:40</span></th><td><code>198,164,67,89</code></td><td>2,712</td></tr>
+        <tr data-area="pier" data-box="118,327,18,24"><th scope="row"><b>4</b> 码头<span>03 → 04</span></th><td><code>118,327,18,24</code></td><td>246</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row" colspan="2">总计，共比对 320,000 个像素</th><td>20,838</td></tr></tfoot>
+    </table>
+    <p>坐标从原图左上角起算，依次为 <code>x,y,宽,高</code>。码头末位数字的框是 18 × 24 像素。框内 432 个像素里只有 246 个发生变化，约占全图的 <strong>0.077%</strong>。</p>
+  </details>
+  <h2>能只留下最小的那处变化吗？</h2>
+  <p>下载两张 PNG，在 Frame Delta 里把 <code>before.png</code> 选作 A 图，<code>after.png</code> 选作 B 图。阈值保持为零，逐个点选四处差异放大查看。忽略哪三个区域，就能只剩 246 个变化像素？</p>
+  <div class="actions">
+    <a class="open" href="https://technology1521.github.io/frame-delta/#zh">打开 Frame Delta <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a href="../../../data/ferry-changes/before.png" download>before.png <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
+    <a href="../../../data/ferry-changes/after.png" download>after.png <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
+  </div>
+  <details class="key" id="ferry-cli">
+    <summary>用 Node.js 复核结果，导出局部动图</summary>
+    <p>解压 <a href="https://github.com/technology1521/frame-delta/archive/refs/tags/v1.2.0.zip">Frame Delta 源码包</a>，将两张 PNG 放到 <code>cli.cjs</code> 旁边。在该目录用 Node.js 20 或更高版本分别运行以下命令。默认允许的变化像素数为零，第一次比对超出限额，退出码为 1。</p>
+    <figure><figcaption>四处差异 · 20,838 个变化像素</figcaption><pre><code>node cli.cjs before.png after.png --json</code></pre></figure>
+    <p>忽略班次状态、云层和开船时间。三个框盖住 28,477 个像素，还需比对 291,523 个。剩下的 246 个变化像素刚好达到限额。把限额改成 245，检查就会失败。</p>
+    <figure><figcaption>只剩码头编号 · 退出码 0</figcaption><pre><code>node cli.cjs before.png after.png --ignore 190,306,172,62 --ignore 601,71,158,75 --ignore 198,164,67,89 --max-changed 246 --json</code></pre></figure>
+    <p>像素限额决定测试能接受多大变化。对赶船的人来说，码头编号的最后一位比整片云更重要。实际做回归测试时，记得保留码头区域，并单独核对编号。</p>
+    <p>再从<strong>第一次</strong>报告里取第 4 个区域，导出到新文件 <code>pier.gif</code>。你看到右边露出的班次状态标签了吗？分享前记得检查两帧各自带出了哪些内容。GIF 可能改变颜色，精确比对请用原始 PNG。</p>
+    <p>把完整动图解码为两帧再做一次比较，变化像素数从 20,838 降到 20,785。每帧最多 256 色，53 个细微变化在调色时消失了。</p>
+    <div class="actions"><a href="../../../data/ferry-changes/ferry.gif" download>ferry.gif · 41 KiB <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a></div>
+    <figure><figcaption>第 4 处 · 每帧 1.2 秒</figcaption><pre><code>node cli.cjs before.png after.png --gif pier.gif --gif-region 4 --gif-delay 1200 --max-changed 20838</code></pre></figure>
+  </details>
+  <a class="related" href="../ignore-moving-pixels/index.html"><small>Frame Delta</small><span>截图里哪 441 个像素可以忽略？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  <div class="end"><a href="https://github.com/technology1521/frame-delta">Frame Delta 源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="../../index.html#tools">浏览全部工具 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+</article></main>
+<footer><span>© technology1521</span><a href="../../experiments/index.html">动手实测</a><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>

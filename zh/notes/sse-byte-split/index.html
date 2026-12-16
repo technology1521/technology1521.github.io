@@ -100,6 +100,11 @@ data: [DONE]
     <h2>在本地复跑</h2>
     <p>解压后用 Node.js 20 或更新版本运行 <code>node experiment.cjs</code>。脚本只用内置模块，生成六份合成记录并检查 82 个切点。结果文件包含出错的切点和 Stream Tape af430e2 的导入实测。</p>
     <div class="actions"><a class="open" href="../../../data/sse-byte-split/sse-byte-split.zip" download>下载实验包 · 21 KiB <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a><a href="../../../data/sse-byte-split/results.json">实测数据 · JSON</a></div>
+    <h2 id="pauses">每隔 250 毫秒都有事件，文字为什么停了一秒？</h2>
+    <p>两份虚构记录的最终回复相同。第一份的第 2、3、4 条事件都只有元数据，第 5 条才接着写字。读者从第 1 条等到第 5 条，已经过去了整整一秒。另一份每隔 250 毫秒就能看到新文字。</p>
+    <p>完整解压后打开 <code>START.html</code>。用包内的离线工具分别导入两份样本，再对照 Markdown 或 PNG 报告。时间戳是为实验设定的。</p>
+    <div class="actions"><a class="open" href="../../../data/stream-tape-pauses/stream-tape-pauses-60140296ec.zip" download>文字停顿实验包 · 502 KiB <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
+      <a href="../../../data/stream-tape-pauses/SHA256SUMS.txt">SHA-256</a></div>
     <a class="related" href="../sse-timing/index.html"><small>Stream Tape</small><span>AI 回复停了 820 毫秒，卡在哪两条事件之间？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
     <div class="end"><a class="open" href="https://technology1521.github.io/stream-tape/#sample=orbit&amp;event=20&amp;lang=zh">打开 Stream Tape <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">浏览全部工具 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
   </article></main>

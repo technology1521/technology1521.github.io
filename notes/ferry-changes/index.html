@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Can you spot all four changes? · Frame Delta</title>
+<meta name="description" content="The Gull Island ferry has an update. One change affects just 246 pixels and could leave you waiting in the wrong place. Can you find it before you check the diff?">
+<link rel="canonical" href="https://technology1521.github.io/notes/ferry-changes/">
+<link rel="alternate" type="application/atom+xml" title="technology1521 · Experiments" href="https://technology1521.github.io/feed.xml">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/ferry-changes/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/ferry-changes/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/ferry-changes/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Can you spot all four changes? · Frame Delta">
+<meta property="og:description" content="The Gull Island ferry has an update. One change affects just 246 pixels and could leave you waiting in the wrong place. Can you find it before you check the diff?">
+<meta property="og:url" content="https://technology1521.github.io/notes/ferry-changes/">
+<meta property="og:image" content="https://technology1521.github.io/share/ferry-changes-en.png">
+<meta property="og:image:alt" content="A ferry passes an island by the departure board. Four details have changed.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../site.js" defer></script>
+<link rel="stylesheet" href="../../ferry.css">
+<script src="../../ferry.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <a class="brand" href="../../index.html"><img src="../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="Main">
+    <a class="wide" href="../../experiments/index.html">Experiments</a>
+    <a class="wide" href="../../index.html#guides">Guides</a>
+    <a class="translation" href="../../zh/notes/ferry-changes/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><article class="note ferry">
+  <div class="crumb"><a href="../../index.html#experiments">← Experiments</a><span>Frame Delta · 800 × 400</span></div>
+  <h1>Can you spot all four changes?</h1>
+  <p class="intro">The Gull Island ferry has an update. One change affects just 246 pixels and could leave you waiting in the wrong place. Can you find it before you check the diff?</p>
+  <section class="ferry-lab" aria-label="Find four changes on the ferry board">
+    <div class="ferry-bar" hidden>
+      <div class="ferry-switch" role="group" aria-label="Choose a frame">
+        <button type="button" data-frame="a" aria-pressed="true">A · Before</button>
+        <button type="button" data-frame="b" aria-pressed="false">B · After</button>
+      </div>
+      <button type="button" class="ferry-play" data-src="../../data/ferry-changes/ferry.gif" aria-pressed="false"><span>Play GIF</span></button>
+      <b class="ferry-count">Found <span id="ferry-score">0</span> / 4</b>
+    </div>
+    <div id="ferry-board" role="group" aria-label="Gull Island sailing">
+      <img id="ferry-a" width="800" height="400" src="../../data/ferry-changes/before.png" alt="A. Gull Island ferry at 08:10 from Pier 03. On time under a clear sky.">
+      <img id="ferry-b" width="800" height="400" src="../../data/ferry-changes/after.png" alt="B. Gull Island ferry delayed until 08:40 at Pier 04. A cloud covers the sun." hidden>
+      <noscript><img width="800" height="400" src="../../data/ferry-changes/after.png" alt="B. Gull Island ferry delayed until 08:40 at Pier 04. A cloud covers the sun."></noscript>
+    </div>
+    <div class="ferry-response" hidden>
+      <div id="ferry-live" role="status" aria-atomic="true">Switch between A and B. Tap anything that changed.</div>
+      <button type="button" id="ferry-reset">Start over</button>
+    </div>
+  </section>
+  <p class="ferry-keys" hidden>On the board, use <kbd>A</kbd> or <kbd>B</kbd> to switch frames. Press <kbd>Tab</kbd> to move between areas and <kbd>Enter</kbd> to check one.</p>
+  <noscript><p>Compare the two images above, then open the answer below.</p></noscript>
+  <details id="ferry-key">
+    <summary>Reveal the four changes and pixel counts</summary>
+    <p>The ferry leaves half an hour later. If you wait at <strong>Pier 03</strong>, the extra time won’t help. The smallest change moves boarding to <strong>Pier 04</strong>.</p>
+    <table class="ferry-table">
+      <caption>Exact comparison of the two original PNGs</caption>
+      <thead><tr><th scope="col">Change</th><th scope="col">Box in pixels</th><th scope="col">Changed pixels</th></tr></thead>
+      <tbody>
+        <tr data-area="status" data-box="190,306,172,62"><th scope="row"><b>1</b> Status<span>On time → Delayed</span></th><td><code>190,306,172,62</code></td><td>9,632</td></tr>
+        <tr data-area="sky" data-box="601,71,158,75"><th scope="row"><b>2</b> Sky<span>A cloud covers the sun</span></th><td><code>601,71,158,75</code></td><td>8,248</td></tr>
+        <tr data-area="time" data-box="198,164,67,89"><th scope="row"><b>3</b> Departure<span>08:10 → 08:40</span></th><td><code>198,164,67,89</code></td><td>2,712</td></tr>
+        <tr data-area="pier" data-box="118,327,18,24"><th scope="row"><b>4</b> Pier<span>03 → 04</span></th><td><code>118,327,18,24</code></td><td>246</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row" colspan="2">Total out of 320,000</th><td>20,838</td></tr></tfoot>
+    </table>
+    <p>Each box gives <code>x,y,width,height</code> from the top left of the original image. The pier digit fits inside 18 × 24 pixels. Only 246 of those 432 pixels changed, about <strong>0.077%</strong> of the entire board.</p>
+  </details>
+  <h2>Can you isolate the smallest change?</h2>
+  <p>Download both PNGs. In Frame Delta, load <code>before.png</code> as A and <code>after.png</code> as B. Leave the threshold at zero. Select each of the four regions to zoom in. Which three could you ignore to leave just 246 changed pixels?</p>
+  <div class="actions">
+    <a class="open" href="https://technology1521.github.io/frame-delta/#en">Open Frame Delta <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a href="../../data/ferry-changes/before.png" download>before.png <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
+    <a href="../../data/ferry-changes/after.png" download>after.png <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
+  </div>
+  <details class="key" id="ferry-cli">
+    <summary>Compare the PNGs and export a close-up GIF with Node.js</summary>
+    <p>Extract the <a href="https://github.com/technology1521/frame-delta/archive/refs/tags/v1.2.0.zip">Frame Delta source ZIP</a> and put both PNGs beside <code>cli.cjs</code>. Run these commands separately in that folder with Node.js 20 or newer. The first command exits with code 1 because the default budget allows zero changes.</p>
+    <figure><figcaption>Four regions · 20,838 changed pixels</figcaption><pre><code>node cli.cjs before.png after.png --json</code></pre></figure>
+    <p>Exclude the status, the cloud and the departure time. The three boxes cover 28,477 pixels, leaving 291,523 to compare. The remaining 246 meet the limit exactly. Set the limit to 245 and the check fails.</p>
+    <figure><figcaption>Only the pier · exit code 0</figcaption><pre><code>node cli.cjs before.png after.png --ignore 190,306,172,62 --ignore 601,71,158,75 --ignore 198,164,67,89 --max-changed 246 --json</code></pre></figure>
+    <p>A pixel budget sets how much change a test will accept. For a passenger, the last digit matters more than the entire cloud. In a regression test, keep the pier inside the comparison and check its value too.</p>
+    <p>Now take the fourth region from the <strong>first</strong> report. Save a close-up to a new file named <code>pier.gif</code>. Can you see the edge of the status badge on the right? Check both frames before sharing. For exact counts, use the original PNGs because a GIF can change the colors.</p>
+    <p>Try decoding the full GIF and comparing the frames again. The count drops from 20,838 to 20,785. The 256-color palette has merged 53 tiny differences.</p>
+    <div class="actions"><a href="../../data/ferry-changes/ferry.gif" download>ferry.gif · 41 KiB <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a></div>
+    <figure><figcaption>Region 4 · 1.2 seconds per frame</figcaption><pre><code>node cli.cjs before.png after.png --gif pier.gif --gif-region 4 --gif-delay 1200 --max-changed 20838</code></pre></figure>
+  </details>
+  <a class="related" href="../ignore-moving-pixels/index.html"><small>Frame Delta</small><span>Which 441 pixels can we ignore?</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  <div class="end"><a href="https://github.com/technology1521/frame-delta">Frame Delta source <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="../../index.html#tools">Browse all tools <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+</article></main>
+<footer><span>© technology1521</span><a href="../../experiments/index.html">Experiments</a><a href="https://github.com/technology1521/technology1521.github.io">Site source <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>

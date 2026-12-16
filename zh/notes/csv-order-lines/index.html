@@ -94,7 +94,13 @@
     <div class="ord-notes"><div><strong>before.csv · 第 2 行</strong><span>蓝卡 / Card, &quot;blue&quot;</span><b>先装盒 / Box first</b></div><div><strong>after.csv · 第 7 行</strong><span>蓝卡 / Card, &quot;blue&quot;</span><b>后装盒 / Box last</b></div></div>
     <p>茶样备注里有逗号、双引号和换行。每份 CSV 连表头共 10 个物理行，却只有 8 条明细。用 CSV 解析器读取，备注的两行才会留在同一个单元格里。</p>
     <h2>下载原表，亲手比一遍</h2>
-    <div class="actions"><a class="open" href="https://technology1521.github.io/rowshift/?lang=zh">打开 Rowshift <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../../data/csv-order-lines/before.csv" download>before.csv</a><a href="../../../data/csv-order-lines/after.csv" download>after.csv</a><a href="../../../data/csv-order-lines/reordered.csv" download>reordered.csv</a></div>
+    <p>在 Rowshift 里直接打开下面三种对比。每个链接都已选好两份表和匹配键。</p>
+    <div class="actions">
+      <a class="open" href="https://technology1521.github.io/rowshift/#zh/orders-id">只用订单号</a>
+      <a href="https://technology1521.github.io/rowshift/#zh/orders-line">加上明细号</a>
+      <a href="https://technology1521.github.io/rowshift/#zh/orders-reordered">仅重排行列</a>
+    </div>
+    <div class="actions"><a href="../../../data/csv-order-lines/before.csv" download>before.csv</a><a href="../../../data/csv-order-lines/after.csv" download>after.csv</a><a href="../../../data/csv-order-lines/reordered.csv" download>reordered.csv</a></div>
     <p>在 Rowshift 里打开 <code>before.csv</code> 和 <code>after.csv</code>。手动只选 <code>OrderID</code> 作为匹配键，查看排除的行，再勾选 <code>Line</code>。接着把第二份文件换成 <code>reordered.csv</code>。即使按列名对齐，按顺序逐条比也有 8 处不同。用这两个键一起比，8 条记录全部一致。</p>
     <p>把编号保留为文本。参考脚本还模拟了把订单号转成整数的后果。<code>0012/01</code> 和 <code>12/01</code> 撞在一起，即使用组合键也会排除 4 条输入记录。Rowshift 直接打开原文件时会保留前导零。</p>
     <details class="key">
