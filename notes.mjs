@@ -1,6 +1,13 @@
 import { home } from './catalogue.mjs'
 
 export const examples = {
+  'repo-size-map':[
+    '[',
+    '  {"path":"atlas/reefs.webp","bytes":8818659},',
+    '  {"path":"atlas/other.bin","bytes":2742164},',
+    '  {"path":"rest.bin","bytes":19779664}',
+    ']'
+  ].join('\n'),
   'git-diff-card':[
     'diff --git a/src/clock.js b/src/clock.js',
     '--- a/src/clock.js',
@@ -39,6 +46,20 @@ export function note(tool, lang) {
   const block=(label,value)=>`<figure><figcaption><b>${label}</b><button hidden data-copy>${t('Copy','复制')}</button></figcaption><pre tabindex="0"><code>${escape(value)}</code></pre></figure>`
   const tryLink=(anchor,label)=>`<a href="${escape(home+tool.id+'/#'+anchor+'&lang='+lang)}">${label} ↗</a>`
   switch (tool.note) {
+    case 'repo-size-map':
+      return [
+        h(t('Follow the largest block','沿着最大的色块点进去')),
+        p(t('Open the <b>tide-atlas</b> sample. Repo Loom draws a rectangle for each file or folder. The area represents its share of the bytes in the current view. Choose <b>atlas/</b>, the largest rectangle. The view now covers 26 files, down from 185.','打开内置示例 <b>tide-atlas</b>。每个色块代表文件或目录，面积表示它占当前视图总字节数的比例。点击最大的 <b>atlas/</b>，顶部的文件数从 185 变成了 26。')),
+        table([t('Location','范围'),t('Files','文件数'),t('Bytes','字节数')],[['tide-atlas','185','31,340,487'],['atlas/','26','11,560,823'],['atlas/reefs/','16','8,818,659']]),
+        h(t('What changed in the calculation?','占比的分母变了')),
+        p(t('The 16 files under <code>reefs/</code> account for <b>76.3%</b> of <code>atlas/</code>. Divide the same 8,818,659 bytes by 31,340,487 and you get <b>28.1%</b> of the entire project. Use the byte counts for this calculation. The displayed percentages are rounded.','<code>reefs/</code> 的 16 个文件一共 8,818,659 字节。除以 <code>atlas/</code> 的 11,560,823，结果是 <b>76.3%</b>。改用整个项目的 31,340,487 作分母，结果是 <b>28.1%</b>。画面上的百分比经过四舍五入，复算时用字节数更准确。')),
+        h(t('Share one folder','只分享一个目录')),
+        p(t('While inside <b>atlas/</b>, choose <b>Export</b> and check <b>Hide all file and folder names</b>. Select <b>Save SVG</b>. Place the image next to README.md and copy the Markdown. The map still shows sizes, proportions and file counts. Check them before sharing.','停在 <b>atlas/</b>，点「导出」，勾选「隐藏所有文件名与目录名」，再点「下载 SVG」。把图放到 README.md 旁边，复制面板里的 Markdown。图里仍能看到大小、占比和文件数，分享前记得检查。')),
+        h(t('Try changing just one number','改一个数字看看')),
+        p(t('These three fictional files group the same bytes into three totals. Choose <b>Import list</b>, paste the JSON and build the map. Change the size of <code>rest.bin</code> to 0 and rebuild. The share of <code>reefs.webp</code> inside <code>atlas/</code> stays at 76.3%. Now its share of the whole project is also 76.3%.','下面把相同的字节数归成三个虚构文件。点「导入清单」，粘贴 JSON 后生成图。再把 <code>rest.bin</code> 的大小改为 0，重新生成。<code>reefs.webp</code> 在 <code>atlas/</code> 里仍占 76.3%，它在整个项目里的占比也变成了 76.3%。')),
+        block('inventory.json',examples[tool.note]),
+        p(t('For your own data, choosing a folder can include untracked and ignored files. To measure only Git-tracked working files, run <code>node cli.cjs --git ../my-project</code> from the Repo Loom source. Both methods measure logical file bytes and exclude Git history.','换成自己的项目时，直接选目录可能会计入未跟踪和已忽略的文件。只想统计 Git 跟踪的工作文件，可在 Repo Loom 源码目录运行 <code>node cli.cjs --git ../my-project</code>。两种方式都按文件字节数计算，均不包含 Git 历史。'))
+      ].join('')
     case 'git-diff-card':
       return [
         h(t('Start with two changes in one file','同一个文件里有两处修改')),
@@ -59,7 +80,9 @@ export function note(tool, lang) {
         block(t('Excerpt from cuefold.vtt','cuefold.vtt 节选'),examples[tool.note]),
         h(t('Check the next marker','看下一章从哪里开始')),
         p(t('Each chapter ends when the next one starts. <i>Turning tide</i> still starts at 18 seconds, so <i>Harbor Lights</i> lasts exactly three seconds. The final chapter ends with the track at 36 seconds. Click <b>Download</b> to save all five chapters.','每一章都在下一章开始时结束。<i>Turning tide</i> 仍从第 18 秒开始，所以 <i>Harbor Lights</i> 正好持续 3 秒。最后一章跟着音轨在第 36 秒结束。点击「下载」即可保存全部五章。')),
-        p(t('To resume editing later, switch to <b>Project</b> and download the JSON before closing the tab. The file contains the chapter list and playhead position. Keep the original recording, open it again and use <b>Import</b> to restore the project.','想下次接着改，关闭页面前切换到「工程」并下载 JSON。工程里保存了章节列表和播放位置，音频需单独保留。下次先打开原音频，再点「导入章节」恢复工程。'))
+        p(t('To resume editing later, switch to <b>Project</b> and download the JSON. Keep the original recording. Reopen the audio, choose <b>Import</b>, review the preview and click <b>Replace chapters</b> to restore the project.','想下次接着改，切换到「工程」并下载 JSON。音频需单独保留。下次先打开原音频，点「导入章节」，核对预览后点「替换章节」恢复工程。')),
+        h(t('Paste a running order','从节目单批量加入章节')),
+        p(t('Choose <b>Paste notes → Try a sample</b>. Change the third time to <code>00:09</code>. Click the duplicate warning to select the line. Cancel to keep your edit, or restore <code>00:15.250</code> and replace all chapters in one undoable step.','点「粘贴笔记 → 填入示例」，将第三行时间改为 <code>00:09</code>，点重复时间提示可选中原文。点「取消」保留当前编辑，或改回 <code>00:15.250</code> 再替换章节。整次替换可以一次撤销。'))
       ].join('')
     case 'blind-review':
       return [
@@ -80,7 +103,9 @@ export function note(tool, lang) {
         p(t('Start with two JSONL files. Give each question the same ID and prompt on both sides, and put each answer in <code>output</code>. These two files each contain one line.','准备两份 JSONL。每题的 ID 和提示词保持一致，回答填在 <code>output</code> 里。下面两份文件各有一行。')),
         block('a.jsonl','{"id":"gate","prompt":"Repeat the gate number D4.","output":"Gate D4."}'),
         block('b.jsonl','{"id":"gate","prompt":"Repeat the gate number D4.","output":"Gate B4."}'),
-        p(t('Use <b>Save progress</b> before closing the tab and <b>Open review JSON</b> to resume. Keep the file private. It contains names, assignments, full answers and notes in plain text.','关掉网页前点「保存进度」，下次从「打开盲评 JSON」继续。请妥善保管这个文件，里面用明文保存了组名、位置分配、完整回答和备注。'))
+        p(t('Use <b>Save progress JSON</b> before closing the tab and <b>Open review JSON</b> to resume. Keep this file private. It contains names, assignments, full answers and notes in plain text.','关掉网页前点「保存进度 JSON」，下次从「打开盲评 JSON」继续。请妥善保管这个文件，里面用明文保存了组名、位置分配、完整回答和备注。')),
+        h(t('Share only the counts','只分享统计数字')),
+        p(t('After revealing the votes, use <b>Save SVG</b> or <b>Save Markdown</b> to share a summary. A and B correspond to the original inputs. In the example all four rows show 1 / 4. In a small review, the counts may still reveal individual choices. Keep the full JSON to reopen the review.','揭晓后点「下载 SVG」或「下载 Markdown」。A 和 B 对应原始导入顺序。按本例投票，四行数字都是 1 / 4。题数很少时，别人仍可能从票数推断个人选择。要恢复评审，请另存完整 JSON。'))
       ].join('')
     case 'compare-git-years':
       return [

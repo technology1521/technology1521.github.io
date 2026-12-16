@@ -34,8 +34,8 @@ function page(lang, current) {
   const index=(lng,tool)=>link(pathFor(lng,tool)+'index.html')
   const title=current?current.title[i]+' · '+current.name:t('Offline tools for local files','离线工具箱')+' · technology1521'
   const summary=current?current.intro[i]:t(
-    tools.length+' offline tools for Git diff images, podcast chapters, CSV and screenshot comparison, AI evaluation, JSON types, SSE logs, Git art, palettes and subtitles.',
-    tools.length+' 款开源离线工具。用 Git 改动做配图、标记播客章节、对比 CSV 和截图、盲评 AI 回复、从 JSON 推导类型、回放流式日志、制作 Git 唱片封面、从照片取色和校正字幕。')
+    tools.length+' offline tools for folder sizes, Git diff images, podcast chapters, CSV and screenshot comparison, AI evaluation, JSON types, SSE logs, Git art, palettes and subtitles.',
+    tools.length+' 款开源离线工具。找出最占空间的目录、用 Git 改动做配图、标记播客章节、对比 CSV 和截图、盲评 AI 回复、从 JSON 推导类型、回放流式日志、制作 Git 唱片封面、从照片取色和校正字幕。')
   const alt=t('zh','en')
   const langName=t('zh-CN','en')
   const categories={all:t('All tools','全部工具'),visual:t('Creative','创作'),developer:t('Developer','开发'),data:t('Data','数据')}

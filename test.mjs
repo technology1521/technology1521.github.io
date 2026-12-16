@@ -105,6 +105,17 @@ test('relative links work from a local checkout and translations agree',()=>{
   }
 })
 test('worked examples reproduce the published numbers',()=>{
+  const inventory=JSON.parse(examples['repo-size-map'])
+  const total=rows=>rows.reduce((sum,file)=>sum+file.bytes,0)
+  const atlas=inventory.filter(file=>file.path.startsWith('atlas/'))
+  const reef=atlas.find(f=>f.path.endsWith('/reefs.webp'))
+  assert.equal(total(inventory),31340487)
+  assert.equal(total(atlas),11560823)
+  const share=rows=>(100*reef.bytes/total(rows)).toFixed(1)
+  assert.equal(share(atlas),'76.3')
+  assert.equal(share(inventory),'28.1')
+  inventory.find(f=>f.path==='rest.bin').bytes=0
+  assert.equal(share(inventory),'76.3')
   const statusLight=21*21
   assert.equal(1104*684-statusLight,754695)
   const crew=examples['optional-or-null'].split('\n').map(s=>JSON.parse(s)).flatMap(v=>v.crew)

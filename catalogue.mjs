@@ -92,6 +92,23 @@ export const tools = [
       [5.75, 'Change its start time to 00:15 and press Enter.', '把开始时间改成 00:15，按回车确认。'],
       [8.45, 'Check that Harbor Lights runs from 15 to 18 seconds in WebVTT.', '在 WebVTT 中核对 Harbor Lights 从第 15 秒到第 18 秒。']
     ]
+  },
+  {
+    id:'repo-loom', name:'Repo Loom', category:'developer', medium:'FOLDER → TREEMAP',
+    description:['Find the biggest folders in a project, then export a treemap with the names hidden.','一张图找出最占空间的目录，隐藏文件名后导出 SVG 或 PNG。'],
+    title:['How can one folder take up both 76.3% and 28.1%?','同一批文件，怎么既占 76.3% 又占 28.1%？'],
+    intro:['Open the sea atlas and follow the largest block. The reef images take up most of one folder and just over a quarter of the whole project.','示例地图里有 185 个文件。沿着最大的色块点进去，看看 16 个珊瑚礁文件占了多少空间，再导出一张隐藏名称的图。'],
+    coverAlt:['A treemap with a sailboat on the atlas folder at 36.9% and a waveform on sound at 26.2%.','矩形树图里，帆船标记的 atlas 目录占 36.9%，波形标记的 sound 目录占 26.2%。'],
+    anchor:lang=>'#'+lang,
+    note:'repo-size-map',
+    duration:12,
+    scenes:[
+      [0,'The largest sample folder is atlas/ at 36.9%.','示例中，atlas/ 最大，占 36.9%。'],
+      [2.25,'Open atlas/. Inside, reefs/ takes up 76.3%.','打开 atlas/，其中 76.3% 来自 reefs/。'],
+      [4.42,'Click Export to share just this folder.','点击「导出」，只分享当前目录。'],
+      [6.25,'Check “Hide all file and folder names”.','勾选「隐藏所有文件名与目录名」。'],
+      [8.75,'Save the SVG with numbered labels.','保存 SVG，名称换成了编号。']
+    ]
   }
 ]
 export const home = 'https://technology1521.github.io/'
