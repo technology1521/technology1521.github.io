@@ -81,23 +81,23 @@
     <p>坐标从原图左上角起算，依次为 <code>x,y,宽,高</code>。码头末位数字的框是 18 × 24 像素。框内 432 个像素里只有 246 个发生变化，约占全图的 <strong>0.077%</strong>。</p>
   </details>
   <h2>能只留下最小的那处变化吗？</h2>
-  <p>下载两张 PNG，在 Frame Delta 里把 <code>before.png</code> 选作 A 图，<code>after.png</code> 选作 B 图。阈值保持为零，逐个点选四处差异放大查看。忽略哪三个区域，就能只剩 246 个变化像素？</p>
+  <p>点下面的按钮，Frame Delta 会直接载入这两张原图。你会看到四处差异，共 20,838 个变化像素。点选区域可以放大。忽略其中哪三处，就能只剩 246 个变化像素？</p>
   <div class="actions">
-    <a class="open" href="https://technology1521.github.io/frame-delta/#zh">打开 Frame Delta <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a class="open" href="https://technology1521.github.io/frame-delta/#ferry-zh">直接对比这两张船票 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
     <a href="../../../data/ferry-changes/before.png" download>before.png <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
     <a href="../../../data/ferry-changes/after.png" download>after.png <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
   </div>
   <details class="key" id="ferry-cli">
     <summary>用 Node.js 复核结果，导出局部动图</summary>
-    <p>解压 <a href="https://github.com/technology1521/frame-delta/archive/refs/tags/v1.2.0.zip">Frame Delta 源码包</a>，将两张 PNG 放到 <code>cli.cjs</code> 旁边。在该目录用 Node.js 20 或更高版本分别运行以下命令。默认允许的变化像素数为零，第一次比对超出限额，退出码为 1。</p>
-    <figure><figcaption>四处差异 · 20,838 个变化像素</figcaption><pre><code>node cli.cjs before.png after.png --json</code></pre></figure>
+    <p>解压 <a href="https://github.com/technology1521/frame-delta/archive/refs/tags/v1.2.0.zip">Frame Delta 源码包</a>，两张原图就在 <code>examples/</code> 里。在项目根目录用 Node.js 20 或更高版本分别运行以下命令。默认允许的变化像素数为零，第一次比对超出限额，退出码为 1。</p>
+    <figure><figcaption>四处差异 · 20,838 个变化像素</figcaption><pre><code>node cli.cjs examples/ferry-before.png examples/ferry-after.png --json</code></pre></figure>
     <p>忽略班次状态、云层和开船时间。三个框盖住 28,477 个像素，还需比对 291,523 个。剩下的 246 个变化像素刚好达到限额。把限额改成 245，检查就会失败。</p>
-    <figure><figcaption>只剩码头编号 · 退出码 0</figcaption><pre><code>node cli.cjs before.png after.png --ignore 190,306,172,62 --ignore 601,71,158,75 --ignore 198,164,67,89 --max-changed 246 --json</code></pre></figure>
+    <figure><figcaption>只剩码头编号 · 退出码 0</figcaption><pre><code>node cli.cjs examples/ferry-before.png examples/ferry-after.png --ignore 190,306,172,62 --ignore 601,71,158,75 --ignore 198,164,67,89 --max-changed 246 --json</code></pre></figure>
     <p>像素限额决定测试能接受多大变化。对赶船的人来说，码头编号的最后一位比整片云更重要。实际做回归测试时，记得保留码头区域，并单独核对编号。</p>
     <p>再从<strong>第一次</strong>报告里取第 4 个区域，导出到新文件 <code>pier.gif</code>。你看到右边露出的班次状态标签了吗？分享前记得检查两帧各自带出了哪些内容。GIF 可能改变颜色，精确比对请用原始 PNG。</p>
     <p>把完整动图解码为两帧再做一次比较，变化像素数从 20,838 降到 20,785。每帧最多 256 色，53 个细微变化在调色时消失了。</p>
     <div class="actions"><a href="../../../data/ferry-changes/ferry.gif" download>ferry.gif · 41 KiB <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a></div>
-    <figure><figcaption>第 4 处 · 每帧 1.2 秒</figcaption><pre><code>node cli.cjs before.png after.png --gif pier.gif --gif-region 4 --gif-delay 1200 --max-changed 20838</code></pre></figure>
+    <figure><figcaption>第 4 处 · 每帧 1.2 秒</figcaption><pre><code>node cli.cjs examples/ferry-before.png examples/ferry-after.png --gif pier.gif --gif-region 4 --gif-delay 1200 --max-changed 20838</code></pre></figure>
   </details>
   <a class="related" href="../ignore-moving-pixels/index.html"><small>Frame Delta</small><span>截图里哪 441 个像素可以忽略？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
   <div class="end"><a href="https://github.com/technology1521/frame-delta">Frame Delta 源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="../../index.html#tools">浏览全部工具 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>

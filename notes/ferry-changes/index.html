@@ -81,23 +81,23 @@
     <p>Each box gives <code>x,y,width,height</code> from the top left of the original image. The pier digit fits inside 18 × 24 pixels. Only 246 of those 432 pixels changed, about <strong>0.077%</strong> of the entire board.</p>
   </details>
   <h2>Can you isolate the smallest change?</h2>
-  <p>Download both PNGs. In Frame Delta, load <code>before.png</code> as A and <code>after.png</code> as B. Leave the threshold at zero. Select each of the four regions to zoom in. Which three could you ignore to leave just 246 changed pixels?</p>
+  <p>Open the two original images in Frame Delta. The counter should show 20,838 changed pixels across four regions. Select a region to zoom in. Which three could you ignore to leave just 246 changed pixels?</p>
   <div class="actions">
-    <a class="open" href="https://technology1521.github.io/frame-delta/#en">Open Frame Delta <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a class="open" href="https://technology1521.github.io/frame-delta/#ferry">Compare the ferry tickets <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
     <a href="../../data/ferry-changes/before.png" download>before.png <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
     <a href="../../data/ferry-changes/after.png" download>after.png <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
   </div>
   <details class="key" id="ferry-cli">
     <summary>Compare the PNGs and export a close-up GIF with Node.js</summary>
-    <p>Extract the <a href="https://github.com/technology1521/frame-delta/archive/refs/tags/v1.2.0.zip">Frame Delta source ZIP</a> and put both PNGs beside <code>cli.cjs</code>. Run these commands separately in that folder with Node.js 20 or newer. The first command exits with code 1 because the default budget allows zero changes.</p>
-    <figure><figcaption>Four regions · 20,838 changed pixels</figcaption><pre><code>node cli.cjs before.png after.png --json</code></pre></figure>
+    <p>Extract the <a href="https://github.com/technology1521/frame-delta/archive/refs/tags/v1.2.0.zip">Frame Delta source ZIP</a>. Both images are in <code>examples/</code>. Run these commands separately from the project root with Node.js 20 or newer. The first command exits with code 1 because the default budget allows zero changes.</p>
+    <figure><figcaption>Four regions · 20,838 changed pixels</figcaption><pre><code>node cli.cjs examples/ferry-before.png examples/ferry-after.png --json</code></pre></figure>
     <p>Exclude the status, the cloud and the departure time. The three boxes cover 28,477 pixels, leaving 291,523 to compare. The remaining 246 meet the limit exactly. Set the limit to 245 and the check fails.</p>
-    <figure><figcaption>Only the pier · exit code 0</figcaption><pre><code>node cli.cjs before.png after.png --ignore 190,306,172,62 --ignore 601,71,158,75 --ignore 198,164,67,89 --max-changed 246 --json</code></pre></figure>
+    <figure><figcaption>Only the pier · exit code 0</figcaption><pre><code>node cli.cjs examples/ferry-before.png examples/ferry-after.png --ignore 190,306,172,62 --ignore 601,71,158,75 --ignore 198,164,67,89 --max-changed 246 --json</code></pre></figure>
     <p>A pixel budget sets how much change a test will accept. For a passenger, the last digit matters more than the entire cloud. In a regression test, keep the pier inside the comparison and check its value too.</p>
     <p>Now take the fourth region from the <strong>first</strong> report. Save a close-up to a new file named <code>pier.gif</code>. Can you see the edge of the status badge on the right? Check both frames before sharing. For exact counts, use the original PNGs because a GIF can change the colors.</p>
     <p>Try decoding the full GIF and comparing the frames again. The count drops from 20,838 to 20,785. The 256-color palette has merged 53 tiny differences.</p>
     <div class="actions"><a href="../../data/ferry-changes/ferry.gif" download>ferry.gif · 41 KiB <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a></div>
-    <figure><figcaption>Region 4 · 1.2 seconds per frame</figcaption><pre><code>node cli.cjs before.png after.png --gif pier.gif --gif-region 4 --gif-delay 1200 --max-changed 20838</code></pre></figure>
+    <figure><figcaption>Region 4 · 1.2 seconds per frame</figcaption><pre><code>node cli.cjs examples/ferry-before.png examples/ferry-after.png --gif pier.gif --gif-region 4 --gif-delay 1200 --max-changed 20838</code></pre></figure>
   </details>
   <a class="related" href="../ignore-moving-pixels/index.html"><small>Frame Delta</small><span>Which 441 pixels can we ignore?</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
   <div class="end"><a href="https://github.com/technology1521/frame-delta">Frame Delta source <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="../../index.html#tools">Browse all tools <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>

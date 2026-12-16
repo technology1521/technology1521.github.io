@@ -174,6 +174,7 @@ test('the ferry board uses the same PNG inputs and GIF as the published Frame De
     assert(urls.has(home+prefix+'notes/ferry-changes/'))
     const html=page(prefix+'notes/ferry-changes/index.html')
     assert.equal((html.match(/data-area="/g)||[]).length,4)
+    assert(html.includes(home+'frame-delta/#ferry'+(prefix?'-zh':'')+'"'))
     assert(html.includes('data-src="') && html.includes('ferry.gif'))
     assert(!/<img [^>]*src="[^"]*\.gif"/.test(html))
     const order=page(prefix+'notes/csv-order-lines/index.html')

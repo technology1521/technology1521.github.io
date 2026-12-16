@@ -52,23 +52,23 @@ export function ferryPage({lang,link,index,open,save,next,tool}) {
     <p>${t("Each box gives <code>x,y,width,height</code> from the top left of the original image. The pier digit fits inside 18 × 24 pixels. Only 246 of those 432 pixels changed, about <strong>0.077%</strong> of the entire board.","坐标从原图左上角起算，依次为 <code>x,y,宽,高</code>。码头末位数字的框是 18 × 24 像素。框内 432 个像素里只有 246 个发生变化，约占全图的 <strong>0.077%</strong>。")}</p>
   </details>
   <h2>${t("Can you isolate the smallest change?","能只留下最小的那处变化吗？")}</h2>
-  <p>${t("Download both PNGs. In Frame Delta, load <code>before.png</code> as A and <code>after.png</code> as B. Leave the threshold at zero. Select each of the four regions to zoom in. Which three could you ignore to leave just 246 changed pixels?","下载两张 PNG，在 Frame Delta 里把 <code>before.png</code> 选作 A 图，<code>after.png</code> 选作 B 图。阈值保持为零，逐个点选四处差异放大查看。忽略哪三个区域，就能只剩 246 个变化像素？")}</p>
+  <p>${t("Open the two original images in Frame Delta. The counter should show 20,838 changed pixels across four regions. Select a region to zoom in. Which three could you ignore to leave just 246 changed pixels?","点下面的按钮，Frame Delta 会直接载入这两张原图。你会看到四处差异，共 20,838 个变化像素。点选区域可以放大。忽略其中哪三处，就能只剩 246 个变化像素？")}</p>
   <div class="actions">
-    ${open(tool)}
+    ${open({...tool,anchor:lang=>lang==='zh'?'#ferry-zh':'#ferry',action:['Compare the ferry tickets','直接对比这两张船票']})}
     <a href="${base}before.png" download>before.png ${save}</a>
     <a href="${base}after.png" download>after.png ${save}</a>
   </div>
   <details class="key" id="ferry-cli">
     <summary>${t("Compare the PNGs and export a close-up GIF with Node.js","用 Node.js 复核结果，导出局部动图")}</summary>
-    <p>${t("Extract the <a href=\"https://github.com/technology1521/frame-delta/archive/refs/tags/v1.2.0.zip\">Frame Delta source ZIP</a> and put both PNGs beside <code>cli.cjs</code>. Run these commands separately in that folder with Node.js 20 or newer. The first command exits with code 1 because the default budget allows zero changes.","解压 <a href=\"https://github.com/technology1521/frame-delta/archive/refs/tags/v1.2.0.zip\">Frame Delta 源码包</a>，将两张 PNG 放到 <code>cli.cjs</code> 旁边。在该目录用 Node.js 20 或更高版本分别运行以下命令。默认允许的变化像素数为零，第一次比对超出限额，退出码为 1。")}</p>
-    <figure><figcaption>${t("Four regions · 20,838 changed pixels","四处差异 · 20,838 个变化像素")}</figcaption><pre><code>node cli.cjs before.png after.png --json</code></pre></figure>
+    <p>${t("Extract the <a href=\"https://github.com/technology1521/frame-delta/archive/refs/tags/v1.2.0.zip\">Frame Delta source ZIP</a>. Both images are in <code>examples/</code>. Run these commands separately from the project root with Node.js 20 or newer. The first command exits with code 1 because the default budget allows zero changes.","解压 <a href=\"https://github.com/technology1521/frame-delta/archive/refs/tags/v1.2.0.zip\">Frame Delta 源码包</a>，两张原图就在 <code>examples/</code> 里。在项目根目录用 Node.js 20 或更高版本分别运行以下命令。默认允许的变化像素数为零，第一次比对超出限额，退出码为 1。")}</p>
+    <figure><figcaption>${t("Four regions · 20,838 changed pixels","四处差异 · 20,838 个变化像素")}</figcaption><pre><code>node cli.cjs examples/ferry-before.png examples/ferry-after.png --json</code></pre></figure>
     <p>${t("Exclude the status, the cloud and the departure time. The three boxes cover 28,477 pixels, leaving 291,523 to compare. The remaining 246 meet the limit exactly. Set the limit to 245 and the check fails.","忽略班次状态、云层和开船时间。三个框盖住 28,477 个像素，还需比对 291,523 个。剩下的 246 个变化像素刚好达到限额。把限额改成 245，检查就会失败。")}</p>
-    <figure><figcaption>${t("Only the pier · exit code","只剩码头编号 · 退出码")} 0</figcaption><pre><code>node cli.cjs before.png after.png --ignore 190,306,172,62 --ignore 601,71,158,75 --ignore 198,164,67,89 --max-changed 246 --json</code></pre></figure>
+    <figure><figcaption>${t("Only the pier · exit code","只剩码头编号 · 退出码")} 0</figcaption><pre><code>node cli.cjs examples/ferry-before.png examples/ferry-after.png --ignore 190,306,172,62 --ignore 601,71,158,75 --ignore 198,164,67,89 --max-changed 246 --json</code></pre></figure>
     <p>${t("A pixel budget sets how much change a test will accept. For a passenger, the last digit matters more than the entire cloud. In a regression test, keep the pier inside the comparison and check its value too.","像素限额决定测试能接受多大变化。对赶船的人来说，码头编号的最后一位比整片云更重要。实际做回归测试时，记得保留码头区域，并单独核对编号。")}</p>
     <p>${t("Now take the fourth region from the <strong>first</strong> report. Save a close-up to a new file named <code>pier.gif</code>. Can you see the edge of the status badge on the right? Check both frames before sharing. For exact counts, use the original PNGs because a GIF can change the colors.","再从<strong>第一次</strong>报告里取第 4 个区域，导出到新文件 <code>pier.gif</code>。你看到右边露出的班次状态标签了吗？分享前记得检查两帧各自带出了哪些内容。GIF 可能改变颜色，精确比对请用原始 PNG。")}</p>
     <p>${t('Try decoding the full GIF and comparing the frames again. The count drops from 20,838 to 20,785. The 256-color palette has merged 53 tiny differences.', '把完整动图解码为两帧再做一次比较，变化像素数从 20,838 降到 20,785。每帧最多 256 色，53 个细微变化在调色时消失了。')}</p>
     <div class="actions"><a href="${base}ferry.gif" download>ferry.gif · 41 KiB ${save}</a></div>
-    <figure><figcaption>${t("Region 4 · 1.2 seconds per frame","第 4 处 · 每帧 1.2 秒")}</figcaption><pre><code>node cli.cjs before.png after.png --gif pier.gif --gif-region 4 --gif-delay 1200 --max-changed 20838</code></pre></figure>
+    <figure><figcaption>${t("Region 4 · 1.2 seconds per frame","第 4 处 · 每帧 1.2 秒")}</figcaption><pre><code>node cli.cjs examples/ferry-before.png examples/ferry-after.png --gif pier.gif --gif-region 4 --gif-delay 1200 --max-changed 20838</code></pre></figure>
   </details>
   <a class="related" href="${index(lang,tool)}"><small>Frame Delta</small><span>${t("Which 441 pixels can we ignore?","截图里哪 441 个像素可以忽略？")}</span>${next}</a>
   <div class="end"><a href="https://github.com/technology1521/frame-delta">${t('Frame Delta source','Frame Delta 源码')} ${next}</a><a href="${index(lang)}#tools">${t('Browse all tools','浏览全部工具')} ${next}</a></div>
