@@ -373,6 +373,34 @@ test('token receipts use three pricing models and keep the offline examples reac
     assert(html.includes('captions/token-receipt.'+lang+'.vtt'))
   }
 })
+test('the actual cat download has three marked beads and a five-bead shortage in B only',()=>{
+  const tool=tools.find(t=>t.id==='bead-ledger')
+  const data=JSON.parse(page('data/bead-ledger/five-orange-short.json'))
+  assert.equal(data.format,'bead-ledger/1')
+  assert.equal(data.cols*data.rows,data.cells.length)
+  assert.equal(data.cells.length,841)
+  const need=data.palette.map((color,id)=>data.cells.filter(cell=>cell===id).length)
+  const sum=arr=>arr.reduce((a,b)=>a+b,0)
+  assert.deepEqual(need.slice(0,2),[188,154])
+  assert.equal(sum(need.slice(2)),268)
+  assert.equal(sum(need),610)
+  assert.equal(sum(data.stock),625)
+  assert.deepEqual(data.stock.map((n,i)=>n-need[i]),[20,-5,0,0,0,0,0,0,0])
+  const firstRow=data.cells.slice(0,data.cols).flatMap((n,i)=>n===-1?[]:[i])
+  assert.deepEqual(data.done,firstRow.slice(0,3))
+  assert(firstRow.length>=4)
+  for(const lang of ['en','zh']){
+    const prefix=lang==='zh'?'zh/':''
+    const html=page(prefix+'notes/'+tool.note+'/index.html')
+    for(const k of ['cat','coast','cherry'])assert(html.includes(demo(tool,lang)+'&amp;sample='+k))
+    for(const f of ['cat-'+lang,'lighthouse-zh'])assert(html.includes(home+'bead-ledger/'+f+'.pdf'))
+    assert(html.includes('download="five-orange-short.json"'))
+    for(const fact of ['625','610','154 − 149 = 5','807','4 / 610'])assert(html.includes(fact))
+    const vtt=page('captions/bead-ledger.'+lang+'.vtt')
+    for(const scene of tool.scenes)assert(vtt.includes(scene[lang==='zh'?2:1]))
+    assert(html.includes('share/bead-ledger'+(lang==='zh'?'-zh':'')+'.png'))
+  }
+})
 test('the five Mondays guide opens the original, wider hours and the proposed meeting',()=>{
   const meeting=tools.find(t=>t.id==='meeting-drift')
   for(const lang of ['en','zh']){
@@ -393,7 +421,7 @@ test('the five Mondays guide opens the original, wider hours and the proposed me
 })
 test('captions cover each walkthrough continuously in both languages',()=>{
   const ms=s=>s.split(':').reduce((total,n)=>total*60+Number(n),0)
-  for(const lab of [...labs,short,fieldFilm,yearFilm,tools.find(t=>t.id==='meeting-drift')])for(const lang of ['en','zh']){
+  for(const lab of [...labs,short,fieldFilm,yearFilm,...tools.filter(t=>['meeting-drift','bead-ledger'].includes(t.id))])for(const lang of ['en','zh']){
     const blocks=page('captions/'+(lab.clip||lab.id)+'.'+lang+'.vtt').trim().split('\n\n')
     assert.equal(blocks.shift(),'WEBVTT')
     let time=0

@@ -46,6 +46,30 @@ export function note(tool, lang) {
   const block=(label,value)=>`<figure><figcaption><b>${label}</b><button hidden data-copy>${t('Copy','复制')}</button></figcaption><pre tabindex="0"><code>${escape(value)}</code></pre></figure>`
   const tryLink=(anchor,label)=>`<a href="${escape(home+tool.id+'/#'+anchor+'&lang='+lang)}">${label} ↗</a>`
   switch (tool.note) {
+    case 'five-orange-short': {
+      const base=home+'bead-ledger/'
+      const sample=(id,label)=>`<a href="${base}?lang=${lang}&amp;sample=${id}">${label} ↗</a>`
+      const folder=zh?'../../../':'../../'
+      const save=`<a download="five-orange-short.json" href="${folder}data/bead-ledger/five-orange-short.json">${t('Download the saved pattern','下载橘猫存档')} · JSON</a>`
+      const pdf=(name,label)=>`<a href="${base}${name}.pdf">${label} · PDF ↗</a>`
+      return [
+        h(t('Count by color','先按颜色分一分')),
+        p(t(save+'. In '+sample('cat','Bead Ledger')+', choose <b>Open project</b> and select <code>five-orange-short.json</code>. Choose <b>Check stock</b> to see the quantities you had before starting.',save+'。在'+sample('cat','拼豆工作台')+'里点「打开存档」，选中 <code>five-orange-short.json</code>。点「核对库存」，查看开工前每种颜色各有多少颗。')),
+        table([t('Color','色号'),t('Need','用量'),t('On hand','开工库存'),t('Buy','补货')],[
+          ['A','188','208','0'],
+          [t('B · Orange','B · 橘色'),'154','149','<b>5</b>'],
+          [t('C to I','C 至 I'),'268','268','0'],
+          [t('Total','合计'),'610','625','<b>5</b>']
+        ]),
+        p(t('Tap <b>B</b> in the list. The highlighted patches all use orange. The 20 spare A beads cannot fill those spaces without changing the picture. You need <b>154 − 149 = 5</b> orange beads. Tap B again to see the whole cat.','在清单里点一下 <b>B</b>，亮起来的格子都需要橘色。把富余的 20 颗 A 填进去会改变图案。要保留原图，需要再补 <b>154 − 149 = 5</b> 颗橘色。再点一下 B 看全图。')),
+        h(t('Buy five, then mark one','补齐 5 颗，再拼 1 颗')),
+        p(t('Change B from 149 to 154. All nine colors now have enough. Choose <b>Done</b>, then <b>Mark</b>. The first three beads on the top row are already marked. Tap the next occupied square on the same row. Progress goes from <b>3 / 610</b> to <b>4 / 610</b>.','把 B 的开工库存从 149 改成 154，9 种颜色就都够了。点「完成」，再选「标记」。第一行最左边的 3 颗已经标好，点同一行接下来的第一颗豆子。进度从 <b>3 / 610</b> 变成 <b>4 / 610</b>。')),
+        p(t('The stock check compares the full design with your starting supply. Marking beads only changes how much work remains. Use <b>Save project</b> to keep the new quantities and marks.','备料时用整张图的用量和开工时的库存比较。标记已拼的格子只改变剩余工作量。点「保存进度」，把新库存和标记一起存下来。')),
+        h(t('Print one board or two','一块板和两块板怎么打')),
+        p(t('The '+pdf('cat-en','tabby chart')+' fits on one 29 × 29 board. Use the letters to tell similar colors apart. Count squares on your board, as print scaling can change the spacing.','这份'+pdf('cat-zh','眨眼橘猫图纸')+'只用一块 29 × 29 的拼板。颜色相近时按字母区分。打印时纸面间距可能会变，请对着底板数格子。')),
+        p(t('Open the '+sample('coast','sunset beacon')+' and choose 29 × 29 boards. Its 58 columns split into A1 and B1. Each board uses 807 beads. The '+pdf('lighthouse-zh','Chinese printout')+' has an overview and one page per board. For a smaller project, try the '+sample('cherry','202-bead cherries')+'.','打开'+sample('coast','落日灯塔')+'，选择 29 × 29 拼板。58 列正好分成 A1 和 B1，每块各用 807 颗。'+pdf('lighthouse-zh','灯塔图纸')+'有一页总览和两页分板图。想先拼个小图案，也可以试试只用 202 颗的'+sample('cherry','双生樱桃')+'。'))
+      ].join('')
+    }
     case 'five-mondays': {
       const loadPlan=(start,open,close,label)=>{
         const query=new URLSearchParams({

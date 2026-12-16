@@ -1,6 +1,23 @@
 // All examples use fictional data, either built into the tool or supplied in the guide.
 export const tools = [
   {
+    id:'bead-ledger', name:'Bead Ledger', category:'visual', medium:'PHOTO → FUSE BEADS / A4',
+    coverAlt:['A winking tabby made from 610 beads in nine colors on a 29 × 29 board.','一只眨眼橘猫，29 × 29 的拼板上用了 9 种颜色、610 颗拼豆。'],
+    description:['Turn a picture into a fuse bead pattern. Check your colors, mark your progress and print a chart for each board.','把照片做成拼豆图纸，按颜色核对库存，标记进度，按拼板打印。'],
+    title:['Why are 625 beads too few for a 610-bead cat?','手里有 625 颗，为什么拼不完 610 颗的橘猫？'],
+    intro:['The first three beads are in place. One color has twenty to spare. Open the saved pattern to find the five beads still missing.','第一排已经拼了 3 颗。明明有一种颜色还富余 20 颗，清单却提醒要补 5 颗。打开这份存档找找缺的是哪种颜色。'],
+    note:'five-orange-short',
+    duration:12,
+    scenes:[
+      [0,'625 on hand. The cat needs 610.','手头有 625 颗，橘猫需要 610 颗。'],
+      [2,'Color A has 20 to spare.','A 色多出 20 颗。'],
+      [4,'Orange B needs 154 beads.','橘色 B 需要 154 颗。'],
+      [6,'Only 149 on hand. Five short.','手头只有 149 颗，还差 5 颗。'],
+      [8,'Add five orange beads.','补上 5 颗橘色拼豆。'],
+      [10,'All nine colors are ready.','9 种颜色都已备齐。']
+    ]
+  },
+  {
     id:'meeting-drift', name:'Meeting Drift', category:'time', medium:'TIME ZONES → ICS / PNG',
     coverAlt:['New York stays at 09:00 while London shifts from 14:00 to 13:00 and back on March 8, 15 and 29, 2027.','2027 年 3 月 8、15、29 日，纽约固定为 09:00，伦敦依次为 14:00、13:00、14:00。'],
     description:['See when a weekly meeting moves in another city. Find shared hours and save a calendar.','对照每周开会时间的变化，找出各地都合适的时段，保存日历或图片。'],
