@@ -109,6 +109,23 @@ export const tools = [
       [6.25,'Check “Hide all file and folder names”.','勾选「隐藏所有文件名与目录名」。'],
       [8.75,'Save the SVG with numbered labels.','保存 SVG，名称换成了编号。']
     ]
+  },
+  {
+    id:'inkveil', name:'Inkveil', category:'visual', medium:'SCREENSHOT → PNG',
+    description:['Mark a bug with numbered arrows and check every redacted pixel in the exported PNG.','用编号和箭头标出报错，导出 PNG 前逐个核验已遮挡的像素。'],
+    title:['How can you check a redaction before sharing a screenshot?','发报错截图前，怎样确认邮箱已经遮住？'],
+    intro:['A fictional build fails with a 413 error. Keep the upload size and limit visible while covering the email and preview URL.','这张虚构的构建截图里有一个 413 报错。保留上传大小和限制，遮住邮箱和预览地址，试着做一张可以放进 Issue 的配图。'],
+    coverAlt:['A marker crosses out two private fields. A numbered arrow points to error 413.','记号笔遮住两个信息栏，编号箭头指向 413 报错。'],
+    anchor:lang=>'#'+lang,
+    note:'redact-a-screenshot',
+    duration:12,
+    scenes:[
+      [0,'The 29.8 MB upload exceeds the 25 MB limit.','示例中 29.8 MB 的上传文件超过了 25 MB 限制。'],
+      [2.25,'Move the first mask to reveal the fictional email.','拖开第一个遮挡块，查看虚构邮箱。'],
+      [4.25,'Press Undo to cover the email again.','点击「撤销」，重新遮住邮箱。'],
+      [6,'Review the PNG to check 24,938 masked pixels.','点击「检查 PNG」，核对 24,938 个遮挡像素。'],
+      [8.75,'Inspect the edges, then save the 1440 × 912 PNG.','检查边缘，再保存 1440 × 912 的 PNG。']
+    ]
   }
 ]
 export const home = 'https://technology1521.github.io/'

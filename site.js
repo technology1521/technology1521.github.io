@@ -163,6 +163,13 @@ for (const outline of document.querySelectorAll('.transcript')) {
   video.addEventListener('timeupdate',mark)
   video.addEventListener('seeked',mark)
 }
+// A file: link can open as text when the browser treats two local files as
+// different origins. The listing is the same UTF-8 script shipped in data/.
+if (location.protocol==='file:') {
+  const source=document.querySelector('.script-source pre code')
+  const file=document.querySelector('.data-files a[download="check_zip.py"]')
+  if(source&&file)file.href=URL.createObjectURL(new Blob([source.textContent],{type:'text/plain;charset=utf-8'}))
+}
 const filters=document.querySelector('.filters')
 if (filters) {
   const buttons=[...filters.querySelectorAll('[data-show]')]

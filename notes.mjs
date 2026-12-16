@@ -46,6 +46,20 @@ export function note(tool, lang) {
   const block=(label,value)=>`<figure><figcaption><b>${label}</b><button hidden data-copy>${t('Copy','复制')}</button></figcaption><pre tabindex="0"><code>${escape(value)}</code></pre></figure>`
   const tryLink=(anchor,label)=>`<a href="${escape(home+tool.id+'/#'+anchor+'&lang='+lang)}">${label} ↗</a>`
   switch (tool.note) {
+    case 'redact-a-screenshot':
+      return [
+        h(t('Keep the evidence in view','留下复现问题的线索')),
+        p(t('Open the sample. The first arrow points to <b>Run again</b>. The second marks <b>413 Content Too Large</b>. You can see that the 29.8 MB archive is 4.8 MB over the limit without seeing who ran the build.', '打开示例。编号 1 指向 <b>Run again</b>，编号 2 指向 <b>413 Content Too Large</b>。仅凭 29.8 MB 和 25 MB 这两个数字就能算出超了 4.8 MB，排查时用不到提交人的邮箱。')),
+        h(t('Try moving the mask','试着拖动遮挡块')),
+        p(t('With <b>Move</b> selected, drag the first mask down. The fictional email reappears. Choose <b>Undo</b> to cover it. The editor keeps the original in memory so you can adjust the marks. Share the finished PNG and keep the editing session private.', '选择「移动」，向下拖动第一个黑块，虚构邮箱又会出现。点击「撤销」重新遮住它。编辑器在内存中保留原图，方便调整标注。分享时请附上最终的 PNG，录屏可能暴露被遮住的内容。')),
+        h(t('Check the actual file','核对成图')),
+        p(t('Select <b>Review PNG</b>. Inkveil draws opaque masks last, creates a flat PNG and opens that file again. It checks each selected pixel for the same solid color at full opacity. Overlapping pixels count once.', '点击「检查 PNG」。Inkveil 在最上层画实心遮挡块，合成一张 PNG，再重新打开这个文件，检查遮挡区域的每个像素是否都是完全不透明的同一种颜色。两块重叠时，相交部分只算一次。')),
+        table([t('Mask','遮挡区域'),t('Size','尺寸'),t('Pixels','像素数')],[
+          [t('Email','邮箱'),'300 × 37','11,100'],
+          [t('Preview URL','预览网址'),'374 × 37','13,838'],
+          [t('Total','合计'),t('No overlap','互不重叠'),'24,938']]),
+        p(t('Zoom to <b>100%</b>. Inspect all four edges, the address bar, browser tabs and avatars. The count only covers the rectangles you drew. When you are satisfied, download <code>inkveil.png</code>.', '切到 <b>100%</b>，仔细查看遮挡块四周、地址栏、浏览器标签和头像。核验只覆盖选中的矩形，漏选的文字仍然可见。确认后下载 <code>inkveil.png</code>。'))
+      ].join('')
     case 'repo-size-map':
       return [
         h(t('Follow the largest block','沿着最大的色块点进去')),

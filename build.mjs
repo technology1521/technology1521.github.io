@@ -4,6 +4,7 @@ import { dirname, join, posix } from 'node:path'
 import { tools, home, profile, demo, source, download } from './catalogue.mjs'
 import { labs, guides, subtitles } from './labs.mjs'
 import { short, filmTrack, screening } from './short.mjs'
+import { report, study } from './report.mjs'
 import { note, escape as e } from './notes.mjs'
 const root=dirname(fileURLToPath(import.meta.url))
 const check=process.argv.includes('--check')
@@ -34,8 +35,8 @@ function page(lang, current) {
   const index=(lng,tool)=>link(pathFor(lng,tool)+'index.html')
   const title=current?current.title[i]+' · '+current.name:t('Offline tools for local files','离线工具箱')+' · technology1521'
   const summary=current?current.intro[i]:t(
-    tools.length+' offline tools for folder sizes, Git diff images, podcast chapters, CSV and screenshot comparison, AI evaluation, JSON types, SSE logs, Git art, palettes and subtitles.',
-    tools.length+' 款开源离线工具。找出最占空间的目录、用 Git 改动做配图、标记播客章节、对比 CSV 和截图、盲评 AI 回复、从 JSON 推导类型、回放流式日志、制作 Git 唱片封面、从照片取色和校正字幕。')
+    tools.length+' offline tools for screenshot redaction and comparison, folder sizes, Git diff images, podcast chapters, CSV, AI evaluation, JSON types, SSE logs, Git art, palettes and subtitles.',
+    tools.length+' 款开源离线工具。遮挡截图隐私、查找大文件夹、用 Git 改动做配图、标记播客章节、对比 CSV 和截图、盲评 AI 回复、从 JSON 推导类型、回放流式日志、制作 Git 唱片封面、从照片取色和校正字幕。')
   const alt=t('zh','en')
   const langName=t('zh-CN','en')
   const categories={all:t('All tools','全部工具'),visual:t('Creative','创作'),developer:t('Developer','开发'),data:t('Data','数据')}
@@ -57,6 +58,7 @@ function page(lang, current) {
     <summary>${t('Find a task','按用途查找')} ${next}</summary>
     <div>${guides.map((guide,n)=>`<a href="${notesLink(guide)}"><small>${serial(n)} &nbsp; ${guide.name}</small>${guide.title[i]}</a>`).join('')}</div>
   </details>`
+  const fieldNote=`<a class="related research" href="${notesLink(report)}"><small>${t('Measurements · 3 releases','实测笔记 · 3 个版本')}</small><span>${report.title[i]}</span>${next}</a>`
   const start=`<section class="headline">
     <div><h1>${t('Offline tools','离线工具箱')}<span class="dot">.</span></h1>
       <a class="watch" href="${index(lang,short)}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M10 7v10l7-5Z" fill="white"/></svg>${t('Watch three examples in 27 seconds','27 秒看三个例子')}</a>
@@ -72,12 +74,14 @@ function page(lang, current) {
   ${tasks}
   <div id="tools" class="filters" hidden><div role="group" aria-label="${t('Filter tools','筛选工具')}">${Object.entries(categories).map(([id,caption])=>`<button data-show="${id}" aria-pressed="${id==='all'}">${caption}</button>`).join('')}</div><output aria-live="polite"></output></div>
   <section class="tools" aria-label="${t('Tools','工具')}">${tools.map(tile).join('\n')}</section>
+  ${fieldNote}
   <section id="guides" class="guides">
     <h2>${t('Worked examples','动手复现')}<span class="dot">.</span></h2>
     <ol>${guides.map(entry).join('\n')}</ol>
   </section>
   <aside><small>${t('More projects','更多项目')}</small><a href="${profile}/esp32-first-fault/blob/main/CASE.md">ESP32 First Fault &nbsp; · &nbsp; ${t('Read a Wi-Fi disconnect log','读懂一次 Wi-Fi 断开日志')} ${arrow}</a></aside>`
   const nextGuide=tool=>{
+    if(tool.id==='repo-loom' || tool.id==='frame-delta')return fieldNote
     const other=tool.base || labs.find(g=>g.base===tool)
     return other ? `<a class="related" href="${notesLink(other)}"><small>${t('Also in','更多案例')} · ${tool.name}</small><span>${other.title[i]}</span>${next}</a>` : ''
   }
@@ -151,7 +155,7 @@ function page(lang, current) {
     <a href="${profile}">GitHub ${arrow}</a>
   </nav>
 </header>
-<main id="main">${current===short?screening({lang,index,film:clip(short),arrow,next}):current?article(current):start}</main>
+<main id="main">${current===report?study({lang,index,link,tool:tools.find(t=>t.id==='repo-loom'),next,save}):current===short?screening({lang,index,film:clip(short),arrow,next}):current?article(current):start}</main>
 <footer><span>© technology1521</span><a href="${profile}/technology1521.github.io">${t('Site source','站点源码')} ${arrow}</a></footer>
 </body>
 </html>
@@ -160,7 +164,7 @@ function page(lang, current) {
 for (const lang of langs) {
   for (const lab of labs) emit('captions/'+lab.clip+'.'+lang+'.vtt',subtitles(lab,lang))
   emit('captions/'+short.id+'.'+lang+'.vtt',filmTrack(lang))
-  for (const tool of [null,short,...guides]) {
+  for (const tool of [null,short,report,...guides]) {
     const path=pathFor(lang,tool)
     pages.push(home+path)
     emit(path+'index.html',page(lang,tool))

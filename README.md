@@ -2,9 +2,11 @@
 
 [English](https://technology1521.github.io/) · [简体中文](https://technology1521.github.io/zh/) · [MIT license](LICENSE)
 
-Try 11 open-source browser tools with 14 worked examples in English and Chinese. Each guide uses fictional data you can inspect. The catalogue has no external dependencies, analytics or service worker.
+Try 12 open-source browser tools with 15 worked examples in English and Chinese. Each guide uses fictional data you can inspect. The catalogue has no external dependencies, analytics or service worker.
 
 [Watch three examples in 27 seconds](https://technology1521.github.io/watch/) · A missing zero on a clock, an 820 ms pause in an AI response and a three-second podcast chapter. Jump from any scene to the working example.
+
+[Why is the source ZIP 5.4 times the size of the HTML?](https://technology1521.github.io/notes/source-zip-vs-html/) · [中文实测](https://technology1521.github.io/zh/notes/source-zip-vs-html/) · Compare three tagged releases, inspect the 78 files and repeat the ZIP measurement with Python.
 
 [Download the offline collection](https://github.com/technology1521/technology1521.github.io/releases/latest/download/offline-tools.zip) · [Release notes and checksums](https://github.com/technology1521/technology1521.github.io/releases/latest)
 
@@ -22,6 +24,7 @@ Extract `offline-tools.zip` and open `index.html`. Each tool also runs as a stan
 | [Prompt Race](https://technology1521.github.io/prompt-race/) | [Two runs with the same score](https://technology1521.github.io/notes/same-score/) |
 | [Shape Merge](https://technology1521.github.io/shape-merge/) | [Optional fields and explicit nulls](https://technology1521.github.io/notes/optional-or-null/) |
 | [Frame Delta](https://technology1521.github.io/frame-delta/) | [Ignore a changing status light](https://technology1521.github.io/notes/ignore-moving-pixels/) |
+| [Inkveil](https://technology1521.github.io/inkveil/) | [Check the hidden pixels before sharing a screenshot](https://technology1521.github.io/notes/redact-a-screenshot/) |
 | [Patch Reel](https://technology1521.github.io/patch-reel/#en) | [Turn one Git change into a README image](https://technology1521.github.io/notes/git-diff-card/) |
 | [Cuefold](https://technology1521.github.io/cuefold/#en) | [Mark a three-second podcast chapter](https://technology1521.github.io/notes/podcast-chapters/) |
 | [Repo Loom](https://technology1521.github.io/repo-loom/#en) | [Why 76.3% of one folder is 28.1% of the project](https://technology1521.github.io/notes/repo-size-map/) |
@@ -56,7 +59,7 @@ The generator writes both languages, canonical links, alternate links and the si
 
 [27 秒看三个例子](https://technology1521.github.io/zh/watch/)。给时钟补个零，找出 AI 回复里 820 毫秒的停顿，给播客标一章。点片段旁的「看操作结果」就能直接看到这一步的画面。
 
-作品集包含 11 款工具、14 篇中文案例。用 [Repo Loom](https://technology1521.github.io/repo-loom/#zh) 看看[同一批文件怎么既占 76.3% 又占 28.1%](https://technology1521.github.io/zh/notes/repo-size-map/)，用 [Patch Reel](https://technology1521.github.io/patch-reel/#zh) [把一段 Git 改动做成配图](https://technology1521.github.io/zh/notes/git-diff-card/)，或用 [Cuefold](https://technology1521.github.io/cuefold/#zh) [给播客加一章](https://technology1521.github.io/zh/notes/podcast-chapters/)。
+作品集包含 12 款工具、15 篇中文案例和一篇[源码包占用实测](https://technology1521.github.io/zh/notes/source-zip-vs-html/)。用 [Inkveil](https://technology1521.github.io/inkveil/#zh) [核对截图遮挡区域](https://technology1521.github.io/zh/notes/redact-a-screenshot/)，用 [Repo Loom](https://technology1521.github.io/repo-loom/#zh) 看看[同一批文件怎么既占 76.3% 又占 28.1%](https://technology1521.github.io/zh/notes/repo-size-map/)，或用 [Cuefold](https://technology1521.github.io/cuefold/#zh) [给播客加一章](https://technology1521.github.io/zh/notes/podcast-chapters/)。
 
 暂停任意演示，点「复制当前时间链接」，就能把这一步发给别人。例如，[在第 8.45 秒查看章节结果](https://technology1521.github.io/zh/notes/podcast-chapters/#t=8.45)。打开链接时画面保持暂停，切换语言也会回到这个位置。
 

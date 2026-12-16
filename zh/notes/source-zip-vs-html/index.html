@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>同一个工具，源码 ZIP 为什么比离线 HTML 大这么多？ · technology1521</title>
+<meta name="description" content="我实测了三个开源工具。Frame Delta 的源码 ZIP 有 301,499 字节，是离线 HTML 的 5.4 倍。四张 PNG 占了压缩包的 84.6%，去掉它们，断网仍能打开示例。">
+<link rel="canonical" href="https://technology1521.github.io/zh/notes/source-zip-vs-html/">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/source-zip-vs-html/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/source-zip-vs-html/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/source-zip-vs-html/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="同一个工具，源码 ZIP 为什么比离线 HTML 大这么多？ · technology1521">
+<meta property="og:description" content="我实测了三个开源工具。Frame Delta 的源码 ZIP 有 301,499 字节，是离线 HTML 的 5.4 倍。四张 PNG 占了压缩包的 84.6%，去掉它们，断网仍能打开示例。">
+<meta property="og:url" content="https://technology1521.github.io/zh/notes/source-zip-vs-html/">
+<meta property="og:image" content="https://technology1521.github.io/share/source-zip-vs-html.png">
+<meta property="og:image:alt" content="Frame Delta 的 301,499 字节源码包中，四张 PNG 占了 254,931 字节。">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../site.css">
+<script src="../../../site.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">跳到正文</a>
+<header>
+  <a class="brand" href="../../index.html"><img src="../../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="主导航">
+    <a class="wide" href="../../index.html#guides">案例</a>
+    <a class="translation" href="../../../notes/source-zip-vs-html/index.html" lang="en" hreflang="en">EN</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><article class="note study">
+    <div class="crumb"><a href="../../index.html">← 离线工具箱</a><span>实测笔记</span></div>
+    <h1>同一个工具，源码 ZIP 为什么比离线 HTML 大这么多？</h1>
+    <p class="intro">我实测了三个开源工具。Frame Delta 的源码 ZIP 有 301,499 字节，是离线 HTML 的 5.4 倍。四张 PNG 占了压缩包的 84.6%，去掉它们，断网仍能打开示例。</p>
+    <fieldset class="sizes">
+      <legend>下载大小，单位为字节</legend>
+      <input id="bytes" type="radio" name="scale" checked><label for="bytes">同一比例尺</label>
+      <input id="percent" type="radio" name="scale"><label for="percent">按各自 ZIP 折算</label>
+      <div class="legend">
+        <span>包内图片</span><span>其余部分</span><span>离线 HTML</span>
+      </div>
+      <div class="reading">
+      <div><strong>Frame Delta</strong> <span>v1.1.0</span><b>84.6% 图片</b></div>
+      <svg class="actual-size" width="100%" height="33" viewBox="0 0 1000 33" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0.000" y="0" width="935.144" height="13" fill="#c4c6bf"/><rect x="0.000" y="0" width="790.707" height="13" fill="#cf4721"/>
+      <rect x="0.000" y="20" width="174.561" height="13" fill="#116c63"/>
+    </svg><svg class="relative-size" width="100%" height="33" viewBox="0 0 1000 33" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0.000" y="0" width="1000.000" height="13" fill="#c4c6bf"/><rect x="0.000" y="0" width="845.545" height="13" fill="#cf4721"/>
+      <rect x="0.000" y="20" width="186.667" height="13" fill="#116c63"/>
+    </svg>
+      <div class="measurements"><span>ZIP 301,499</span><span>HTML 56,280</span><b>5.4×</b></div>
+    </div>
+<div class="reading">
+      <div><strong>Commit Vinyl</strong> <span>v1.3.0</span><b>86.5% 图片</b></div>
+      <svg class="actual-size" width="100%" height="33" viewBox="0 0 1000 33" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0.000" y="0" width="1000.000" height="13" fill="#c4c6bf"/><rect x="0.000" y="0" width="864.647" height="13" fill="#cf4721"/>
+      <rect x="0.000" y="20" width="188.804" height="13" fill="#116c63"/>
+    </svg><svg class="relative-size" width="100%" height="33" viewBox="0 0 1000 33" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0.000" y="0" width="1000.000" height="13" fill="#c4c6bf"/><rect x="0.000" y="0" width="864.647" height="13" fill="#cf4721"/>
+      <rect x="0.000" y="20" width="188.804" height="13" fill="#116c63"/>
+    </svg>
+      <div class="measurements"><span>ZIP 322,409</span><span>HTML 60,872</span><b>5.3×</b></div>
+    </div>
+<div class="reading">
+      <div><strong>Prompt Race</strong> <span>v1.3.0</span><b>59.8% 图片</b></div>
+      <svg class="actual-size" width="100%" height="33" viewBox="0 0 1000 33" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0.000" y="0" width="781.030" height="13" fill="#c4c6bf"/><rect x="0.000" y="0" width="467.323" height="13" fill="#cf4721"/>
+      <rect x="0.000" y="20" width="312.283" height="13" fill="#116c63"/>
+    </svg><svg class="relative-size" width="100%" height="33" viewBox="0 0 1000 33" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0.000" y="0" width="1000.000" height="13" fill="#c4c6bf"/><rect x="0.000" y="0" width="598.342" height="13" fill="#cf4721"/>
+      <rect x="0.000" y="20" width="399.836" height="13" fill="#116c63"/>
+    </svg>
+      <div class="measurements"><span>ZIP 251,811</span><span>HTML 100,683</span><b>2.5×</b></div>
+    </div>
+    </fieldset>
+    <p>上条是按版本标签下载的源码 ZIP，下条是可以直接使用的 HTML。切换到「按各自 ZIP 折算」，就能比较文档和示例图片在各个包中占了多少。</p>
+    <h2>空间花在哪儿了？</h2>
+    <p><strong>Frame Delta</strong> 的两张说明截图压缩后占 250,861 字节，两张测试图占 4,070 字节。加上其他文件的 42,246 字节和 ZIP 封装的 4,322 字节，正好是 301,499 字节。首次打开时，页面用 <a href="https://github.com/technology1521/frame-delta/blob/f025b965f8bb0244b9212c0e55c039f431d80793/sample.js">sample.js</a> 直接绘制示例。</p>
+    <p><strong>Commit Vinyl</strong> 的工作区文件是 Frame Delta 的 2.35 倍，源码 ZIP 却只大了 6.9%。六张 SVG 从 623,918 字节压到了 125,138 字节，一张 WebP 预览图从 154,744 字节压到 153,632 字节。想精简这个包，我会先处理那张比六张 SVG 加起来还大的预览图。</p>
+    <p><strong>Prompt Race</strong> 把四张说明图都放在 <code>docs/</code> 下。如果直接排除整个目录，工具也会消失。我只复制了 <code>docs/index.html</code> 到空目录，在 Chrome 和 Edge 断网打开，八组回答都能显示。</p>
+    <h2>核对一个版本</h2>
+    <p>展开项目可以查看具体提交、两种下载文件和首次打开的文件名。每张表最后三行相加就是源码 ZIP 的大小。</p>
+    <details class="archive">
+      <summary>Frame Delta · v1.1.0</summary>
+      <div class="sources"><a href="https://github.com/technology1521/frame-delta/tree/f025b965f8bb0244b9212c0e55c039f431d80793">f025b965f8</a>
+        <a href="https://github.com/technology1521/frame-delta/archive/refs/tags/v1.1.0.zip">源码 ZIP</a>
+        <a href="https://github.com/technology1521/frame-delta/releases/download/v1.1.0/frame-delta.html">离线 HTML</a>
+      </div>
+      <table>
+        <thead><tr><th scope="col">口径</th><th scope="col">文件数</th><th scope="col">字节</th></tr></thead>
+        <tbody><tr><th scope="row">Git 跟踪文件</th><td>24</td><td>375,959</td></tr><tr><th scope="row">首次打开</th><td>8</td><td>54,335</td></tr><tr><th scope="row">压缩包内的图片</th><td>4</td><td>254,931</td></tr><tr><th scope="row">压缩包内的其他文件</th><td>20</td><td>42,246</td></tr><tr><th scope="row">压缩包的封装开销</th><td>—</td><td>4,322</td></tr></tbody>
+      </table>
+      <p>首次打开 · <code>app.js</code> <code>delta.js</code> <code>index.html</code> <code>mark.svg</code> <code>sample.js</code> <code>style.css</code> <code>viewer.js</code> <code>words.js</code></p>
+    </details>
+<details class="archive">
+      <summary>Commit Vinyl · v1.3.0</summary>
+      <div class="sources"><a href="https://github.com/technology1521/commit-vinyl/tree/564466c0e8d9e29fefef920a76bde1ea049694d6">564466c0e8</a>
+        <a href="https://github.com/technology1521/commit-vinyl/archive/refs/tags/v1.3.0.zip">源码 ZIP</a>
+        <a href="https://github.com/technology1521/commit-vinyl/releases/download/v1.3.0/commit-vinyl.html">离线 HTML</a>
+      </div>
+      <table>
+        <thead><tr><th scope="col">口径</th><th scope="col">文件数</th><th scope="col">字节</th></tr></thead>
+        <tbody><tr><th scope="row">Git 跟踪文件</th><td>21</td><td>884,323</td></tr><tr><th scope="row">首次打开</th><td>5</td><td>58,971</td></tr><tr><th scope="row">压缩包内的图片</th><td>7</td><td>278,770</td></tr><tr><th scope="row">压缩包内的其他文件</th><td>14</td><td>40,205</td></tr><tr><th scope="row">压缩包的封装开销</th><td>—</td><td>3,434</td></tr></tbody>
+      </table>
+      <p>首次打开 · <code>index.html</code> <code>press.css</code> <code>press.js</code> <code>record.svg</code> <code>vinyl.js</code></p>
+    </details>
+<details class="archive">
+      <summary>Prompt Race · v1.3.0</summary>
+      <div class="sources"><a href="https://github.com/technology1521/prompt-race/tree/f979d07a163e95f129388187ce719c023d4adc38">f979d07a16</a>
+        <a href="https://github.com/technology1521/prompt-race/archive/refs/tags/v1.3.0.zip">源码 ZIP</a>
+        <a href="https://github.com/technology1521/prompt-race/releases/download/v1.3.0/prompt-race-demo.html">离线 HTML</a>
+      </div>
+      <table>
+        <thead><tr><th scope="col">口径</th><th scope="col">文件数</th><th scope="col">字节</th></tr></thead>
+        <tbody><tr><th scope="row">Git 跟踪文件</th><td>33</td><td>446,670</td></tr><tr><th scope="row">首次打开</th><td>1</td><td>99,497</td></tr><tr><th scope="row">压缩包内的图片</th><td>4</td><td>150,669</td></tr><tr><th scope="row">压缩包内的其他文件</th><td>29</td><td>94,702</td></tr><tr><th scope="row">压缩包的封装开销</th><td>—</td><td>6,440</td></tr></tbody>
+      </table>
+      <p>首次打开 · <code>docs/index.html</code></p>
+    </details>
+    <div class="actions data-files"><a download="results.csv" href="../../../data/source-zip-vs-html/results.csv">汇总 CSV <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a><a download="files.csv" href="../../../data/source-zip-vs-html/files.csv">78 个文件明细 CSV <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a><a download="check_zip.py" href="../../../data/source-zip-vs-html/check_zip.py">下载复核脚本 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a></div>
+    <details class="script-source"><summary>查看复核脚本源码</summary>
+      <figure><figcaption>check_zip.py<button data-copy hidden>复制脚本</button></figcaption><pre tabindex="0"><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Compare one or more original GitHub source ZIPs with the release HTML sizes.
+
+Download the Source code (zip) assets for technology1521/commit-vinyl v1.3.0,
+technology1521/frame-delta v1.1.0 or technology1521/prompt-race v1.3.0.
+You may rename the ZIPs. This script reads only the local files you specify.
+It uses the Python standard library and never opens or extracts ZIP members.
+
+Example (Python 3.7+)
+  python check_zip.py frame-delta-1.1.0.zip commit-vinyl-1.3.0.zip
+  python check_zip.py prompt-race-1.3.0.zip
+
+The image share counts compressed documentation and example images divided
+by the entire ZIP size, including ZIP headers. Icons used at first open are
+listed separately. Release HTML sizes are fixed measurements from results.csv.
+That table also reports tracked and first-open bytes. files.csv lists each
+tracked file, its purpose, its sizes before and after compression, and hashes.
+&quot;&quot;&quot;
+
+import argparse
+import hashlib
+import io
+from pathlib import Path
+import sys
+from zipfile import BadZipFile, ZipFile
+
+# Git commit -&gt; repository, tag, measured HTML bytes, app icon, original tag ZIP SHA-256.
+RELEASES = {
+    &quot;564466c0e8d9e29fefef920a76bde1ea049694d6&quot;: (
+        &quot;commit-vinyl&quot;, &quot;v1.3.0&quot;, 60872, &quot;record.svg&quot;,
+        &quot;74b4ae210f0ee64ae5f969a218f7dfd1e19fed6334642af42ac38bb250eda1a4&quot;),
+    &quot;f025b965f8bb0244b9212c0e55c039f431d80793&quot;: (
+        &quot;frame-delta&quot;, &quot;v1.1.0&quot;, 56280, &quot;mark.svg&quot;,
+        &quot;7f3511a6ffab80b84407dd5e72139e2b1d392c3233251e6fe93c408530e1d807&quot;),
+    &quot;f979d07a163e95f129388187ce719c023d4adc38&quot;: (
+        &quot;prompt-race&quot;, &quot;v1.3.0&quot;, 100683, None,
+        &quot;72c90936c9f9f43aec6ae810d0f51476af19f5648efa8b82cf5f57e01e0399ac&quot;),
+}
+
+
+def report(path):
+    if str(path).startswith((&quot;//&quot;, &quot;\\\\&quot;)) or not path.is_file():
+        raise ValueError(&quot;Pass a regular local ZIP file.&quot;)
+    # All three measured archives are smaller than 325,000 bytes.
+    with path.open(&quot;rb&quot;) as stream:
+        data = stream.read(1024 * 1024)
+    digest = hashlib.sha256(data).hexdigest()
+    if len(data) == 1024 * 1024 or not any(r[-1] == digest for r in RELEASES.values()):
+        raise ValueError(&quot;Unrecognized bytes. Use an original tag ZIP listed in --help. &quot;
+                         &quot;Repacked, regenerated and commit-based ZIPs can have different hashes.&quot;)
+
+    with ZipFile(io.BytesIO(data)) as archive:
+        commit = archive.comment.decode(&quot;ascii&quot;)
+        if commit not in RELEASES or RELEASES[commit][-1] != digest:
+            raise ValueError(&quot;The ZIP comment does not match the measured commit.&quot;)
+        repo, tag, html, icon, _ = RELEASES[commit]
+        print(f&quot;\n{repo} {tag}  {commit}&quot;)
+        print(f&quot;{'Original B':&gt;11} {'In ZIP B':&gt;10}  {'Use':&lt;12}  Path&quot;)
+        images = count = payload = 0
+        for item in archive.infolist():
+            payload += item.compress_size
+            name = item.filename.partition(&quot;/&quot;)[2]
+            if not name.lower().endswith((&quot;.png&quot;, &quot;.webp&quot;, &quot;.svg&quot;)):
+                continue
+            role = &quot;first open&quot; if name == icon else &quot;example&quot; if name.startswith(&quot;examples/&quot;) else &quot;docs&quot;
+            print(f&quot;{item.file_size:11d} {item.compress_size:10d}  {role:&lt;12}  {name}&quot;)
+            if name != icon:
+                images += item.compress_size
+                count += 1
+    print(f&quot;Docs and examples ({count} images)  {images} / {len(data)} B = {images / len(data):.1%}&quot;)
+    print(f&quot;Other entries  {payload - images} B    ZIP overhead  {len(data) - payload} B&quot;)
+    print(f&quot;ZIP / release HTML  {len(data)} / {html} B = {len(data) / html:.1f}x&quot;)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument(&quot;archives&quot;, type=Path, nargs=&quot;+&quot;, metavar=&quot;ZIP&quot;)
+    failed = False
+    for index, path in enumerate(parser.parse_args().archives, 1):
+        try:
+            report(path)
+        except (ValueError, BadZipFile, OSError) as exc:
+            message = exc.strerror if isinstance(exc, OSError) else str(exc)
+            print(f&quot;Input {index} failed. {message}&quot;, file=sys.stderr)
+            failed = True
+    return int(failed)
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main())
+</code></pre></figure>
+    </details>
+    <h2>自己量一次</h2>
+    <p>先把 <code>check_zip.py</code> 保存到空目录，再在这个目录里用 Git、Node.js、curl 和 Python 3.7 或更高版本跑下面几行。Windows PowerShell 中可用 <code>curl.exe</code> 下载。</p>
+    <figure><figcaption>Frame Delta v1.1.0<button data-copy hidden>复制命令</button></figcaption><pre><code>git clone --depth 1 --branch v1.0.0 https://github.com/technology1521/repo-loom.git
+git clone --depth 1 --branch v1.1.0 https://github.com/technology1521/frame-delta.git
+git -C frame-delta rev-parse HEAD
+node repo-loom/cli.cjs --git frame-delta
+curl -q -fL https://github.com/technology1521/frame-delta/archive/refs/tags/v1.1.0.zip -o frame.zip
+python check_zip.py frame.zip</code></pre></figure>
+    <p>提交号应以 <code>f025b965f8</code> 开头。Repo Loom 统计 Git 跟踪文件在工作区中的字节数，Python 脚本读取 ZIP 内每个条目的压缩后大小。这次四张 PNG 共占 254,931 字节。脚本根据 SHA-256 识别本次实测的三个标签 ZIP。如果 GitHub 重新打包，即使内容一样，校验值变化后脚本也会拒绝这份文件。</p>
+    <p>「首次打开」只统计默认示例请求过的本地文件，每份文件计一次。我把这些文件分别复制到空目录后，重新打开了三个示例。结果只适用于这三个版本，未测网络传输压缩、缓存、内存或后续操作。</p>
+    <a class="related" href="../repo-size-map/index.html"><small>Repo Loom</small><span>同一批文件，怎么既占 76.3% 又占 28.1%？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <div class="end"><a href="../../index.html#tools">浏览全部工具 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </article></main>
+<footer><span>© technology1521</span><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>

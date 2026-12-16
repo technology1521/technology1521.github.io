@@ -1,0 +1,4 @@
+project,tag,sha,tracked_files,tracked_B,docs_images,docs_B,sample_images,sample_B,videos,video_B,images,image_B,first_files,first_B,release_B,tag_zip_B,zip_img_B,zip_other_B,zip_headers_B,commit_zip_B,image_pct,zip_vs_html
+commit-vinyl,v1.3.0,564466c0e8d9e29fefef920a76bde1ea049694d6,21,884323,7,778662,0,0,0,0,7,778662,5,58971,60872,322409,278770,40205,3434,323949,86.46,5.297
+frame-delta,v1.1.0,f025b965f8bb0244b9212c0e55c039f431d80793,24,375959,2,260300,2,4715,0,0,4,265015,8,54335,56280,301499,254931,42246,4322,303459,84.55,5.357
+prompt-race,v1.3.0,f979d07a163e95f129388187ce719c023d4adc38,33,446670,4,166643,0,0,0,0,4,166643,1,99497,100683,251811,150669,94702,6440,254611,59.83,2.501

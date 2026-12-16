@@ -5,6 +5,7 @@ import { tools, home, demo, source, download } from './catalogue.mjs'
 import { examples } from './notes.mjs'
 import { labs, guides } from './labs.mjs'
 import { short, stops } from './short.mjs'
+import { report, rows } from './report.mjs'
 const page=path=>readFileSync(new URL('./'+path,import.meta.url),'utf8')
 const siteMap=[...page('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 const urls=new Set(siteMap)
@@ -20,13 +21,15 @@ test('links to a shared moment use a public route and a timestamp within the cli
   }
 })
 test('an English and Chinese page for each guide, the short and the homepages',()=>{
-  assert.equal(urls.size,2*(guides.length+2))
+  assert.equal(urls.size,2*(guides.length+3))
   assert.equal(urls.size,siteMap.length)
   for(const prefix of ['', 'zh/']){
     const index=page(prefix+'index.html')
     assert(urls.has(home+prefix))
     assert(urls.has(home+prefix+'watch/'))
     assert(index.includes('href="watch/index.html"'))
+    assert(urls.has(home+prefix+'notes/'+report.note+'/'))
+    assert(index.includes('href="notes/'+report.note+'/index.html"'))
     for(const tool of guides){
       assert(urls.has(home+prefix+'notes/'+tool.note+'/'))
       assert(index.includes('href="notes/'+tool.note+'/index.html"'))
@@ -57,6 +60,28 @@ test('the short links each segment to its own editor and the same step in the fu
       assert(section.replaceAll('&amp;','&').includes('href="'+demo(guide,prefix?'zh':'en')+'"'))
     }
   }
+})
+test('measurements reconcile all 78 tracked paths with the three tagged ZIPs',()=>{
+  assert.equal(rows.flatMap(r=>r.files).length,78)
+  const sum=(files,attr)=>files.reduce((n,f)=>n+Number(f[attr]),0)
+  for(const r of rows) {
+    const images=r.files.filter(f=>f.category.endsWith('_image'))
+    const opened=r.files.filter(f=>f.category==='opened')
+    assert.equal(new Set(r.files.map(f=>f.path)).size,+r.tracked_files)
+    assert.equal(sum(r.files,'bytes'),+r.tracked_B)
+    assert.equal(sum(images,'zip_payload_bytes'),+r.zip_img_B)
+    assert.equal(sum(r.files,'zip_payload_bytes')+Number(r.zip_headers_B),+r.tag_zip_B)
+    assert.equal(+r.zip_img_B+Number(r.zip_other_B)+Number(r.zip_headers_B),+r.tag_zip_B)
+    assert.equal(sum(opened,'bytes'),+r.first_B)
+    for(const prefix of ['', 'zh/']){
+      const html=page(prefix+'notes/'+report.note+'/index.html')
+      assert(html.includes(r.sha))
+      assert(html.includes((r.zip_img_B/r.tag_zip_B*100).toFixed(1)+'%'))
+      for(const f of opened) assert(html.includes('<code>'+f.path+'</code>'))
+    }
+  }
+  assert.equal(rows[0].zip_img_B,'254931')
+  assert.equal((rows[0].tag_zip_B/rows[0].release_B).toFixed(1),'5.4')
 })
 test('captions cover each walkthrough continuously in both languages',()=>{
   const ms=s=>s.split(':').reduce((total,n)=>total*60+Number(n),0)

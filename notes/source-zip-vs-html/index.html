@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Why is the source ZIP 5.4 times the size of the HTML? · technology1521</title>
+<meta name="description" content="I measured three releases. The Frame Delta archive weighed 301,499 bytes. Four PNGs took up 84.6% of that space, yet the demo opened offline without any of them.">
+<link rel="canonical" href="https://technology1521.github.io/notes/source-zip-vs-html/">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/source-zip-vs-html/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/source-zip-vs-html/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/source-zip-vs-html/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Why is the source ZIP 5.4 times the size of the HTML? · technology1521">
+<meta property="og:description" content="I measured three releases. The Frame Delta archive weighed 301,499 bytes. Four PNGs took up 84.6% of that space, yet the demo opened offline without any of them.">
+<meta property="og:url" content="https://technology1521.github.io/notes/source-zip-vs-html/">
+<meta property="og:image" content="https://technology1521.github.io/share/source-zip-vs-html.png">
+<meta property="og:image:alt" content="Four PNGs account for 254,931 of the 301,499 bytes in the Frame Delta source ZIP.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../site.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <a class="brand" href="../../index.html"><img src="../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="Main">
+    <a class="wide" href="../../index.html#guides">Guides</a>
+    <a class="translation" href="../../zh/notes/source-zip-vs-html/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><article class="note study">
+    <div class="crumb"><a href="../../index.html">← Offline tools</a><span>Measurements</span></div>
+    <h1>Why is the source ZIP 5.4 times the size of the HTML?</h1>
+    <p class="intro">I measured three releases. The Frame Delta archive weighed 301,499 bytes. Four PNGs took up 84.6% of that space, yet the demo opened offline without any of them.</p>
+    <fieldset class="sizes">
+      <legend>Download sizes in bytes</legend>
+      <input id="bytes" type="radio" name="scale" checked><label for="bytes">Same scale</label>
+      <input id="percent" type="radio" name="scale"><label for="percent">Each ZIP = 100%</label>
+      <div class="legend">
+        <span>Images in ZIP</span><span>Rest of ZIP</span><span>Offline HTML</span>
+      </div>
+      <div class="reading">
+      <div><strong>Frame Delta</strong> <span>v1.1.0</span><b>84.6% images</b></div>
+      <svg class="actual-size" width="100%" height="33" viewBox="0 0 1000 33" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0.000" y="0" width="935.144" height="13" fill="#c4c6bf"/><rect x="0.000" y="0" width="790.707" height="13" fill="#cf4721"/>
+      <rect x="0.000" y="20" width="174.561" height="13" fill="#116c63"/>
+    </svg><svg class="relative-size" width="100%" height="33" viewBox="0 0 1000 33" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0.000" y="0" width="1000.000" height="13" fill="#c4c6bf"/><rect x="0.000" y="0" width="845.545" height="13" fill="#cf4721"/>
+      <rect x="0.000" y="20" width="186.667" height="13" fill="#116c63"/>
+    </svg>
+      <div class="measurements"><span>ZIP 301,499</span><span>HTML 56,280</span><b>5.4×</b></div>
+    </div>
+<div class="reading">
+      <div><strong>Commit Vinyl</strong> <span>v1.3.0</span><b>86.5% images</b></div>
+      <svg class="actual-size" width="100%" height="33" viewBox="0 0 1000 33" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0.000" y="0" width="1000.000" height="13" fill="#c4c6bf"/><rect x="0.000" y="0" width="864.647" height="13" fill="#cf4721"/>
+      <rect x="0.000" y="20" width="188.804" height="13" fill="#116c63"/>
+    </svg><svg class="relative-size" width="100%" height="33" viewBox="0 0 1000 33" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0.000" y="0" width="1000.000" height="13" fill="#c4c6bf"/><rect x="0.000" y="0" width="864.647" height="13" fill="#cf4721"/>
+      <rect x="0.000" y="20" width="188.804" height="13" fill="#116c63"/>
+    </svg>
+      <div class="measurements"><span>ZIP 322,409</span><span>HTML 60,872</span><b>5.3×</b></div>
+    </div>
+<div class="reading">
+      <div><strong>Prompt Race</strong> <span>v1.3.0</span><b>59.8% images</b></div>
+      <svg class="actual-size" width="100%" height="33" viewBox="0 0 1000 33" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0.000" y="0" width="781.030" height="13" fill="#c4c6bf"/><rect x="0.000" y="0" width="467.323" height="13" fill="#cf4721"/>
+      <rect x="0.000" y="20" width="312.283" height="13" fill="#116c63"/>
+    </svg><svg class="relative-size" width="100%" height="33" viewBox="0 0 1000 33" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0.000" y="0" width="1000.000" height="13" fill="#c4c6bf"/><rect x="0.000" y="0" width="598.342" height="13" fill="#cf4721"/>
+      <rect x="0.000" y="20" width="399.836" height="13" fill="#116c63"/>
+    </svg>
+      <div class="measurements"><span>ZIP 251,811</span><span>HTML 100,683</span><b>2.5×</b></div>
+    </div>
+    </fieldset>
+    <p>Each top bar is a tagged archive. The lower bar shows what you need to download to run that version. Switch scales to compare the share taken up by documentation and example images.</p>
+    <h2>Where did the bytes go?</h2>
+    <p>In <strong>Frame Delta</strong>, two screenshots under <code>docs/</code> contribute 250,861 bytes and two test images add 4,070. The rest is 42,246 bytes of files and 4,322 bytes of ZIP headers and directory records. The app draws its first scene in <a href="https://github.com/technology1521/frame-delta/blob/f025b965f8bb0244b9212c0e55c039f431d80793/sample.js">sample.js</a>.</p>
+    <p>The files in <strong>Commit Vinyl</strong> take up 2.35 times as much space as those in Frame Delta, but its ZIP is only 6.9% larger. Six SVG examples shrink from 623,918 bytes to 125,138. One WebP preview goes from 154,744 bytes to 153,632. I would start with that one preview to shrink the archive.</p>
+    <p><strong>Prompt Race</strong> puts all four documentation images in <code>docs/</code>. Removing the whole folder would also delete the app. I copied just <code>docs/index.html</code> into an empty folder and opened it offline. All eight answer pairs appeared in Chrome and Edge.</p>
+    <h2>Check a release</h2>
+    <p>Expand a project for the exact commit, both downloads and the files the browser opened. The last three rows in each table add up to the source ZIP size.</p>
+    <details class="archive">
+      <summary>Frame Delta · v1.1.0</summary>
+      <div class="sources"><a href="https://github.com/technology1521/frame-delta/tree/f025b965f8bb0244b9212c0e55c039f431d80793">f025b965f8</a>
+        <a href="https://github.com/technology1521/frame-delta/archive/refs/tags/v1.1.0.zip">Source ZIP</a>
+        <a href="https://github.com/technology1521/frame-delta/releases/download/v1.1.0/frame-delta.html">Offline HTML</a>
+      </div>
+      <table>
+        <thead><tr><th scope="col">Measurement</th><th scope="col">Files</th><th scope="col">Bytes</th></tr></thead>
+        <tbody><tr><th scope="row">Tracked files</th><td>24</td><td>375,959</td></tr><tr><th scope="row">First open</th><td>8</td><td>54,335</td></tr><tr><th scope="row">ZIP · images</th><td>4</td><td>254,931</td></tr><tr><th scope="row">ZIP · other files</th><td>20</td><td>42,246</td></tr><tr><th scope="row">ZIP · overhead</th><td>—</td><td>4,322</td></tr></tbody>
+      </table>
+      <p>First open · <code>app.js</code> <code>delta.js</code> <code>index.html</code> <code>mark.svg</code> <code>sample.js</code> <code>style.css</code> <code>viewer.js</code> <code>words.js</code></p>
+    </details>
+<details class="archive">
+      <summary>Commit Vinyl · v1.3.0</summary>
+      <div class="sources"><a href="https://github.com/technology1521/commit-vinyl/tree/564466c0e8d9e29fefef920a76bde1ea049694d6">564466c0e8</a>
+        <a href="https://github.com/technology1521/commit-vinyl/archive/refs/tags/v1.3.0.zip">Source ZIP</a>
+        <a href="https://github.com/technology1521/commit-vinyl/releases/download/v1.3.0/commit-vinyl.html">Offline HTML</a>
+      </div>
+      <table>
+        <thead><tr><th scope="col">Measurement</th><th scope="col">Files</th><th scope="col">Bytes</th></tr></thead>
+        <tbody><tr><th scope="row">Tracked files</th><td>21</td><td>884,323</td></tr><tr><th scope="row">First open</th><td>5</td><td>58,971</td></tr><tr><th scope="row">ZIP · images</th><td>7</td><td>278,770</td></tr><tr><th scope="row">ZIP · other files</th><td>14</td><td>40,205</td></tr><tr><th scope="row">ZIP · overhead</th><td>—</td><td>3,434</td></tr></tbody>
+      </table>
+      <p>First open · <code>index.html</code> <code>press.css</code> <code>press.js</code> <code>record.svg</code> <code>vinyl.js</code></p>
+    </details>
+<details class="archive">
+      <summary>Prompt Race · v1.3.0</summary>
+      <div class="sources"><a href="https://github.com/technology1521/prompt-race/tree/f979d07a163e95f129388187ce719c023d4adc38">f979d07a16</a>
+        <a href="https://github.com/technology1521/prompt-race/archive/refs/tags/v1.3.0.zip">Source ZIP</a>
+        <a href="https://github.com/technology1521/prompt-race/releases/download/v1.3.0/prompt-race-demo.html">Offline HTML</a>
+      </div>
+      <table>
+        <thead><tr><th scope="col">Measurement</th><th scope="col">Files</th><th scope="col">Bytes</th></tr></thead>
+        <tbody><tr><th scope="row">Tracked files</th><td>33</td><td>446,670</td></tr><tr><th scope="row">First open</th><td>1</td><td>99,497</td></tr><tr><th scope="row">ZIP · images</th><td>4</td><td>150,669</td></tr><tr><th scope="row">ZIP · other files</th><td>29</td><td>94,702</td></tr><tr><th scope="row">ZIP · overhead</th><td>—</td><td>6,440</td></tr></tbody>
+      </table>
+      <p>First open · <code>docs/index.html</code></p>
+    </details>
+    <div class="actions data-files"><a download="results.csv" href="../../data/source-zip-vs-html/results.csv">Summary CSV <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a><a download="files.csv" href="../../data/source-zip-vs-html/files.csv">78 files · CSV <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a><a download="check_zip.py" href="../../data/source-zip-vs-html/check_zip.py">Check the ZIP · Python <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a></div>
+    <details class="script-source"><summary>Read the verification script</summary>
+      <figure><figcaption>check_zip.py<button data-copy hidden>Copy script</button></figcaption><pre tabindex="0"><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Compare one or more original GitHub source ZIPs with the release HTML sizes.
+
+Download the Source code (zip) assets for technology1521/commit-vinyl v1.3.0,
+technology1521/frame-delta v1.1.0 or technology1521/prompt-race v1.3.0.
+You may rename the ZIPs. This script reads only the local files you specify.
+It uses the Python standard library and never opens or extracts ZIP members.
+
+Example (Python 3.7+)
+  python check_zip.py frame-delta-1.1.0.zip commit-vinyl-1.3.0.zip
+  python check_zip.py prompt-race-1.3.0.zip
+
+The image share counts compressed documentation and example images divided
+by the entire ZIP size, including ZIP headers. Icons used at first open are
+listed separately. Release HTML sizes are fixed measurements from results.csv.
+That table also reports tracked and first-open bytes. files.csv lists each
+tracked file, its purpose, its sizes before and after compression, and hashes.
+&quot;&quot;&quot;
+
+import argparse
+import hashlib
+import io
+from pathlib import Path
+import sys
+from zipfile import BadZipFile, ZipFile
+
+# Git commit -&gt; repository, tag, measured HTML bytes, app icon, original tag ZIP SHA-256.
+RELEASES = {
+    &quot;564466c0e8d9e29fefef920a76bde1ea049694d6&quot;: (
+        &quot;commit-vinyl&quot;, &quot;v1.3.0&quot;, 60872, &quot;record.svg&quot;,
+        &quot;74b4ae210f0ee64ae5f969a218f7dfd1e19fed6334642af42ac38bb250eda1a4&quot;),
+    &quot;f025b965f8bb0244b9212c0e55c039f431d80793&quot;: (
+        &quot;frame-delta&quot;, &quot;v1.1.0&quot;, 56280, &quot;mark.svg&quot;,
+        &quot;7f3511a6ffab80b84407dd5e72139e2b1d392c3233251e6fe93c408530e1d807&quot;),
+    &quot;f979d07a163e95f129388187ce719c023d4adc38&quot;: (
+        &quot;prompt-race&quot;, &quot;v1.3.0&quot;, 100683, None,
+        &quot;72c90936c9f9f43aec6ae810d0f51476af19f5648efa8b82cf5f57e01e0399ac&quot;),
+}
+
+
+def report(path):
+    if str(path).startswith((&quot;//&quot;, &quot;\\\\&quot;)) or not path.is_file():
+        raise ValueError(&quot;Pass a regular local ZIP file.&quot;)
+    # All three measured archives are smaller than 325,000 bytes.
+    with path.open(&quot;rb&quot;) as stream:
+        data = stream.read(1024 * 1024)
+    digest = hashlib.sha256(data).hexdigest()
+    if len(data) == 1024 * 1024 or not any(r[-1] == digest for r in RELEASES.values()):
+        raise ValueError(&quot;Unrecognized bytes. Use an original tag ZIP listed in --help. &quot;
+                         &quot;Repacked, regenerated and commit-based ZIPs can have different hashes.&quot;)
+
+    with ZipFile(io.BytesIO(data)) as archive:
+        commit = archive.comment.decode(&quot;ascii&quot;)
+        if commit not in RELEASES or RELEASES[commit][-1] != digest:
+            raise ValueError(&quot;The ZIP comment does not match the measured commit.&quot;)
+        repo, tag, html, icon, _ = RELEASES[commit]
+        print(f&quot;\n{repo} {tag}  {commit}&quot;)
+        print(f&quot;{'Original B':&gt;11} {'In ZIP B':&gt;10}  {'Use':&lt;12}  Path&quot;)
+        images = count = payload = 0
+        for item in archive.infolist():
+            payload += item.compress_size
+            name = item.filename.partition(&quot;/&quot;)[2]
+            if not name.lower().endswith((&quot;.png&quot;, &quot;.webp&quot;, &quot;.svg&quot;)):
+                continue
+            role = &quot;first open&quot; if name == icon else &quot;example&quot; if name.startswith(&quot;examples/&quot;) else &quot;docs&quot;
+            print(f&quot;{item.file_size:11d} {item.compress_size:10d}  {role:&lt;12}  {name}&quot;)
+            if name != icon:
+                images += item.compress_size
+                count += 1
+    print(f&quot;Docs and examples ({count} images)  {images} / {len(data)} B = {images / len(data):.1%}&quot;)
+    print(f&quot;Other entries  {payload - images} B    ZIP overhead  {len(data) - payload} B&quot;)
+    print(f&quot;ZIP / release HTML  {len(data)} / {html} B = {len(data) / html:.1f}x&quot;)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument(&quot;archives&quot;, type=Path, nargs=&quot;+&quot;, metavar=&quot;ZIP&quot;)
+    failed = False
+    for index, path in enumerate(parser.parse_args().archives, 1):
+        try:
+            report(path)
+        except (ValueError, BadZipFile, OSError) as exc:
+            message = exc.strerror if isinstance(exc, OSError) else str(exc)
+            print(f&quot;Input {index} failed. {message}&quot;, file=sys.stderr)
+            failed = True
+    return int(failed)
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main())
+</code></pre></figure>
+    </details>
+    <h2>Repeat the measurement</h2>
+    <p>Save <code>check_zip.py</code> in an empty folder. From that folder, run these commands with Git, Node.js, curl and Python 3.7 or later. In Windows PowerShell use <code>curl.exe</code> for the download.</p>
+    <figure><figcaption>Frame Delta v1.1.0<button data-copy hidden>Copy</button></figcaption><pre><code>git clone --depth 1 --branch v1.0.0 https://github.com/technology1521/repo-loom.git
+git clone --depth 1 --branch v1.1.0 https://github.com/technology1521/frame-delta.git
+git -C frame-delta rev-parse HEAD
+node repo-loom/cli.cjs --git frame-delta
+curl -q -fL https://github.com/technology1521/frame-delta/archive/refs/tags/v1.1.0.zip -o frame.zip
+python check_zip.py frame.zip</code></pre></figure>
+    <p>The commit should start with <code>f025b965f8</code>. Repo Loom counts the files tracked by Git at their size on disk. The Python script measures the compressed entries. Here the four PNGs totaled 254,931 bytes. The script accepts only the three original tag ZIPs by SHA-256. If GitHub repacks an archive the hash may change, even if the files are identical.</p>
+    <p>For “first open” I counted each local file requested by the default example once, then tried the same scene with just those files in a fresh folder. The measurement covers these three versions only. It excludes network compression, caching, memory and later actions.</p>
+    <a class="related" href="../repo-size-map/index.html"><small>Repo Loom</small><span>How can one folder take up both 76.3% and 28.1%?</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <div class="end"><a href="../../index.html#tools">Browse all tools <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </article></main>
+<footer><span>© technology1521</span><a href="https://github.com/technology1521/technology1521.github.io">Site source <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>
