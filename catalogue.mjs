@@ -17,6 +17,20 @@ export const tools = [
     note:'sse-timing',
   },
   {
+    id:'hueprint', name:'Hueprint', category:'visual', medium:'PHOTO → CSS / PNG',
+    description:['Pick colors from a photo and turn them into a print or CSS palette.','从照片中提取配色，排成海报或导出为 CSS 变量。'],
+    title:['How do you keep one color across two photos?','换一张照片，怎么保留喜欢的那抹橙色？'],
+    intro:['Take the orange from a coastal scene and hold it against the blues of a mountain lake. Then turn the result into a design palette.','先从海边取一抹橙色，给它配上山湖的蓝。用同一套配色制作海报和网页色板。'],
+    note:'lock-a-color',
+  },
+  {
+    id:'rowshift', name:'Rowshift', category:'data', medium:'CSV / TSV → CSV / JSON',
+    description:['Match two spreadsheets by key and see which values changed.','用组合键对齐两张表，逐个查看变化的字段。'],
+    title:['One SKU, two stores. Which stock count changed?','同款商品分两家店卖，哪家店的库存变了？'],
+    intro:['Someone sorted the rows and moved a column. A two-column key still finds the store with two extra units.','有人调整了商品行序，还换了列的位置。用商品编号和门店两列一起匹配，就能找出多了两件的那家店。'],
+    note:'compare-csv-by-key',
+  },
+  {
     id:'subtitle-loom', name:'Subtitle Loom', category:'visual', medium:'SRT / VTT → SRT / VTT',
     description:['Sync two drifting subtitle tracks and export a bilingual file.','用首尾两句对白校准逐渐错位的字幕，导出双语文件。'],
     title:['The first line is in sync. Why is the last one late?','片头对上了，片尾为什么还是慢一拍？'],

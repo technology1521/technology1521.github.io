@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>One SKU, two stores. Which stock count changed? · Rowshift</title>
+<meta name="description" content="Someone sorted the rows and moved a column. A two-column key still finds the store with two extra units.">
+<link rel="canonical" href="https://technology1521.github.io/notes/compare-csv-by-key/">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/compare-csv-by-key/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/compare-csv-by-key/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/compare-csv-by-key/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="One SKU, two stores. Which stock count changed? · Rowshift">
+<meta property="og:description" content="Someone sorted the rows and moved a column. A two-column key still finds the store with two extra units.">
+<meta property="og:url" content="https://technology1521.github.io/notes/compare-csv-by-key/">
+<meta property="og:image" content="https://technology1521.github.io/share/rowshift.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../site.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <a class="brand" href="../../index.html"><img src="../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="Main">
+    <a class="wide" href="../../index.html#guides">Guides</a>
+    <a class="translation" href="../../zh/notes/compare-csv-by-key/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><article class="note">
+    <div class="crumb"><a href="../../index.html#guides">← Worked examples</a><span>Rowshift</span></div>
+    <h1>One SKU, two stores. Which stock count changed?</h1>
+    <p class="intro">Someone sorted the rows and moved a column. A two-column key still finds the store with two extra units.</p>
+    <div class="actions"><a class="open" href="https://technology1521.github.io/rowshift/">Open Rowshift <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/technology1521/rowshift" aria-label="Rowshift on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg> GitHub</a><a href="https://github.com/technology1521/rowshift/releases/latest/download/rowshift.html" aria-label="Rowshift offline HTML"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg> Offline HTML</a></div>
+    <div class="clip">
+      <video width="1920" height="1080" preload="none" controls playsinline muted poster="../../art/rowshift.webp" src="../../video/rowshift.mp4" aria-label="Rowshift demonstration"></video>
+      <div class="row"><span>12 seconds · Sample data · No audio</span><a href="../../video/rowshift.mp4" download>Save video <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a></div>
+    </div>
+    <h2>Copy these two small tables</h2><p>Choose <b>Compare files</b> and paste each block into its own panel. In these snapshots both stores sell A-10, so the product code alone cannot identify a row.</p><figure><figcaption><b>Before</b><button hidden data-copy>Copy</button></figcaption><pre tabindex="0"><code>SKU,Store,Stock
+A-10,NY,12
+A-10,LA,9</code></pre></figure><figure><figcaption><b>After</b><button hidden data-copy>Copy</button></figcaption><pre tabindex="0"><code>Store,SKU,Stock
+LA,A-10,9
+NY,A-10,14</code></pre></figure><h2>Choose a key that survives a stock change</h2><p>Use <b>Match by</b> to select <b>SKU</b> and <b>Store</b>. Store alone happens to be unique today. That would stop working as soon as a second product arrived. Stock itself changes, so it would be an unreliable key.</p><div class="scroll"><table><thead><tr><th scope="col">SKU</th><th scope="col">Store</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">A-10</th><td>NY</td><td>12</td><td><ins>14</ins></td></tr><tr><th scope="row">A-10</th><td>LA</td><td>9</td><td>9</td></tr></tbody></table></div><p>Look for one modified row, one unchanged row and no additions or removals. The NY row moved from line 2 to line 3. The two-unit increase is the only value change.</p><h2>Check before exporting</h2><p>Temporarily switch to SKU alone to see the duplicate group. Rowshift keeps ambiguous records out of the export. Restore the two-column key, then export JSON to preserve the original text, including any leading zeros.</p>
+    <div class="end"><a class="open" href="https://technology1521.github.io/rowshift/">Open Rowshift <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">Browse all tools <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </article></main>
+<footer><span>© technology1521</span><a href="https://github.com/technology1521/technology1521.github.io">Site source <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>离线工具箱 · technology1521</title>
-<meta name="description" content="用 Git 记录制作唱片封面、回放流式日志、校正双语字幕、比较 AI 回复。浏览器里直接试用，下载后也能离线运行。">
+<meta name="description" content="用 Git 记录制作唱片封面、从照片取色、对比 CSV、回放流式日志、校正双语字幕、比较 AI 回复。浏览器里直接试用，下载后也能离线运行。">
 <link rel="canonical" href="https://technology1521.github.io/zh/">
 <link rel="alternate" hreflang="en" href="https://technology1521.github.io/">
 <link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="离线工具箱 · technology1521">
-<meta property="og:description" content="用 Git 记录制作唱片封面、回放流式日志、校正双语字幕、比较 AI 回复。浏览器里直接试用，下载后也能离线运行。">
+<meta property="og:description" content="用 Git 记录制作唱片封面、从照片取色、对比 CSV、回放流式日志、校正双语字幕、比较 AI 回复。浏览器里直接试用，下载后也能离线运行。">
 <meta property="og:url" content="https://technology1521.github.io/zh/">
 <meta property="og:image" content="https://technology1521.github.io/share/collection.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -36,7 +36,7 @@
     <h1>离线工具箱<span class="dot">.</span></h1>
     <p>点开就能试用。下载单个 HTML 文件，断网也能用。你选的文件只在本机处理。</p>
   </section>
-  <div id="tools" class="filters" hidden><div role="group" aria-label="筛选工具"><button data-show="all" aria-pressed="true">全部工具</button><button data-show="visual" aria-pressed="false">创作</button><button data-show="developer" aria-pressed="false">开发</button></div><output aria-live="polite"></output></div>
+  <div id="tools" class="filters" hidden><div role="group" aria-label="筛选工具"><button data-show="all" aria-pressed="true">全部工具</button><button data-show="visual" aria-pressed="false">创作</button><button data-show="developer" aria-pressed="false">开发</button><button data-show="data" aria-pressed="false">数据</button></div><output aria-live="polite"></output></div>
   <section class="tools" aria-label="工具"><article class="tool" data-category="visual" id="commit-vinyl">
     <a href="https://technology1521.github.io/commit-vinyl/#zh" class="poster" aria-label="打开 Commit Vinyl"><img width="1000" height="510" alt="" src="../art/commit-vinyl.webp"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
     <div class="row label"><span>GIT → SVG / PNG</span><span>№ 01</span></div>
@@ -51,16 +51,30 @@
     <p>逐条回放 AI 回复，找到两条事件之间最长的停顿。</p>
     <div class="actions"><a href="notes/sse-timing/index.html" aria-label="Stream Tape 案例">看案例 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="https://github.com/technology1521/stream-tape" aria-label="Stream Tape 源码"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg> GitHub</a><a href="https://github.com/technology1521/stream-tape/releases/latest/download/stream-tape.html" aria-label="Stream Tape 离线 HTML"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg> 离线 HTML</a></div>
   </article>
+<article class="tool" data-category="visual" id="hueprint">
+    <a href="https://technology1521.github.io/hueprint/" class="poster" aria-label="打开 Hueprint"><img width="1000" height="510" alt="" src="../art/hueprint.webp"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+    <div class="row label"><span>PHOTO → CSS / PNG</span><span>№ 03</span></div>
+    <h2><a href="https://technology1521.github.io/hueprint/">Hueprint</a></h2>
+    <p>从照片中提取配色，排成海报或导出为 CSS 变量。</p>
+    <div class="actions"><a href="notes/lock-a-color/index.html" aria-label="Hueprint 案例">看案例 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="https://github.com/technology1521/hueprint" aria-label="Hueprint 源码"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg> GitHub</a><a href="https://github.com/technology1521/hueprint/releases/latest/download/hueprint.html" aria-label="Hueprint 离线 HTML"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg> 离线 HTML</a></div>
+  </article>
+<article class="tool" data-category="data" id="rowshift">
+    <a href="https://technology1521.github.io/rowshift/" class="poster" aria-label="打开 Rowshift"><img width="1000" height="510" alt="" src="../art/rowshift.webp"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+    <div class="row label"><span>CSV / TSV → CSV / JSON</span><span>№ 04</span></div>
+    <h2><a href="https://technology1521.github.io/rowshift/">Rowshift</a></h2>
+    <p>用组合键对齐两张表，逐个查看变化的字段。</p>
+    <div class="actions"><a href="notes/compare-csv-by-key/index.html" aria-label="Rowshift 案例">看案例 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="https://github.com/technology1521/rowshift" aria-label="Rowshift 源码"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg> GitHub</a><a href="https://github.com/technology1521/rowshift/releases/latest/download/rowshift.html" aria-label="Rowshift 离线 HTML"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg> 离线 HTML</a></div>
+  </article>
 <article class="tool" data-category="visual" id="subtitle-loom">
     <a href="https://technology1521.github.io/subtitle-loom/" class="poster" aria-label="打开 Subtitle Loom"><img width="1000" height="510" alt="" src="../art/subtitle-loom.webp"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
-    <div class="row label"><span>SRT / VTT → SRT / VTT</span><span>№ 03</span></div>
+    <div class="row label"><span>SRT / VTT → SRT / VTT</span><span>№ 05</span></div>
     <h2><a href="https://technology1521.github.io/subtitle-loom/">Subtitle Loom</a></h2>
     <p>用首尾两句对白校准逐渐错位的字幕，导出双语文件。</p>
     <div class="actions"><a href="notes/subtitle-drift/index.html" aria-label="Subtitle Loom 案例">看案例 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="https://github.com/technology1521/subtitle-loom" aria-label="Subtitle Loom 源码"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg> GitHub</a><a href="https://github.com/technology1521/subtitle-loom/releases/latest/download/subtitle-loom.html" aria-label="Subtitle Loom 离线 HTML"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg> 离线 HTML</a></div>
   </article>
 <article class="tool" data-category="developer" id="prompt-race">
     <a href="https://technology1521.github.io/prompt-race/" class="poster" aria-label="打开 Prompt Race"><img width="1000" height="510" alt="" src="../art/prompt-race.webp"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
-    <div class="row label"><span>JSONL → HTML / JSON</span><span>№ 04</span></div>
+    <div class="row label"><span>JSONL → HTML / JSON</span><span>№ 06</span></div>
     <h2><a href="https://technology1521.github.io/prompt-race/">Prompt Race</a></h2>
     <p>逐题比较两批模型回复，找出改提示词后答错的题。</p>
     <div class="actions"><a href="notes/same-score/index.html" aria-label="Prompt Race 案例">看案例 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="https://github.com/technology1521/prompt-race" aria-label="Prompt Race 源码"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg> GitHub</a><a href="https://github.com/technology1521/prompt-race/releases/latest/download/prompt-race-demo.html" aria-label="Prompt Race 离线 HTML"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg> 离线 HTML</a></div>
@@ -69,8 +83,10 @@
     <h2>动手复现<span class="dot">.</span></h2>
     <ol><li><a href="notes/year-in-git/index.html"><small>01 &nbsp; Commit Vinyl</small><span>元旦凌晨的提交，刻在哪一年的唱片上？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li>
 <li><a href="notes/sse-timing/index.html"><small>02 &nbsp; Stream Tape</small><span>AI 回复停了 820 毫秒，卡在哪两条事件之间？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li>
-<li><a href="notes/subtitle-drift/index.html"><small>03 &nbsp; Subtitle Loom</small><span>片头对上了，片尾为什么还是慢一拍？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li>
-<li><a href="notes/same-score/index.html"><small>04 &nbsp; Prompt Race</small><span>同样答对六道题，谁把退货期改短了？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li></ol>
+<li><a href="notes/lock-a-color/index.html"><small>03 &nbsp; Hueprint</small><span>换一张照片，怎么保留喜欢的那抹橙色？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li>
+<li><a href="notes/compare-csv-by-key/index.html"><small>04 &nbsp; Rowshift</small><span>同款商品分两家店卖，哪家店的库存变了？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li>
+<li><a href="notes/subtitle-drift/index.html"><small>05 &nbsp; Subtitle Loom</small><span>片头对上了，片尾为什么还是慢一拍？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li>
+<li><a href="notes/same-score/index.html"><small>06 &nbsp; Prompt Race</small><span>同样答对六道题，谁把退货期改短了？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li></ol>
   </section>
   <aside><small>更多项目</small><a href="https://github.com/technology1521/esp32-first-fault/blob/main/CASE.md">ESP32 First Fault &nbsp; · &nbsp; 读懂一次 Wi-Fi 断开日志 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></aside></main>
 <footer><span>© technology1521</span><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>

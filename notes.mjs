@@ -15,6 +15,31 @@ export function note(tool, lang) {
   const block=(label,value)=>`<figure><figcaption><b>${label}</b><button hidden data-copy>${t('Copy','复制')}</button></figcaption><pre tabindex="0"><code>${escape(value)}</code></pre></figure>`
   const tryLink=(anchor,label)=>`<a href="${escape(home+tool.id+'/#'+anchor+'&lang='+lang)}">${label} ↗</a>`
   switch (tool.note) {
+    case 'compare-csv-by-key':
+      return [
+        h(t('Copy these two small tables','复制两张小表')),
+        p(t('Choose <b>Compare files</b> and paste each block into its own panel. In these snapshots both stores sell A-10, so the product code alone cannot identify a row.','打开「对比文件」，把两段内容分别粘贴到前后两个输入框。两家店都卖 A-10，只用商品编号无法唯一确定一条记录。')),
+        block(t('Before','变更前'),'SKU,Store,Stock\nA-10,NY,12\nA-10,LA,9'),
+        block(t('After','变更后'),'Store,SKU,Stock\nLA,A-10,9\nNY,A-10,14'),
+        h(t('Choose a key that survives a stock change','选择库存变化后也能对上的键')),
+        p(t('Use <b>Match by</b> to select <b>SKU</b> and <b>Store</b>. Store alone happens to be unique today. That would stop working as soon as a second product arrived. Stock itself changes, so it would be an unreliable key.','在「匹配键」里选中 <b>SKU</b> 和 <b>Store</b>。当前样例里光用门店也能配上，但每家店多卖一种商品就会重复。库存会变化，把它作为键又会导致前后两行匹配不上。')),
+        table(['SKU','Store',t('Before','变更前'),t('After','变更后')],[['A-10','NY','12','<ins>14</ins>'],['A-10','LA','9','9']]),
+        p(t('Look for one modified row, one unchanged row and no additions or removals. The NY row moved from line 2 to line 3. The two-unit increase is the only value change.','应该看到一行修改、一行不变，新增和删除数都为零。NY 店的记录从第 2 行移到第 3 行，库存增加两件是唯一的数值变化。')),
+        h(t('Check before exporting','导出前再检查')),
+        p(t('Temporarily switch to SKU alone to see the duplicate group. Rowshift keeps ambiguous records out of the export. Restore the two-column key, then export JSON to preserve the original text, including any leading zeros.','临时改为只选 SKU，查看重复键分组。有歧义的记录会被排除在导出范围外。恢复双列组合键，再导出 JSON，就能保留原始文本，包括编号开头的零。'))
+      ].join('')
+    case 'lock-a-color':
+      return [
+        h(t('Sample a pixel','点选一个像素')),
+        p(t('Open <b>Citrus coast</b> and select the first swatch. Click an orange in the bowl at the bottom of the illustration. A lock appears. Copy the hex code so you can check it after changing scenes.','打开「柑橘海岸」，选中第一个色块，再点插画底部盘子里的一颗橙子。看到锁定标记后复制色值，方便换图后核对。')),
+        h(t('Try the same orange at dusk','试试暮色里的橙色')),
+        p(t('Switch to <b>Blue hour</b>. Check that the first swatch still has the same code. The other slots now sample the lake, mountains and sky. Switch between <b>Balanced</b> and <b>Vivid</b> to compare two interpretations of the same photo.','切到「暮色山湖」。第一个色块的色值应该和刚才一致，其余位置会从湖面、山和天空重新提取。切换取色模式，比较同一张图的两种配色。')),
+        p(t('The automatic picker reads the whole source, including areas outside the print crop. Click a specific part of the image when that detail matters. Click the lock again when you want to replace the swatch.','自动取色会考虑整张原图，包括海报裁切范围之外的部分。需要某个细节的颜色时，可以直接点选。想让这个色块重新参与自动取色时，再次点击锁定按钮。')),
+        h(t('Use the palette on a page','把配色用到网页上')),
+        p(t('Move the selected color to the first slot and export CSS. Load the downloaded stylesheet first, then add this rule. The accent follows the first swatch.','把保留的颜色移到第一位，导出 CSS。网页先加载下载的样式表，再加下面这条规则。左侧的色条会采用第一个色块。')),
+        block('CSS','.photo-caption {\n  border-inline-start: 6px solid var(--color-1);\n  padding-inline-start: 1rem;\n}'),
+        p(t('For a square print, choose 1:1 and export a 3000 × 3000 PNG. Check the crop and the caption before closing the tab.','想分享方形海报时，选择 1:1，导出 3000 × 3000 的 PNG。关闭页面前记得核对构图和说明文字。'))
+      ].join('')
     case 'year-in-git':
       return [
         h(t('Start with four commits','从四次提交开始')),

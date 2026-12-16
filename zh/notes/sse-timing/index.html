@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>AI 回复停了 820 毫秒，卡在哪两条事件之间？ · Stream Tape</title>
 <meta name="description" content="用四条带时间戳的事件，分开看首段文字的等待时间和两段文字之间的停顿。">
@@ -37,7 +37,10 @@
     <h1>AI 回复停了 820 毫秒，卡在哪两条事件之间？</h1>
     <p class="intro">用四条带时间戳的事件，分开看首段文字的等待时间和两段文字之间的停顿。</p>
     <div class="actions"><a class="open" href="https://technology1521.github.io/stream-tape/#sample=orbit&amp;event=20&amp;lang=zh">打开 Stream Tape <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/technology1521/stream-tape" aria-label="Stream Tape 源码"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg> GitHub</a><a href="https://github.com/technology1521/stream-tape/releases/latest/download/stream-tape.html" aria-label="Stream Tape 离线 HTML"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg> 离线 HTML</a></div>
-    <div class="visual"><img width="1000" height="510" alt="" src="../../../art/stream-tape.webp"></div>
+    <div class="clip">
+      <video width="1920" height="1080" preload="none" controls playsinline muted poster="../../../art/stream-tape.webp" src="../../../video/stream-tape.mp4" aria-label="Stream Tape 操作演示"></video>
+      <div class="row"><span>12 秒 · 示例数据 · 静音</span><a href="../../../video/stream-tape.mp4" download>下载视频 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a></div>
+    </div>
     <h2>把例子缩短到四条事件</h2><p>演示链接会停在较长示例的第 20 个事件。打开导入窗口，粘贴下面四段记录。保留段落之间的空行。</p><figure><figcaption><b>模拟 SSE 记录</b><button hidden data-copy>复制</button></figcaption><pre tabindex="0"><code>: t_ms=100
 data: {&quot;choices&quot;:[{&quot;delta&quot;:{&quot;role&quot;:&quot;assistant&quot;}}]}
 

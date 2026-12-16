@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>片头对上了，片尾为什么还是慢一拍？ · Subtitle Loom</title>
 <meta name="description" content="《末班渡轮》的两条字幕在片头相差 372 毫秒，到了片尾却差了 1,332 毫秒。用两句对应的对白试试。">
@@ -37,7 +37,10 @@
     <h1>片头对上了，片尾为什么还是慢一拍？</h1>
     <p class="intro">《末班渡轮》的两条字幕在片头相差 372 毫秒，到了片尾却差了 1,332 毫秒。用两句对应的对白试试。</p>
     <div class="actions"><a class="open" href="https://technology1521.github.io/subtitle-loom/">打开 Subtitle Loom <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/technology1521/subtitle-loom" aria-label="Subtitle Loom 源码"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg> GitHub</a><a href="https://github.com/technology1521/subtitle-loom/releases/latest/download/subtitle-loom.html" aria-label="Subtitle Loom 离线 HTML"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg> 离线 HTML</a></div>
-    <div class="visual"><img width="1000" height="510" alt="" src="../../../art/subtitle-loom.webp"></div>
+    <div class="clip">
+      <video width="1920" height="1080" preload="none" controls playsinline muted poster="../../../art/subtitle-loom.webp" src="../../../video/subtitle-loom.mp4" aria-label="Subtitle Loom 操作演示"></video>
+      <div class="row"><span>12 秒 · 示例数据 · 静音</span><a href="../../../video/subtitle-loom.mp4" download>下载视频 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a></div>
+    </div>
     <h2>找出对应的首尾对白</h2><p>打开内置故事，选择「两点校时」。以英文轨 A 为基准，中文轨 B 稍慢。下面三组对应时间都取自示例。</p><div class="scroll"><table><thead><tr><th scope="col">对白</th><th scope="col">A</th><th scope="col">B</th><th scope="col">延迟</th></tr></thead><tbody><tr><th scope="row">末班渡轮</th><td>0.600 s</td><td>0.972 s</td><td>372 ms</td></tr><tr><th scope="row">水面</th><td>8.000 s</td><td>8.520 s</td><td>520 ms</td></tr><tr><th scope="row">到站了</th><td>48.600 s</td><td>49.932 s</td><td>1,332 ms</td></tr></tbody></table></div><h2>为什么只平移不够</h2><p>把 B 轨提前 372 毫秒，第一句刚好对齐，最后一句仍然慢 960 毫秒。两句对白在 A 轨相隔 48 秒，在 B 轨却相隔 48.96 秒。</p><figure><figcaption><b>时间单位为秒</b><button hidden data-copy>复制</button></figcaption><pre tabindex="0"><code>rate = (48.600 - 0.600) / (49.932 - 0.972)
 A = 0.600 + (B - 0.972) × rate</code></pre></figure><p>套用公式，8.520 秒处的对白正好回到 8.000 秒。最好再用一条没参与校时的对白复查。两版视频若有删减或插片，整片按同一比例调整可能仍有偏差。</p><h2>为什么还剩两条</h2><p>额外偏移设为零，应用示例中的两组校时点。未配对数会从五条降到两条。一条是 A 轨独有的汽笛声，另一条是 B 轨独有的轻笑声。逐条查看，再决定是否补译。</p><p>保留两个声音提示会导出 15 条字幕，排除它们会导出 13 条。导出字幕文件可直接播放，保存工程则可以日后继续编辑。</p>
     <div class="end"><a class="open" href="https://technology1521.github.io/subtitle-loom/">打开 Subtitle Loom <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">浏览全部工具 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>

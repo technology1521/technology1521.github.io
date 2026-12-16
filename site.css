@@ -42,8 +42,11 @@ h1,h2{font-family:var(--display);line-height:1.04;text-wrap:balance}
 .filters output,.label,small{color:var(--muted)}
 .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:54px 28px}
 .tool{display:flex;flex-direction:column;min-width:0;scroll-margin:12px}
-.poster,.visual{position:relative;display:block;overflow:hidden;border-radius:8px;background:#e3e1d8}
-.poster img,.visual img{display:block;width:100%;height:auto;transition:transform .4s cubic-bezier(.2,.6,.3,1)}
+.poster{position:relative;display:block;overflow:hidden;border-radius:8px;background:#e3e1d8}
+.poster img{display:block;width:100%;height:auto;transition:transform .4s cubic-bezier(.2,.6,.3,1)}
+.clip video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#22231e;border-radius:8px}
+.clip .row{gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:8px}
+.clip a{font-weight:600;min-height:36px;display:flex;gap:5px;align-items:center;color:var(--deep)}
 .poster span{position:absolute;top:16px;right:16px;display:grid;place-items:center;width:42px;height:42px;border-radius:100%;background:var(--paper);color:var(--ink);font-size:20px;transition:background .25s,color .25s}
 .poster:focus-visible img,.poster:hover img{transform:scale(1.032)}
 .poster:hover span,.poster:focus-visible span{color:white;background:var(--ink)}
@@ -145,7 +148,8 @@ pre,code{font:15px/1.62 var(--code);tab-size:2}
   .brand img{width:26px;height:26px}
   nav{font-size:13px;gap:11px}
   .filters output{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
-  .filters button{padding:6px 12px}
+  .filters button{padding:6px 8px;font-size:13px}
+  .clip .row{font-size:12px}
   .tool .actions{gap:10px}
   .tool .actions a{font-size:13px;gap:4px}
   footer,footer a{font-size:12px}
@@ -153,7 +157,7 @@ pre,code{font:15px/1.62 var(--code);tab-size:2}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
-  nav,.filters,.actions,.end,figcaption button,.poster span,.visual,footer a{display:none}
+  nav,.filters,.actions,.end,figcaption button,.poster span,.clip,footer a{display:none}
   .tool,table,figure{break-inside:avoid}
   .tool[hidden]{display:flex!important}
   .note{margin:16px auto}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Which year gets the first groove? · Commit Vinyl</title>
 <meta name="description" content="A single commit at 12:20 am on January 1 can land on the previous record. Try a four-line history with two time zones.">
@@ -37,7 +37,10 @@
     <h1>Which year gets the first groove?</h1>
     <p class="intro">A single commit at 12:20 am on January 1 can land on the previous record. Try a four-line history with two time zones.</p>
     <div class="actions"><a class="open" href="https://technology1521.github.io/commit-vinyl/#en">Open Commit Vinyl <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/technology1521/commit-vinyl" aria-label="Commit Vinyl on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg> GitHub</a><a href="https://github.com/technology1521/commit-vinyl/releases/latest/download/commit-vinyl.html" aria-label="Commit Vinyl offline HTML"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg> Offline HTML</a></div>
-    <div class="visual"><img width="1000" height="510" alt="" src="../../art/commit-vinyl.webp"></div>
+    <div class="clip">
+      <video width="1920" height="1080" preload="none" controls playsinline muted poster="../../art/commit-vinyl.webp" src="../../video/commit-vinyl.mp4" aria-label="Commit Vinyl demonstration"></video>
+      <div class="row"><span>12 seconds · Sample data · No audio</span><a href="../../video/commit-vinyl.mp4" download>Save video <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a></div>
+    </div>
     <h2>Start with four commits</h2><p>Paste these dates into <b>Commit dates</b>. Leave <b>Group by UTC</b> off. Select 2026, then move the slider between the first two days.</p><figure><figcaption><b>Example history</b><button hidden data-copy>Copy</button></figcaption><pre tabindex="0"><code>2025-12-31T21:10:00+00:00
 2026-01-01T00:20:00+08:00
 2026-01-01T00:55:00+08:00

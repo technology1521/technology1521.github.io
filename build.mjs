@@ -31,10 +31,10 @@ function page(lang, current) {
   const link=target=>posix.relative(dir||'.',target)||'.'
   const index=(lng,tool)=>link(pathFor(lng,tool)+'index.html')
   const title=current?current.title[i]+' · '+current.name:t('Offline tools for local files','离线工具箱')+' · technology1521'
-  const summary=current?current.intro[i]:t('Open-source browser tools for Git art, streaming logs, bilingual subtitles and saved AI responses. Try the examples or download an offline copy.','用 Git 记录制作唱片封面、回放流式日志、校正双语字幕、比较 AI 回复。浏览器里直接试用，下载后也能离线运行。')
+  const summary=current?current.intro[i]:t('Open-source browser tools for Git art, photo palettes, CSV comparison, streaming logs, bilingual subtitles and saved AI responses.','用 Git 记录制作唱片封面、从照片取色、对比 CSV、回放流式日志、校正双语字幕、比较 AI 回复。浏览器里直接试用，下载后也能离线运行。')
   const alt=t('zh','en')
   const langName=t('zh-CN','en')
-  const categories={all:t('All tools','全部工具'),visual:t('Creative','创作'),developer:t('Developer','开发')}
+  const categories={all:t('All tools','全部工具'),visual:t('Creative','创作'),developer:t('Developer','开发'),data:t('Data','数据')}
   const href=home+dir
   const cover=current?current.id:'collection'
   const image=tool=>`<img width="1000" height="510" alt="" src="${link('art/'+tool.id+'.webp')}">`
@@ -65,7 +65,10 @@ function page(lang, current) {
     <h1>${tool.title[i]}</h1>
     <p class="intro">${tool.intro[i]}</p>
     <div class="actions">${open(tool)}${actions(tool)}</div>
-    <div class="visual">${image(tool)}</div>
+    <div class="clip">
+      <video width="1920" height="1080" preload="none" controls playsinline muted poster="${link('art/'+tool.id+'.webp')}" src="${link('video/'+tool.id+'.mp4')}" aria-label="${tool.name} ${t('demonstration','操作演示')}"></video>
+      <div class="row"><span>${t('12 seconds · Sample data · No audio','12 秒 · 示例数据 · 静音')}</span><a href="${link('video/'+tool.id+'.mp4')}" download>${t('Save video','下载视频')} ${save}</a></div>
+    </div>
     ${note(tool,lang)}
     <div class="end">${open(tool)}<a href="${index(lang)}#tools">${t('Browse all tools','浏览全部工具')} ${next}</a></div>
   </article>`
@@ -74,7 +77,7 @@ function page(lang, current) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>${e(title)}</title>
 <meta name="description" content="${e(summary)}">

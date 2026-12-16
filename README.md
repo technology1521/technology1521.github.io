@@ -10,6 +10,8 @@ A bilingual collection of local-first browser tools and reproducible examples. E
 | --- | --- |
 | [Commit Vinyl](https://technology1521.github.io/commit-vinyl/) | [A New Year commit and two calendars](https://technology1521.github.io/notes/year-in-git/) |
 | [Stream Tape](https://technology1521.github.io/stream-tape/) | [The 820 ms pause](https://technology1521.github.io/notes/sse-timing/) |
+| [Hueprint](https://technology1521.github.io/hueprint/) | [Keep a color when changing photos](https://technology1521.github.io/notes/lock-a-color/) |
+| [Rowshift](https://technology1521.github.io/rowshift/) | [Compare inventory across two stores](https://technology1521.github.io/notes/compare-csv-by-key/) |
 | [Subtitle Loom](https://technology1521.github.io/subtitle-loom/) | [Two lines to correct subtitle drift](https://technology1521.github.io/notes/subtitle-drift/) |
 | [Prompt Race](https://technology1521.github.io/prompt-race/) | [Two runs with the same score](https://technology1521.github.io/notes/same-score/) |
 
