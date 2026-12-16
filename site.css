@@ -53,7 +53,12 @@ h1,h2{font-family:var(--display);line-height:1.04;text-wrap:balance}
 .poster img{display:block;width:100%;height:auto;transition:transform .4s cubic-bezier(.2,.6,.3,1)}
 .clip video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#22231e;border-radius:8px}
 .clip .row{gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:8px}
-.clip a{font-weight:600;min-height:36px;display:flex;gap:5px;align-items:center;color:var(--deep)}
+.clip a,.copy-time{font-weight:600;min-height:38px;display:flex;gap:5px;align-items:center;color:var(--deep)}
+.copy-time{font-variant-numeric:tabular-nums}
+.copy-time:hover,.clip a:hover{text-decoration:underline;text-underline-offset:4px}
+.link-result:not(:empty){margin:6px 0;font-size:14px;font-weight:600;color:#245540}
+.link-field{display:block;width:100%;min-width:0;padding:10px 12px;border:1px solid var(--muted);background:white;color:var(--ink);border-radius:5px;font:15px/1.4 var(--code)}
+.clip{scroll-margin-top:15px}
 .poster span{position:absolute;top:16px;right:16px;display:grid;place-items:center;width:42px;height:42px;border-radius:100%;background:var(--paper);color:var(--ink);font-size:20px;transition:background .25s,color .25s}
 .poster:focus-visible img,.poster:hover img{transform:scale(1.032)}
 .poster:hover span,.poster:focus-visible span{color:white;background:var(--ink)}
@@ -138,7 +143,7 @@ summary:hover,.jump[open] summary{color:var(--deep)}
   .jump{margin-bottom:15px}
   .jump a{font-size:15px}
   .clip .row{gap:0 15px}
-  .clip .row span{flex-basis:100%}
+  .clip .row>span{flex-basis:100%}
   .related{font-size:18px}
   body{width:90%;max-width:600px}
   header{height:71px}

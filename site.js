@@ -1,5 +1,100 @@
 'use strict'
 const zh=document.documentElement.lang.startsWith('zh')
+// Use the published guide URL even in a local checkout. Never copy its local path.
+function setupClip(clip) {
+  const video=clip.querySelector('video')
+  const button=clip.querySelector('.copy-time')
+  const canonical=document.querySelector('link[rel=canonical]')?.href
+  if (!button || !canonical) return
+  const toggle=document.querySelector('a.translation')
+  const alternate=toggle.href
+  const action=button.querySelector('span')
+  const initial=action.textContent
+  const notice=clip.querySelector('.link-result')
+  const fallback=clip.querySelector('.link-field')
+  const length=Number(video.dataset.end)
+  const timeText=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
+  const exactTime=s=>timeText(s)+String(s).replace(/^\d+/,'')
+  const position=()=>{
+    const t=Math.floor(video.currentTime*1000)/1000
+    return !video.ended && t>0 && t<length ? t : 0
+  }
+  let clearing,revision=0,requested=null
+  function refresh() {
+    const t=position()
+    const value=t ? (zh?'复制当前时间链接 ':'Copy link at ')+timeText(t) : initial
+    if (action.textContent!==value) action.textContent=value
+    if (video.paused && !video.seeking) toggle.href=alternate+(t?'#t='+t:'')
+  }
+  function seek() {
+    if (requested===null) return
+    const time=requested
+    requested=null
+    if (time>=video.duration) return
+    video.pause()
+    video.currentTime=time
+    clip.scrollIntoView({block:'start'})
+    refresh()
+  }
+  function openLink() {
+    const stamp=/^#t=(\d{1,4}(?:\.\d{1,3})?)$/.exec(location.hash)
+    const at=stamp ? Number(stamp[1]) : NaN
+    requested=null
+    toggle.href=alternate
+    if (!(at>=0 && at<length)) return
+    toggle.href=alternate+'#t='+at
+    requested=at
+    if (video.readyState>0) seek()
+    else {
+      video.preload='auto'
+      video.load()
+    }
+  }
+  function clear() {
+    clearTimeout(clearing)
+    fallback.hidden=true
+    fallback.value=''
+    notice.textContent=''
+  }
+  button.addEventListener('click',async()=>{
+    const ticket=++revision
+    clear()
+    const at=position()
+    const link=canonical+(at?'#t='+at:'')
+    try {
+      await navigator.clipboard.writeText(link)
+      if (revision!==ticket) return
+      notice.textContent=at
+        ?(zh?'已复制，打开后从这里看 ':'Link copied · Opens at ')+exactTime(at)
+        :(zh?'已复制案例链接':'Guide link copied')
+      clearing=setTimeout(clear,3300)
+    } catch {
+      if (revision!==ticket) return
+      notice.textContent=zh?'链接已选中，请手动复制。':'Link selected. Copy it manually.'
+      fallback.value=link
+      fallback.hidden=false
+      fallback.focus()
+      fallback.select()
+    }
+  })
+  fallback.addEventListener('keydown',event=>{
+    if(event.key==='Escape') {
+      clear()
+      button.focus()
+    }
+  })
+  for(const name of ['timeupdate','seeked','pause','ended']) video.addEventListener(name,refresh)
+  toggle.addEventListener('click',()=>{
+    const at=position()
+    if (requested===null) toggle.href=alternate+(at?'#t='+at:'')
+  })
+  video.addEventListener('loadedmetadata',seek)
+  window.addEventListener('hashchange',openLink)
+  button.hidden=false
+  openLink()
+}
+for (const clip of document.querySelectorAll('.clip')) setupClip(clip)
+
 for (const outline of document.querySelectorAll('.transcript')) {
   const video=outline.closest('.clip').querySelector('video')
   const moments=[...outline.querySelectorAll('[data-at]')]

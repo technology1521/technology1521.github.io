@@ -42,7 +42,12 @@
     <div class="actions"><a class="open" href="https://technology1521.github.io/patch-reel/#zh">打开 Patch Reel <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/technology1521/patch-reel" aria-label="Patch Reel 源码"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg> GitHub</a><a href="https://github.com/technology1521/patch-reel/releases/latest/download/patch-reel.html" aria-label="Patch Reel 离线 HTML"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg> 离线 HTML</a></div>
     <div class="clip">
       <video width="1920" height="1080" preload="none" controls playsinline muted data-bilingual data-end="12" poster="../../../art/patch-reel.webp" src="../../../video/patch-reel.mp4" aria-label="Patch Reel 操作演示"></video>
-      <div class="row"><span>12 秒 · 示例数据 · 静音</span><a href="../../../video/patch-reel.mp4" download>下载视频 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a></div>
+      <div class="row"><span>12 秒 · 示例数据 · 静音</span>
+        <button type="button" class="copy-time" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M10 6l1.8-1.8a5.65 5.65 0 0 1 8 8L16 16a5.65 5.65 0 0 1-8 0M14 18l-1.8 1.8a5.65 5.65 0 0 1-8-8L8 8a5.65 5.65 0 0 1 8 0"/></svg><span>复制案例链接</span></button>
+        <a href="../../../video/patch-reel.mp4" download>下载视频 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
+      </div>
+      <div class="link-result" role="status" aria-live="polite" aria-atomic="true"></div>
+      <input class="link-field" type="text" readonly hidden aria-label="公开案例链接">
       <details class="transcript"><summary>逐步说明与分段跳转</summary><ol><li><span data-at="0">0:00</span> 在 clock.diff 里选第 2 段改动。</li><li><span data-at="2.46">0:02</span> 把卡片标题改为 9:5 → 9:05。</li><li><span data-at="5.1">0:05</span> 取消勾选「显示路径」，从卡片上隐藏文件名。</li><li><span data-at="7.53">0:07</span> 点击「下载 PNG」，保存两倍尺寸的图片。</li><li><span data-at="9.84">0:09</span> 核对下载结果，新增 2 行、删除 1 行。</li></ol></details></div>
     <h2>同一个文件里有两处修改</h2><p>复制下面的完整补丁。打开 Patch Reel，选中「代码补丁」框里的全部内容，再粘贴替换。保留行首空格，编辑器会显示「1 个文件 · 2 个片段」。</p><figure><figcaption><b>clock.diff</b><button hidden data-copy>复制</button></figcaption><pre tabindex="0"><code>diff --git a/src/clock.js b/src/clock.js
 --- a/src/clock.js

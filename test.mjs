@@ -7,6 +7,17 @@ import { labs, guides } from './labs.mjs'
 const page=path=>readFileSync(new URL('./'+path,import.meta.url),'utf8')
 const siteMap=[...page('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 const urls=new Set(siteMap)
+test('links to a shared moment use a public route and a timestamp within the clip',()=>{
+  const links=[...page('README.md').matchAll(/\]\((https:[^\s()]+\/)#t=(\d+(?:\.\d{1,3})?)\)/g)]
+  assert(links.length>=2)
+  for(const [,url,at] of links) {
+    assert(urls.has(url))
+    const doc=page(url.slice(home.length)+'index.html')
+    assert(doc.includes('rel="canonical" href="'+url+'"'))
+    const duration=Number(doc.match(/<video [^>]*data-end="(\d+)"/)[1])
+    assert(+at>=0 && +at<duration)
+  }
+})
 test('an English and Chinese page for each guide, plus both homepages',()=>{
   assert.equal(urls.size,2*(guides.length+1))
   assert.equal(urls.size,siteMap.length)

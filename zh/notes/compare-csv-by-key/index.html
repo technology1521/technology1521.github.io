@@ -39,7 +39,12 @@
     <div class="actions"><a class="open" href="https://technology1521.github.io/rowshift/?lang=zh">打开 Rowshift <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/technology1521/rowshift" aria-label="Rowshift 源码"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg> GitHub</a><a href="https://github.com/technology1521/rowshift/releases/latest/download/rowshift.html" aria-label="Rowshift 离线 HTML"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg> 离线 HTML</a></div>
     <div class="clip">
       <video width="1920" height="1080" preload="none" controls playsinline muted data-end="12" poster="../../../art/rowshift.webp" src="../../../video/rowshift.mp4" aria-label="Rowshift 操作演示"></video>
-      <div class="row"><span>12 秒 · 示例数据 · 静音</span><a href="../../../video/rowshift.mp4" download>下载视频 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a></div>
+      <div class="row"><span>12 秒 · 示例数据 · 静音</span>
+        <button type="button" class="copy-time" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M10 6l1.8-1.8a5.65 5.65 0 0 1 8 8L16 16a5.65 5.65 0 0 1-8 0M14 18l-1.8 1.8a5.65 5.65 0 0 1-8-8L8 8a5.65 5.65 0 0 1 8 0"/></svg><span>复制案例链接</span></button>
+        <a href="../../../video/rowshift.mp4" download>下载视频 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
+      </div>
+      <div class="link-result" role="status" aria-live="polite" aria-atomic="true"></div>
+      <input class="link-field" type="text" readonly hidden aria-label="公开案例链接">
       </div>
     <h2>复制两张小表</h2><p>打开「对比文件」，把两段内容分别粘贴到前后两个输入框。两家店都卖 A-10，只用商品编号无法唯一确定一条记录。</p><figure><figcaption><b>变更前</b><button hidden data-copy>复制</button></figcaption><pre tabindex="0"><code>SKU,Store,Stock
 A-10,NY,12

@@ -39,7 +39,12 @@
     <div class="actions"><a class="open" href="https://technology1521.github.io/stream-tape/#sample=orbit&amp;event=20&amp;lang=zh">打开 Stream Tape <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/technology1521/stream-tape" aria-label="Stream Tape 源码"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg> GitHub</a><a href="https://github.com/technology1521/stream-tape/releases/latest/download/stream-tape.html" aria-label="Stream Tape 离线 HTML"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg> 离线 HTML</a></div>
     <div class="clip">
       <video width="1920" height="1080" preload="none" controls playsinline muted data-end="12" poster="../../../art/stream-tape.webp" src="../../../video/stream-tape.mp4" aria-label="Stream Tape 操作演示"></video>
-      <div class="row"><span>12 秒 · 示例数据 · 静音</span><a href="../../../video/stream-tape.mp4" download>下载视频 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a></div>
+      <div class="row"><span>12 秒 · 示例数据 · 静音</span>
+        <button type="button" class="copy-time" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M10 6l1.8-1.8a5.65 5.65 0 0 1 8 8L16 16a5.65 5.65 0 0 1-8 0M14 18l-1.8 1.8a5.65 5.65 0 0 1-8-8L8 8a5.65 5.65 0 0 1 8 0"/></svg><span>复制案例链接</span></button>
+        <a href="../../../video/stream-tape.mp4" download>下载视频 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
+      </div>
+      <div class="link-result" role="status" aria-live="polite" aria-atomic="true"></div>
+      <input class="link-field" type="text" readonly hidden aria-label="公开案例链接">
       </div>
     <h2>把例子缩短到四条事件</h2><p>演示链接会停在较长示例的第 20 个事件。打开导入窗口，粘贴下面四段记录。保留段落之间的空行。</p><figure><figcaption><b>模拟 SSE 记录</b><button hidden data-copy>复制</button></figcaption><pre tabindex="0"><code>: t_ms=100
 data: {&quot;choices&quot;:[{&quot;delta&quot;:{&quot;role&quot;:&quot;assistant&quot;}}]}

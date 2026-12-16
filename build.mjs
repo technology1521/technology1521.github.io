@@ -90,7 +90,12 @@ function page(lang, current) {
     const caption=tool.clip?`<a href="${link('captions/'+tool.clip+'.'+lang+'.vtt')}" download>${t('English subtitles','中文字幕')} ${save}</a>`:''
     return `<div class="clip">
       <video width="1920" height="1080" preload="none" controls playsinline muted${tool.scenes&&!tool.clip?' data-bilingual':''} data-end="${length}" poster="${poster}" src="${file}" aria-label="${tool.name} ${t('demonstration','操作演示')}"></video>
-      <div class="row"><span>${length} ${t('seconds · Sample data · No audio','秒 · 示例数据 · 静音')}</span>${caption}<a href="${file}" download>${t('Save video','下载视频')} ${save}</a></div>
+      <div class="row"><span>${length} ${t('seconds · Sample data · No audio','秒 · 示例数据 · 静音')}</span>
+        <button type="button" class="copy-time" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M10 6l1.8-1.8a5.65 5.65 0 0 1 8 8L16 16a5.65 5.65 0 0 1-8 0M14 18l-1.8 1.8a5.65 5.65 0 0 1-8-8L8 8a5.65 5.65 0 0 1 8 0"/></svg><span>${t('Copy guide link','复制案例链接')}</span></button>
+        ${caption}<a href="${file}" download>${t('Save video','下载视频')} ${save}</a>
+      </div>
+      <div class="link-result" role="status" aria-live="polite" aria-atomic="true"></div>
+      <input class="link-field" type="text" readonly hidden aria-label="${t('Public guide link','公开案例链接')}">
       ${chapters(tool)}</div>`
   }
   const article=tool=>`<article class="note">
