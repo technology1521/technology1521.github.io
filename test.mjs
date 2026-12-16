@@ -161,6 +161,20 @@ test('the first stroke appears five columns in and both saved PNGs match the aud
     assert(page(prefix+'notes/redact-a-screenshot/index.html').includes('../'+mask.note+'/index.html'))
   }
 })
+test('both rule experiments link to the exact public demo and explain the control group',()=>{
+  for(const prefix of ['','zh/']){
+    const html=page(prefix+'notes/check-the-checks/index.html')
+    assert(urls.has(home+prefix+'notes/check-the-checks/'))
+    assert(html.includes(home+'prompt-race/#checks'+(prefix?'-zh':'')+'"'))
+    assert(html.includes('node examples/check-the-checks/days.mjs'))
+    for(const path of ['same-score','blind-review']) {
+      assert(page(prefix+'notes/'+path+'/index.html').includes('../check-the-checks/index.html'))
+    }
+    const rows=Array.from(html.matchAll(/<td>(\d) \/ 3<\/td>/g),row=>Number(row[1]))
+    assert.deepEqual(rows,[3,0,2,3])
+    assert(html.includes('1<mark>30 days</mark>'))
+  }
+})
 test('the ferry board uses the same PNG inputs and GIF as the published Frame Delta example',()=>{
   for(const [file,digest] of Object.entries({
     'before.png':'e21a517e0a98e7eb3f3bb852b1dc85afe21b040e5d4f894ec6a91726e5e23d80',

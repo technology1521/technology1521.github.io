@@ -1,0 +1,30 @@
+.rule-card{border:2px solid #172f2b;border-radius:18px;box-shadow:4px 5px 0 #172f2b;background:#fffdf6;color:#172f2b;overflow:hidden;margin:35px 5px 30px 0}
+.rule-paper{padding:clamp(16px,4vw,32px)}
+.rule-label,.rule-head,.day-results span{font:600 15px/1.5 var(--wide)}
+.rule-label{display:flex;align-items:center;gap:10px;color:#47605a}
+.rule-label:before{content:"";width:13px;height:13px;background:repeating-conic-gradient(#c43b1b 0 25%,transparent 0 50%) 0 0/8px 8px}
+.rule-quote,.rule-note blockquote{font:700 clamp(23px,4.3vw,38px)/1.25 Georgia,serif;margin:14px 0 0}
+.rule-quote span{white-space:nowrap}
+.rule-note mark{background:#ffd568;color:inherit}
+.rule-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.rule-head output{font:700 24px/1 var(--code)}
+.rule-edit{margin-top:22px;padding-top:17px;border-top:1px dashed #9aaba4}
+.rule-edit input{width:100%;min-height:44px;accent-color:#175849;margin:0;cursor:pointer}
+.day-presets{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.day-presets button{font:600 16px var(--code);padding:0;min-height:44px;border:1px solid #a3b3ac;border-radius:7px;background:transparent;color:inherit;cursor:pointer}
+.day-presets button[aria-pressed=true]{background:#172f2b;color:white;border-color:#172f2b}
+.day-presets button:hover{border-color:#172f2b;box-shadow:inset 0 0 0 1px #172f2b}
+.day-results{display:grid;grid-template-columns:1fr 1fr;background:#172f2b;gap:2px;border-top:2px solid #172f2b}
+.day-results div{display:grid;gap:6px;justify-items:start;background:#f2f4ec;min-width:0;padding:clamp(9px,2vw,20px)}
+.day-results code{font:600 clamp(13px,2.8vw,18px)/1.5 var(--code);background:none;padding:0}
+.day-results b{font-size:18px;border-radius:4px;margin-top:6px;padding:5px 10px}
+.day-results [data-pass=true]{background:#99e3c9}
+.day-results [data-pass=false]{background:#ffb18b}
+.rule-sweep{border-block:1px solid var(--line);margin-top:25px}
+.rule-sweep summary{cursor:pointer;font-weight:650;padding:16px 0;line-height:1.5}
+.rule-sweep p{margin-top:0}
+.rule-note .actions{margin:20px 0 34px}
+.rule-note blockquote{border-left:4px solid #709b8e;padding-left:18px;font-size:clamp(23px,3vw,28px);line-height:1.45}
+.rule-note caption{text-align:left;font-size:16px;line-height:1.55;color:var(--muted);margin-bottom:8px}
+.rule-note table{width:100%}
+@media(max-width:465px){.day-presets{grid-template-columns:repeat(3,1fr)}.rule-note .actions{gap:8px 16px}.rule-quote{font-size:24px}.day-results span{font-size:14px}}

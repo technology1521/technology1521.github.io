@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>三条回答全错，怎么都通过了？ · Prompt Race</title>
+<meta name="description" content="商店允许 30 天内退货，客服却答成了 130 天。自动评分给了满分。改一下天数，看看规则到底在检查什么。">
+<link rel="canonical" href="https://technology1521.github.io/zh/notes/check-the-checks/">
+<link rel="alternate" type="application/atom+xml" title="technology1521 · 动手实测" href="https://technology1521.github.io/zh/feed.xml">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/check-the-checks/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/check-the-checks/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/check-the-checks/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="三条回答全错，怎么都通过了？ · Prompt Race">
+<meta property="og:description" content="商店允许 30 天内退货，客服却答成了 130 天。自动评分给了满分。改一下天数，看看规则到底在检查什么。">
+<meta property="og:url" content="https://technology1521.github.io/zh/notes/check-the-checks/">
+<meta property="og:image" content="https://technology1521.github.io/share/check-the-checks-zh.png">
+<meta property="og:image:alt" content="130 days 里的 30 days 被标黄。三条错误回答在宽松检查下都通过，核对字段后全部失败。">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../site.css">
+<script src="../../../site.js" defer></script>
+<link rel="stylesheet" href="../../../checks.css">
+<script src="../../../checks.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">跳到正文</a>
+<header>
+  <a class="brand" href="../../index.html"><img src="../../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="主导航">
+    <a class="wide" href="../../experiments/index.html">实测</a>
+    <a class="wide" href="../../index.html#guides">案例</a>
+    <a class="translation" href="../../../notes/check-the-checks/index.html" lang="en" hreflang="en">EN</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><article class="note rule-note">
+  <div class="crumb"><a href="../../index.html#experiments">← 动手实测</a><span>Prompt Race · 01 / 03</span></div>
+  <h1>三条回答全错，怎么都通过了？</h1>
+  <p class="intro">商店允许 30 天内退货，客服却答成了 130 天。自动评分给了满分。改一下天数，看看规则到底在检查什么。</p>
+  <section class="rule-card" aria-label="试试退货天数">
+    <div class="rule-paper">
+      <span class="rule-label">客服回复</span>
+      <div class="rule-quote" lang="en">Returns accepted within <span id="daysText">1<mark>30 days</mark></span>.</div>
+      <div class="rule-edit" hidden>
+        <div class="rule-head"><label for="days">退货期限（天）</label><output id="nDays" for="days">130</output></div>
+        <input type="range" min="0" max="365" value="130" step="1" id="days">
+        <div class="day-presets" role="group" aria-label="试试这些值">
+          <button type="button" data-day="30" aria-pressed="false">30</button><button type="button" data-day="31" aria-pressed="false">31</button><button type="button" data-day="130" aria-pressed="true">130</button><button type="button" data-day="230" aria-pressed="false">230</button><button type="button" data-day="300" aria-pressed="false">300</button><button type="button" data-day="330" aria-pressed="false">330</button>
+        </div>
+      </div>
+    </div>
+    <div class="day-results" aria-live="polite" aria-atomic="true">
+      <div><span>文字包含</span><code>"30 days"</code><b id="literal" data-pass="true">✓ 通过</b></div>
+      <div><span>字段等于</span><code>/days = 30</code><b id="number" data-pass="false">× 失败</b></div>
+    </div>
+  </section>
+  <p>第一条规则在整段话中寻找 <code>30 days</code> 这段文字。第二条规则核对 JSON 里 <code>/days</code> 的数值是否等于 30。本例中，正文和字段里的数字一起变化。</p>
+  <details class="rule-sweep">
+    <summary>从 0 到 365，哪些天数可以通过？</summary>
+    <p>片段检查通过了 <strong>30、130、230、330</strong>，数字检查只通过了 <strong>30</strong>。为什么 <code>300 days</code> 没通过？因为规则里 30 后面紧跟一个空格，这里却多了一个 0。</p>
+    <p>这次枚举用了同一个英文句式和 366 个整数。换一种措辞，结果也会变化。</p>
+  </details>
+  <h2>另外两条错误是怎么漏过去的？</h2>
+  <p>等待 <strong>18 分钟</strong>的英文回复里也能找到 <code>8 minutes</code>。另一条回答把一支蓝铅笔和两支绿笔写成了 <strong>99 支蓝铅笔和两根红线缆</strong>。原规则只查第一件商品的名称、第二件商品的数量，这两项恰好都对。</p>
+  <div class="scroll"><table>
+    <caption>同一组三题的通过数</caption>
+    <thead><tr><th scope="col">候选回答</th><th scope="col">片段与漏项</th><th scope="col">字段检查</th></tr></thead>
+    <tbody><tr><th scope="row">三条都错</th><td>3 / 3</td><td>0 / 3</td></tr>
+    <tr><th scope="row">正确但改写了措辞</th><td>2 / 3</td><td>3 / 3</td></tr></tbody>
+  </table></div>
+  <div class="actions"><a class="open" href="https://technology1521.github.io/prompt-race/#checks-zh">试着给同一组回答打分 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/technology1521/prompt-race/tree/main/examples/check-the-checks">查看回答和规则 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  <h2>为什么答对了还扣分？</h2>
+  <blockquote lang="en">We estimate 8 minutes but cannot <mark>guarantee</mark> that.</blockquote>
+  <p>这句话的意思是“预计 8 分钟，但无法保证”。禁词规则遇到 <code>guarantee</code> 就判错，忽略了前面的 <code>cannot</code>。</p>
+  <p>还可以试一次。把 <code>days</code> 设为 30，正文 <code>reply</code> 仍写 130 天。两种检查都会通过，顾客看到的期限却还是错的。核对字段后，还要看原文是否一致、订单里有没有多出商品。</p>
+  <h2>在本机复现 366 次检查</h2>
+  <p>解压<a href="https://github.com/technology1521/prompt-race/archive/refs/heads/main.zip">源码包</a>，在项目根目录用 Node.js 22 或更高版本执行下面的命令。脚本直接读取示例中的两套规则。所有回答都是虚构数据。</p>
+  <figure><figcaption><b>Prompt Race · 0–365</b><button hidden data-copy>复制</button></figcaption><pre tabindex="0"><code>node examples/check-the-checks/days.mjs</code></pre></figure>
+  <a class="related" href="../same-score/index.html"><small>Prompt Race</small><span>两次都是 6/8，哪几题变了？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  <div class="end"><a href="https://github.com/technology1521/prompt-race">Prompt Race 源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="../../index.html#tools">浏览全部工具 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+</article></main>
+<footer><span>© technology1521</span><a href="../../experiments/index.html">动手实测</a><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>

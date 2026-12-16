@@ -13,6 +13,7 @@ import { chunk, chunkPage } from './chunk.mjs'
 import { orders, ordersPage } from './orders.mjs'
 import { drift, driftPage } from './drift.mjs'
 import { ferry, ferryPage } from './ferry.mjs'
+import { checks, checksPage } from './checks.mjs'
 import { challenge, practicePage } from './challenge.mjs'
 const root=dirname(fileURLToPath(import.meta.url))
 const check=process.argv.includes('--check')
@@ -50,7 +51,7 @@ function page(lang, current) {
   const categories={all:t('All tools','全部工具'),visual:t('Creative','创作'),developer:t('Developer','开发'),data:t('Data','数据')}
   const href=home+dir
   const cover=current===challenge?'challenge-'+lang:coverFor(current,lang)
-  const moduleName=new Map([[chunk,'chunk'],[orders,'orders'],[drift,'drift'],[challenge,'challenge'],[ferry,'ferry']]).get(current)
+  const moduleName=new Map([[chunk,'chunk'],[orders,'orders'],[drift,'drift'],[challenge,'challenge'],[ferry,'ferry'],[checks,'checks']]).get(current)
   const allStudies=`<a class="see-studies" href="${index(lang,directory)}">${t('All experiments','全部实测')} ${next}</a>`
   const quiz=`<a class="see-studies" href="${index(lang,challenge)}">${t('Try six puzzles','挑战六道题')} ${next}</a>`
   const image=tool=>`<img width="1000" height="510" alt="" src="${link('art/'+tool.id+'.webp')}">`
@@ -154,6 +155,7 @@ function page(lang, current) {
       return practicePage({lang,index,link,arrow,next,resources})
     }
     if(current===ferry)return ferryPage(articleFor('frame-delta'))
+    if(current===checks)return checksPage(articleFor('prompt-race'))
     if(current===chunk)return chunkPage(articleFor('stream-tape'))
     if(current===orders)return ordersPage(articleFor('rowshift'))
     if(current===drift)return driftPage(articleFor('subtitle-loom'))

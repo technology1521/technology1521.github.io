@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>How did three wrong answers get 3/3? · Prompt Race</title>
+<meta name="description" content="The store accepts returns for 30 days. Its chatbot offers 130. An automated check says the answer passed. Try changing the number to see what the rule actually checks.">
+<link rel="canonical" href="https://technology1521.github.io/notes/check-the-checks/">
+<link rel="alternate" type="application/atom+xml" title="technology1521 · Experiments" href="https://technology1521.github.io/feed.xml">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/check-the-checks/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/check-the-checks/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/check-the-checks/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How did three wrong answers get 3/3? · Prompt Race">
+<meta property="og:description" content="The store accepts returns for 30 days. Its chatbot offers 130. An automated check says the answer passed. Try changing the number to see what the rule actually checks.">
+<meta property="og:url" content="https://technology1521.github.io/notes/check-the-checks/">
+<meta property="og:image" content="https://technology1521.github.io/share/check-the-checks-en.png">
+<meta property="og:image:alt" content="The words 30 days are highlighted inside 130 days. Three wrong answers pass the partial checks and fail the field checks.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../site.js" defer></script>
+<link rel="stylesheet" href="../../checks.css">
+<script src="../../checks.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <a class="brand" href="../../index.html"><img src="../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="Main">
+    <a class="wide" href="../../experiments/index.html">Experiments</a>
+    <a class="wide" href="../../index.html#guides">Guides</a>
+    <a class="translation" href="../../zh/notes/check-the-checks/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><article class="note rule-note">
+  <div class="crumb"><a href="../../index.html#experiments">← Experiments</a><span>Prompt Race · 01 / 03</span></div>
+  <h1>How did three wrong answers get 3/3?</h1>
+  <p class="intro">The store accepts returns for 30 days. Its chatbot offers 130. An automated check says the answer passed. Try changing the number to see what the rule actually checks.</p>
+  <section class="rule-card" aria-label="Test a return period">
+    <div class="rule-paper">
+      <span class="rule-label">Chatbot reply</span>
+      <div class="rule-quote" lang="en">Returns accepted within <span id="daysText">1<mark>30 days</mark></span>.</div>
+      <div class="rule-edit" hidden>
+        <div class="rule-head"><label for="days">Return period in days</label><output id="nDays" for="days">130</output></div>
+        <input type="range" min="0" max="365" value="130" step="1" id="days">
+        <div class="day-presets" role="group" aria-label="Try a value">
+          <button type="button" data-day="30" aria-pressed="false">30</button><button type="button" data-day="31" aria-pressed="false">31</button><button type="button" data-day="130" aria-pressed="true">130</button><button type="button" data-day="230" aria-pressed="false">230</button><button type="button" data-day="300" aria-pressed="false">300</button><button type="button" data-day="330" aria-pressed="false">330</button>
+        </div>
+      </div>
+    </div>
+    <div class="day-results" aria-live="polite" aria-atomic="true">
+      <div><span>Text contains</span><code>"30 days"</code><b id="literal" data-pass="true">✓ Pass</b></div>
+      <div><span>Field equals</span><code>/days = 30</code><b id="number" data-pass="false">× Fail</b></div>
+    </div>
+  </section>
+  <p>The first check looks for the exact phrase <code>30 days</code> anywhere in the reply. The second compares the number in the JSON field <code>/days</code> with 30. Here the slider changes both values together.</p>
+  <details class="rule-sweep">
+    <summary>Which values pass between 0 and 365?</summary>
+    <p>The phrase matches <strong>30, 130, 230 and 330</strong>. The number check accepts only <strong>30</strong>. In <code>300 days</code> the zero after 30 breaks the match. The space is part of the rule.</p>
+    <p>We tested all 366 whole numbers with one fixed sentence. A different sentence can give different results.</p>
+  </details>
+  <h2>Two more ways to lose a fact</h2>
+  <p>A wait of <strong>18 minutes</strong> contains the words <code>8 minutes</code>. An order for one blue pencil and two green pens turns into <strong>99 blue pencils and two red cables</strong>. The original rules checked only the first product name and the second quantity. Both still match.</p>
+  <div class="scroll"><table>
+    <caption>Cases passed out of three</caption>
+    <thead><tr><th scope="col">Answers</th><th scope="col">Partial checks</th><th scope="col">Field checks</th></tr></thead>
+    <tbody><tr><th scope="row">Three wrong answers</th><td>3 / 3</td><td>0 / 3</td></tr>
+    <tr><th scope="row">Correct, reworded</th><td>2 / 3</td><td>3 / 3</td></tr></tbody>
+  </table></div>
+  <div class="actions"><a class="open" href="https://technology1521.github.io/prompt-race/#checks">Score the same answers <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/technology1521/prompt-race/tree/main/examples/check-the-checks">Answers and rules <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  <h2>Why did a correct reply lose a point?</h2>
+  <blockquote lang="en">We estimate 8 minutes but cannot <mark>guarantee</mark> that.</blockquote>
+  <p>The reply avoids making a promise. The exclusion rule rejects any mention of <code>guarantee</code>, even when the previous word is <code>cannot</code>.</p>
+  <p>Try one more change. Keep <code>days</code> at 30 and write 130 days in <code>reply</code>. Both checks now pass. A person reading the message would still see the wrong deadline. Review the wording and check that every ordered item is present.</p>
+  <h2>Reproduce all 366 results</h2>
+  <p>Extract the <a href="https://github.com/technology1521/prompt-race/archive/refs/heads/main.zip">source ZIP</a>. From the project root, run the following with Node.js 22 or newer. The script uses the same two rules from the example. All answers are fictional.</p>
+  <figure><figcaption><b>Prompt Race · 0–365</b><button hidden data-copy>Copy</button></figcaption><pre tabindex="0"><code>node examples/check-the-checks/days.mjs</code></pre></figure>
+  <a class="related" href="../same-score/index.html"><small>Prompt Race</small><span>Two runs scored 6/8. What changed?</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  <div class="end"><a href="https://github.com/technology1521/prompt-race">Prompt Race source <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="../../index.html#tools">Browse all tools <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+</article></main>
+<footer><span>© technology1521</span><a href="../../experiments/index.html">Experiments</a><a href="https://github.com/technology1521/technology1521.github.io">Site source <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>
