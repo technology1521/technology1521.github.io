@@ -1,4 +1,4 @@
-// The examples below contain only the tools’ built-in, synthetic data.
+// All examples use fictional data, either built into the tool or supplied in the guide.
 export const tools = [
   {
     id:'commit-vinyl', name:'Commit Vinyl', category:'visual', medium:'GIT → SVG / PNG',
@@ -59,6 +59,39 @@ export const tools = [
     intro:['A status light changes every time a boarding pass loads. Exclude its 21 × 21 square and inspect three remaining edits.','船票右上角的状态灯每次加载都会变。排除这个 21 × 21 的小方块，再看还剩哪三处变化。'],
     anchor:lang=>'#'+lang,
     note:'ignore-moving-pixels',
+  },
+  {
+    id:'patch-reel', name:'Patch Reel', category:'developer', medium:'GIT DIFF → SVG / PNG',
+    description:['Choose one change from a Git diff and save it as an image for your README.','从 Git 补丁里选一段改动，导出 SVG 或 PNG 插进 README。'],
+    title:['How do you show one Git change in a README?','怎么把一段 Git 改动放进 README？'],
+    intro:['A clock shows 9:5 instead of 9:05. Pick the fix from a two-part Git diff, hide the filename and export a PNG for your README.','时钟把九点零五分显示成了 9:5。用 Patch Reel 从两处改动里选出让分钟补零的那一段，隐藏文件名，做成 README 配图。'],
+    coverAlt:['A filmstrip shows the clock display changing from 9:5 to 9:05.','胶片上的翻页时钟从 9:5 变成 9:05。'],
+    anchor:lang=>'#'+lang,
+    note:'git-diff-card',
+    duration:12,
+    scenes:[
+      [0, 'Choose the second hunk in clock.diff.', '在 clock.diff 里选第 2 段改动。'],
+      [2.46, 'Enter the card title 9:5 → 9:05.', '把卡片标题改为 9:5 → 9:05。'],
+      [5.1, 'Clear Show path to hide the filename on the card.', '取消勾选「显示路径」，从卡片上隐藏文件名。'],
+      [7.53, 'Save the double-size PNG.', '点击「下载 PNG」，保存两倍尺寸的图片。'],
+      [9.84, 'Check the result for two additions and one deletion.', '核对下载结果，新增 2 行、删除 1 行。']
+    ]
+  },
+  {
+    id:'cuefold', name:'Cuefold', category:'visual', medium:'AUDIO → TXT / VTT',
+    description:['Mark podcast chapters on a waveform and export timestamps or WebVTT.','听播客时在波形上标出章节，导出时间戳列表或 WebVTT。'],
+    title:['Where does a new podcast chapter end?','给播客补一章，结束时间怎么算？'],
+    intro:['Add Harbor Lights to a 36-second sample. Move its start to 15 seconds and check why the WebVTT chapter ends at 18 seconds.','给 36 秒的示例曲补上 Harbor Lights 这一章。把起点改到第 15 秒，再看导出的 WebVTT 为什么在第 18 秒结束这一章。'],
+    coverAlt:['A lighthouse above five waveform markers. Chapter 3 starts at 00:15.','灯塔下的波形有五处标记，第 3 章从 00:15 开始。'],
+    anchor:lang=>'#'+lang,
+    note:'podcast-chapters',
+    duration:12,
+    scenes:[
+      [0, 'Press M at 00:14.250 to add a chapter.', '在 00:14.250 按 M 添加章节。'],
+      [3, 'Name the new chapter Harbor Lights.', '把新章节命名为 Harbor Lights。'],
+      [5.75, 'Change its start time to 00:15 and press Enter.', '把开始时间改成 00:15，按回车确认。'],
+      [8.45, 'Check that Harbor Lights runs from 15 to 18 seconds in WebVTT.', '在 WebVTT 中核对 Harbor Lights 从第 15 秒到第 18 秒。']
+    ]
   }
 ]
 export const home = 'https://technology1521.github.io/'

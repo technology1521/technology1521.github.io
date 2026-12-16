@@ -55,7 +55,7 @@ test('relative links work from a local checkout and translations agree',()=>{
       assert(urls.has(target))
       assert.equal(target,home+(lang==='zh-CN'?'zh/':'')+url.slice(home.length).replace(/^zh\//,''))
     }
-    for(const [,value] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+    for(const [,value] of html.matchAll(/(?:href|src|poster)="([^"]+)"/g)){
       const target=new URL(value,file)
       if(target.protocol==='file:'){
         assert(existsSync(target)&&statSync(target).isFile(),value)
@@ -80,4 +80,38 @@ test('worked examples reproduce the published numbers',()=>{
   assert.deepEqual(times.slice(1).map((x,i)=>x-times[i]),[240,820,30])
   const mapped=600+(8520-972)*(48600-600)/(49932-972)
   assert.equal(mapped,8000)
+})
+test('the clock patch has two valid hunks and the second changes only the minute formatting',()=>{
+  const parts=examples['git-diff-card'].trimEnd().split(/^@@ /m)
+  assert.equal(parts.length,3)
+  const groups=parts.slice(1).map(part=>{
+    const [header,...rows]=part.trimEnd().split('\n')
+    const [,oldCount,newCount]=header.match(/^-\d+,(\d+) \+\d+,(\d+) @@$/)
+    assert(rows.every(line=>/^[ +-]/.test(line)))
+    assert.equal(rows.filter(line=>!line.startsWith('+')).length,Number(oldCount))
+    assert.equal(rows.filter(line=>!line.startsWith('-')).length,Number(newCount))
+    return rows
+  })
+  assert(groups[0].some(row=>row.includes('Local time')))
+  assert.deepEqual(groups[1].filter(row=>row.startsWith('+')),['+  const mm = String(m).padStart(2, "0")','+  return h + ":" + mm'])
+  assert.deepEqual(groups[1].filter(row=>row.startsWith('-')),['-  return h + ":" + m'])
+  assert.equal('9:'+String(5).padStart(2,'0'),'9:05')
+})
+test('the bilingual case studies preserve the copyable input and the three-second chapter',()=>{
+  const chapter=examples['podcast-chapters']
+  assert.equal(chapter,'00:00:15.000 --> 00:00:18.000\nHarbor Lights')
+  for(const prefix of ['','zh/'])for(const id of ['patch-reel','cuefold']){
+    const tool=tools.find(t=>t.id===id)
+    const html=page(prefix+'notes/'+tool.note+'/index.html')
+    const code=html.match(/<pre[^>]*><code>([\s\S]*?)<\/code>/)[1]
+    assert.equal(code.replaceAll('&gt;','>').replaceAll('&quot;','"'),examples[tool.note])
+    assert(html.includes('href="'+home+id+'/#'+(prefix?'zh':'en')+'"'))
+    assert(html.includes('property="og:image" content="'+home+'share/'+id+'.png"'))
+    const cover=readFileSync(new URL('./share/'+id+'.png',import.meta.url))
+    assert.deepEqual([cover.readUInt32BE(16),cover.readUInt32BE(20)],[1200,630])
+    assert(cover.length<1000000)
+    const starts=[...html.matchAll(/data-at="([\d.]+)"/g)].map(m=>Number(m[1]))
+    assert(starts.length>=4&&starts[0]===0)
+    assert(starts.every((t,i)=>t<12&&(!i||t>starts[i-1])))
+  }
 })

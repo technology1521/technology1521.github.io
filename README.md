@@ -2,7 +2,7 @@
 
 [English](https://technology1521.github.io/) · [简体中文](https://technology1521.github.io/zh/) · [MIT license](LICENSE)
 
-A bilingual collection of local-first browser tools and reproducible examples. Each guide starts with a small fictional input you can inspect. The catalogue has no external dependencies, analytics or service worker.
+Try 10 open-source browser tools with 13 worked examples in English and Chinese. Each guide uses fictional data you can inspect. The catalogue has no external dependencies, analytics or service worker.
 
 [Download the offline collection](https://github.com/technology1521/technology1521.github.io/releases/latest/download/offline-tools.zip) · [Release notes and checksums](https://github.com/technology1521/technology1521.github.io/releases/latest)
 
@@ -20,10 +20,12 @@ Extract `offline-tools.zip` and open `index.html`. Each tool also runs as a stan
 | [Prompt Race](https://technology1521.github.io/prompt-race/) | [Two runs with the same score](https://technology1521.github.io/notes/same-score/) |
 | [Shape Merge](https://technology1521.github.io/shape-merge/) | [Optional fields and explicit nulls](https://technology1521.github.io/notes/optional-or-null/) |
 | [Frame Delta](https://technology1521.github.io/frame-delta/) | [Ignore a changing status light](https://technology1521.github.io/notes/ignore-moving-pixels/) |
+| [Patch Reel](https://technology1521.github.io/patch-reel/#en) | [Turn one Git change into a README image](https://technology1521.github.io/notes/git-diff-card/) |
+| [Cuefold](https://technology1521.github.io/cuefold/#en) | [Mark a three-second podcast chapter](https://technology1521.github.io/notes/podcast-chapters/) |
 
 ## Short walkthroughs
 
-Choose a time in the transcript to replay a step. The clips show the Chinese interface. Each walkthrough includes a written explanation and downloadable WebVTT subtitles in both languages.
+Choose a time in the transcript to replay a step. The three walkthroughs below show the Chinese interface and include downloadable WebVTT subtitles in both languages. The Patch Reel and Cuefold guides have bilingual video labels and a transcript in each language.
 
 | English | 简体中文 |
 | --- | --- |
@@ -46,6 +48,8 @@ node --test test.mjs
 The generator writes both languages, canonical links, alternate links and the sitemap. A guide should include a result the reader can verify and a limit of the method.
 
 ## 中文说明
+
+作品集包含 10 款工具、13 篇中文案例。试试用 [Patch Reel](https://technology1521.github.io/patch-reel/#zh) [把一段 Git 改动做成配图](https://technology1521.github.io/zh/notes/git-diff-card/)，或用 [Cuefold](https://technology1521.github.io/cuefold/#zh) [给播客加一章](https://technology1521.github.io/zh/notes/podcast-chapters/)。
 
 [下载离线合集和演示视频](https://github.com/technology1521/technology1521.github.io/releases/latest/download/offline-tools.zip)，完整解压后打开 `zh.html`。也可以从作品集单独下载每款工具的离线 HTML。
 

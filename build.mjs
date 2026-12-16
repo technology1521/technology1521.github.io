@@ -32,7 +32,9 @@ function page(lang, current) {
   const link=target=>posix.relative(dir||'.',target)||'.'
   const index=(lng,tool)=>link(pathFor(lng,tool)+'index.html')
   const title=current?current.title[i]+' · '+current.name:t('Offline tools for local files','离线工具箱')+' · technology1521'
-  const summary=current?current.intro[i]:t('Open-source browser tools for screenshot comparison, Git art, photo palettes, CSV comparison, streaming logs, bilingual subtitles, AI evaluation and JSON types.','核对截图差异、用 Git 记录制作唱片封面、从照片取色、对比 CSV、回放流式日志、校正双语字幕、盲评 AI 回复、从 JSON 推导类型。浏览器里直接试用，下载后也能离线运行。')
+  const summary=current?current.intro[i]:t(
+    tools.length+' offline tools for Git diff images, podcast chapters, CSV and screenshot comparison, AI evaluation, JSON types, SSE logs, Git art, palettes and subtitles.',
+    tools.length+' 款开源离线工具。用 Git 改动做配图、标记播客章节、对比 CSV 和截图、盲评 AI 回复、从 JSON 推导类型、回放流式日志、制作 Git 唱片封面、从照片取色和校正字幕。')
   const alt=t('zh','en')
   const langName=t('zh-CN','en')
   const categories={all:t('All tools','全部工具'),visual:t('Creative','创作'),developer:t('Developer','开发'),data:t('Data','数据')}
@@ -57,7 +59,7 @@ function page(lang, current) {
   const start=`<section class="headline">
     <h1>${t('Offline tools','离线工具箱')}<span class="dot">.</span></h1>
     <div class="takeaway">
-      <p>${t('Try a sample in your browser or download the offline collection. Your files stay on your device.','点开示例直接试用，或下载离线合集。文件只在本机处理。')}</p>
+      <p>${t('Try '+tools.length+' open-source tools in your browser or download the collection. Your files stay on your device.','在线试用 '+tools.length+' 款开源工具，或下载离线合集。文件只在本机处理。')}</p>
       <div class="bundle">
         <a href="${profile}/technology1521.github.io/releases/latest/download/offline-tools.zip">${save} ${t('Download ZIP','下载离线合集')}</a>
         <a href="${profile}/technology1521.github.io/releases/latest">${t('Setup & checksums','使用与校验')} ${arrow}</a>
@@ -87,7 +89,7 @@ function page(lang, current) {
     const poster=link(zh&&tool.clip?'share/'+tool.clip+'.png':'art/'+tool.id+'.webp')
     const caption=tool.clip?`<a href="${link('captions/'+tool.clip+'.'+lang+'.vtt')}" download>${t('English subtitles','中文字幕')} ${save}</a>`:''
     return `<div class="clip">
-      <video width="1920" height="1080" preload="none" controls playsinline muted data-end="${length}" poster="${poster}" src="${file}" aria-label="${tool.name} ${t('demonstration','操作演示')}"></video>
+      <video width="1920" height="1080" preload="none" controls playsinline muted${tool.scenes&&!tool.clip?' data-bilingual':''} data-end="${length}" poster="${poster}" src="${file}" aria-label="${tool.name} ${t('demonstration','操作演示')}"></video>
       <div class="row"><span>${length} ${t('seconds · Sample data · No audio','秒 · 示例数据 · 静音')}</span>${caption}<a href="${file}" download>${t('Save video','下载视频')} ${save}</a></div>
       ${chapters(tool)}</div>`
   }
@@ -118,7 +120,10 @@ function page(lang, current) {
 <meta property="og:title" content="${e(title)}">
 <meta property="og:description" content="${e(summary)}">
 <meta property="og:url" content="${href}">
-<meta property="og:image" content="${home}share/${cover}.png">
+<meta property="og:image" content="${home}share/${cover}.png">${current?.coverAlt?`
+<meta property="og:image:alt" content="${e(current.coverAlt[i])}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">`:''}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${link('icon.svg')}" type="image/svg+xml">
 <link rel="stylesheet" href="${link('site.css')}">

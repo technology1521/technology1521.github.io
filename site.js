@@ -5,7 +5,7 @@ for (const outline of document.querySelectorAll('.transcript')) {
   const moments=[...outline.querySelectorAll('[data-at]')]
   const track=typeof VTTCue==='function' && typeof video.addTextTrack==='function'
     ?video.addTextTrack('subtitles',zh?'中文':'English',zh?'zh':'en'):null
-  if (track) track.mode=zh?'hidden':'showing'
+  if (track) track.mode=zh||video.hasAttribute('data-bilingual')?'hidden':'showing'
   const rows=moments.map((stamp,i)=>{
     const item=stamp.parentNode
     const label=item.lastChild.textContent.trim()

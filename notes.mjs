@@ -1,6 +1,24 @@
 import { home } from './catalogue.mjs'
 
 export const examples = {
+  'git-diff-card':[
+    'diff --git a/src/clock.js b/src/clock.js',
+    '--- a/src/clock.js',
+    '+++ b/src/clock.js',
+    '@@ -1,3 +1,3 @@',
+    ' export function label() {',
+    '-  return "Time"',
+    '+  return "Local time"',
+    ' }',
+    '@@ -12,3 +12,4 @@',
+    ' export function time(h, m) {',
+    '-  return h + ":" + m',
+    '+  const mm = String(m).padStart(2, "0")',
+    '+  return h + ":" + mm',
+    ' }',
+    ''
+  ].join('\n'),
+  'podcast-chapters':'00:00:15.000 --> 00:00:18.000\nHarbor Lights',
   'optional-or-null':[
     '{"voyage":"HB-17","pier":"D4","eta":"08:55","fare":9,"crew":[{"name":"Ada","role":"pilot"},{"name":"Kai"}]}',
     '{"voyage":"HB-21","eta":null,"fare":"12.50","crew":[{"name":"Jin","role":null}]}',
@@ -21,6 +39,28 @@ export function note(tool, lang) {
   const block=(label,value)=>`<figure><figcaption><b>${label}</b><button hidden data-copy>${t('Copy','复制')}</button></figcaption><pre tabindex="0"><code>${escape(value)}</code></pre></figure>`
   const tryLink=(anchor,label)=>`<a href="${escape(home+tool.id+'/#'+anchor+'&lang='+lang)}">${label} ↗</a>`
   switch (tool.note) {
+    case 'git-diff-card':
+      return [
+        h(t('Start with two changes in one file','同一个文件里有两处修改')),
+        p(t('Copy the entire sample below. Open Patch Reel and replace the contents of <b>Unified diff</b> with it. Keep the leading spaces. The editor should show <b>1 file · 2 hunks</b>.','复制下面的完整补丁。打开 Patch Reel，选中「代码补丁」框里的全部内容，再粘贴替换。保留行首空格，编辑器会显示「1 个文件 · 2 个片段」。')),
+        block('clock.diff',examples[tool.note]),
+        h(t('Pick the change that fixes the clock','选出修正时间的那一段')),
+        p(t('A hunk groups nearby edits. The first hunk changes the label from “Time” to “Local time”. In <b>Hunk</b>, select <b>2 / 2</b>. Look for <code>padStart(2, "0")</code>. It pads a single minute digit with a zero, so five past nine reads <code>9:05</code>.','一个片段包含位置相近的改动。第一段把 “Time” 改成 “Local time”。在「改动片段」里选 <b>2 / 2</b>，找到 <code>padStart(2, "0")</code>。它会在个位数分钟前补一个零，这样九点零五分就显示为 <code>9:05</code>。')),
+        p(t('Set <b>Card title</b> to <code>9:5 → 9:05</code>. Clear <b>Show path</b>. The filename <code>src/clock.js</code> disappears from the card and the Markdown alt text. It remains visible in the editor. Check the code and title for private information before sharing.','把「卡片标题」改为 <code>9:5 → 9:05</code>。取消勾选「显示路径」，卡片和 Markdown 替代文字里就看不到 <code>src/clock.js</code> 了。编辑区仍显示文件名。分享前记得检查代码和标题里是否有敏感信息。')),
+        h(t('Put the PNG next to your README','把图片和 README 放在一起')),
+        p(t('Click <b>Save PNG</b>. The image should be 2400 × 1266 pixels with two additions, one deletion and two unchanged lines. Save it in the same folder as your README and use <b>Copy Markdown</b>. If your browser renames the file, update the reference.','点击「下载 PNG」。图片尺寸为 2400 × 1266 像素，能看到新增 2 行、删除 1 行，还有 2 行原样保留。把图片放进 README 所在的目录，点击「复制 Markdown」再粘贴到 README 里。如果浏览器给文件改了名，记得同步修改引用。'))
+      ].join('')
+    case 'podcast-chapters':
+      return [
+        h(t('Mark a chapter without playing the track','音频暂停时也能打点')),
+        p(t('Open Cuefold. The built-in sample <b>Low Tide Radio</b> has four chapters and starts paused at <code>00:14.250</code>. Press <b>M</b> or click <b>Add chapter</b>. The count rises to five. The new chapter is third in the list, between <i>A buoy answers</i> and <i>Turning tide</i>.','打开 Cuefold，内置示例曲 <b>Low Tide Radio</b> 有四章，播放位置停在 <code>00:14.250</code>。按 <b>M</b> 或点击「添加章节」。总数变成五章，新章排在第 3 行，前面是 <i>A buoy answers</i>，后面是 <i>Turning tide</i>。')),
+        h(t('Move the start by 750 milliseconds','把起点往后移 750 毫秒')),
+        p(t('In row 3, enter <b>Harbor Lights</b> as the chapter title and press Enter. Set the start time to <code>00:15</code> and press Enter again. Choose <b>WebVTT</b> and find these two lines in the preview.','在第 3 行把章节标题改成 <b>Harbor Lights</b>，按回车确认。把开始时间改为 <code>00:15</code>，再按一次回车。切换到 <b>WebVTT</b>，在预览里找到下面两行。')),
+        block(t('Excerpt from cuefold.vtt','cuefold.vtt 节选'),examples[tool.note]),
+        h(t('Check the next marker','看下一章从哪里开始')),
+        p(t('Each chapter ends when the next one starts. <i>Turning tide</i> still starts at 18 seconds, so <i>Harbor Lights</i> lasts exactly three seconds. The final chapter ends with the track at 36 seconds. Click <b>Download</b> to save all five chapters.','每一章都在下一章开始时结束。<i>Turning tide</i> 仍从第 18 秒开始，所以 <i>Harbor Lights</i> 正好持续 3 秒。最后一章跟着音轨在第 36 秒结束。点击「下载」即可保存全部五章。')),
+        p(t('To resume editing later, switch to <b>Project</b> and download the JSON before closing the tab. The file contains the chapter list and playhead position. Keep the original recording, open it again and use <b>Import</b> to restore the project.','想下次接着改，关闭页面前切换到「工程」并下载 JSON。工程里保存了章节列表和播放位置，音频需单独保留。下次先打开原音频，再点「导入章节」恢复工程。'))
+      ].join('')
     case 'blind-review':
       return [
         h(t('Start with one promise','先找出一句不能改的承诺')),
