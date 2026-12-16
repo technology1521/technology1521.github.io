@@ -31,6 +31,9 @@ h1,h2{font-family:var(--display);line-height:1.04;text-wrap:balance}
 .headline h1{font-size:clamp(70px,9vw,122px);letter-spacing:-.075em;line-height:.95}
 :lang(zh-CN) .headline h1{font-size:clamp(54px,7.4vw,96px);letter-spacing:-.055em;line-height:1.12}
 .dot{color:var(--red)}
+.watch{display:inline-flex;align-items:center;gap:9px;color:var(--deep);font-weight:600;min-height:42px;margin-top:12px}
+.watch:hover,.shot-links a:hover,.all-guides:hover{text-decoration:underline}
+.watch svg{width:23px;height:23px}
 .headline p{font-size:clamp(16px,1.45vw,20px);color:#44473f;line-height:1.43;max-width:35ch;padding-bottom:.4em}
 :lang(zh-CN) .headline p{line-height:1.65}
 .takeaway{min-width:0}
@@ -128,6 +131,40 @@ summary:hover,.jump[open] summary{color:var(--deep)}
 .related{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px 14px;font-size:20px;font-weight:600;margin-top:40px;border-top:2px solid var(--ink);padding-top:24px}
 .related small{grid-column:1/-1}
 .related+.end{margin-top:22px}
+.screening{max-width:1060px;margin:clamp(24px,4vh,52px) auto 44px}
+.story{display:grid;grid-template-columns:clamp(285px,39vh,380px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px clamp(36px,6vw,96px)}
+.story .clip{grid-column:1;grid-row:1/3;min-width:0}
+.story video{aspect-ratio:9/16}
+.story .row{gap:0 13px;justify-content:flex-start}
+.story .row>span{flex-basis:100%;margin-bottom:3px;font-size:13px}
+.story .row a,.story .copy-time{font-size:13px}
+.story summary{font-size:15px}
+.deck{grid-column:2}
+.deck small{color:var(--deep)}
+.deck h1{font-size:clamp(45px,5.4vw,72px);margin:16px 0;letter-spacing:-.055em}
+:lang(zh-CN) .deck h1{font-size:clamp(38px,4.6vw,62px);line-height:1.16}
+.deck p{max-width:53ch;line-height:1.58;color:var(--muted);font-size:clamp(16px,1.4vw,19px)}
+.stop{display:grid;grid-template-columns:26% 1fr;gap:10px;border-top:1px solid var(--line);padding:19px 0 11px}
+.stop:last-of-type{border-bottom:1px solid var(--line)}
+.stop:has([aria-current]){border-top-color:var(--deep)}
+.metric{font:700 clamp(23px,3vw,39px)/1.1 var(--code),var(--wide);white-space:nowrap;letter-spacing:-.07em;color:var(--deep)}
+.stop h2{font-size:clamp(24px,2.15vw,32px);letter-spacing:-.04em}
+.stop h2 svg{width:.78em;height:.78em;vertical-align:baseline}
+.stop p{margin-top:6px;color:var(--muted)}
+.shot-links,.shot-links a,.shot-links button,.all-guides{display:flex;align-items:center}
+.shot-links{gap:0 18px;flex-wrap:wrap;margin-top:4px;font-size:14px;font-weight:600}
+.shot-links a,.shot-links button,.all-guides{min-height:40px;gap:5px}
+.shot-links a:first-child,.all-guides{color:var(--deep)}
+.shot-links button{margin-left:auto;font:600 13px var(--code);color:var(--muted)}
+.shot-links button span{padding:3px}
+.shot-links button[aria-current],.shot-links button:hover{color:var(--deep);text-decoration:underline}
+.all-guides{margin-top:12px;font-weight:600;width:fit-content}
+@media(min-width:761px) and (max-width:1010px){
+  .story{grid-template-columns:minmax(270px,36%) minmax(0,1fr);column-gap:32px}
+  .shot-links{gap:0 12px;font-size:13px}
+  .stop{grid-template-columns:23% 1fr}
+  .metric{font-size:22px}
+}
 @media (max-width:950px){
   .tools{gap:44px 20px}
   .actions{gap:14px}
@@ -139,6 +176,21 @@ summary:hover,.jump[open] summary{color:var(--deep)}
   li a{grid-template-columns:25% 1fr auto}
 }
 @media(max-width:760px){
+  .screening{max-width:510px;margin:24px auto 30px}
+  .story{display:block}
+  .story video{max-width:min(350px,35svh);margin:auto}
+  .story .clip{margin:18px auto 0}
+  .story .row{justify-content:center;gap:0 15px}
+  .story .row>span{text-align:center}
+  .deck h1,:lang(zh-CN) .deck h1{font-size:clamp(30px,9vw,45px);margin:10px 0}
+  .deck p{font-size:15px}
+  .story .transcript{margin:6px 0 0;border-bottom:none}
+  .metric{font-size:clamp(21px,5.9vw,30px)}
+  .stop{grid-template-columns:25% 1fr;padding:16px 0 8px}
+  .stop p{font-size:15px}
+  .shot-links{gap:0 12px;font-size:13px}
+  .shot-links button{margin-left:0}
+  .watch{margin-top:7px;font-size:15px}
   .jump>div{grid-template-columns:1fr}
   .jump{margin-bottom:15px}
   .jump a{font-size:15px}
@@ -183,6 +235,10 @@ summary:hover,.jump[open] summary{color:var(--deep)}
   .filters button{padding:6px 11px}
 }
 @media(max-width:385px){
+  .stop{grid-template-columns:1fr;gap:5px}
+  .stop .metric{grid-area:1/1;justify-self:end;align-self:start;font-size:21px}
+  .stop .shot-copy{grid-area:1/1}
+  .stop h2{width:calc(100% - 80px);font-size:22px}
   .brand{font-size:18px}
   .brand img{width:26px;height:26px}
   nav{font-size:13px;gap:11px}

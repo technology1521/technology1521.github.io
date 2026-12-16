@@ -9,7 +9,7 @@ function setupClip(clip) {
   const toggle=document.querySelector('a.translation')
   const alternate=toggle.href
   const action=button.querySelector('span')
-  const initial=action.textContent
+  const initial=clip.closest('.screening')?(zh?'复制短片链接':'Copy film link'):action.textContent
   const notice=clip.querySelector('.link-result')
   const fallback=clip.querySelector('.link-field')
   const length=Number(video.dataset.end)
@@ -66,7 +66,7 @@ function setupClip(clip) {
       if (revision!==ticket) return
       notice.textContent=at
         ?(zh?'已复制，打开后从这里看 ':'Link copied · Opens at ')+exactTime(at)
-        :(zh?'已复制案例链接':'Guide link copied')
+        :(zh?'已复制链接':'Link copied')
       clearing=setTimeout(clear,3300)
     } catch {
       if (revision!==ticket) return
@@ -92,8 +92,36 @@ function setupClip(clip) {
   window.addEventListener('hashchange',openLink)
   button.hidden=false
   openLink()
+  action.textContent=initial
 }
 for (const clip of document.querySelectorAll('.clip')) setupClip(clip)
+
+for (const film of document.querySelectorAll('.screening')) {
+  const video=film.querySelector('video')
+  const shots=[...film.querySelectorAll('.stop')]
+  const credits=Number([...film.querySelectorAll('.transcript [data-at]')].at(-1).dataset.at)
+  const parts=shots.map((shot,i)=>{
+    const start=Number(shot.dataset.from)
+    const until=Number(shots[i+1]?.dataset.from ?? credits)
+    const button=shot.querySelector('button')
+    button.hidden=false
+    button.addEventListener('click',()=>{
+      video.currentTime=start
+      video.play().catch(()=>video.focus())
+      video.scrollIntoView({block:'nearest'})
+    })
+    return {button,start,until}
+  })
+  function update() {
+    for(const {button,start,until} of parts){
+      if(video.currentTime>=start && video.currentTime<until)button.setAttribute('aria-current','time')
+      else button.removeAttribute('aria-current')
+    }
+  }
+  video.addEventListener('timeupdate',update)
+  video.addEventListener('seeked',update)
+  update()
+}
 
 for (const outline of document.querySelectorAll('.transcript')) {
   const video=outline.closest('.clip').querySelector('video')
@@ -116,8 +144,16 @@ for (const outline of document.querySelectorAll('.transcript')) {
       video.play().catch(()=>video.focus())
       video.scrollIntoView({block:'nearest'})
     })
-    return {jump,start,end}
+    return {jump,start,end,label}
   })
+  // Browsers can open local .vtt links in the tab despite the download attribute.
+  const captions=outline.closest('.clip').querySelector('a[download][href$=".vtt"]')
+  if(captions && location.protocol==='file:'){
+    const stamp=t=>new Date(Math.round(t*1000)).toISOString().slice(11,23)
+    const cues=rows.map(r=>stamp(r.start)+' --> '+stamp(r.end)+'\n'+r.label)
+    captions.download=captions.href.split('/').at(-1)
+    captions.href=URL.createObjectURL(new Blob(['WEBVTT\n\n'+cues.join('\n\n')+'\n'],{type:'text/vtt'}))
+  }
   function mark() {
     for (const {jump,start,end} of rows) {
       if (video.currentTime>=start && video.currentTime<end) jump.setAttribute('aria-current','time')

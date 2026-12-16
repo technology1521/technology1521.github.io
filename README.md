@@ -4,6 +4,8 @@
 
 Try 10 open-source browser tools with 13 worked examples in English and Chinese. Each guide uses fictional data you can inspect. The catalogue has no external dependencies, analytics or service worker.
 
+[Watch three examples in 27 seconds](https://technology1521.github.io/watch/) · A missing zero on a clock, an 820 ms pause in an AI response and a three-second podcast chapter. Jump from any scene to the working example.
+
 [Download the offline collection](https://github.com/technology1521/technology1521.github.io/releases/latest/download/offline-tools.zip) · [Release notes and checksums](https://github.com/technology1521/technology1521.github.io/releases/latest)
 
 Extract `offline-tools.zip` and open `index.html`. Each tool also runs as a standalone HTML file. The command-line editions are in the individual source repositories.
@@ -50,6 +52,8 @@ node --test test.mjs
 The generator writes both languages, canonical links, alternate links and the sitemap. A guide should include a result the reader can verify and a limit of the method.
 
 ## 中文说明
+
+[27 秒看三个例子](https://technology1521.github.io/zh/watch/)。给时钟补个零，找出 AI 回复里 820 毫秒的停顿，给播客标一章。点片段旁的「看操作结果」就能直接看到这一步的画面。
 
 作品集包含 10 款工具、13 篇中文案例。试试用 [Patch Reel](https://technology1521.github.io/patch-reel/#zh) [把一段 Git 改动做成配图](https://technology1521.github.io/zh/notes/git-diff-card/)，或用 [Cuefold](https://technology1521.github.io/cuefold/#zh) [给播客加一章](https://technology1521.github.io/zh/notes/podcast-chapters/)。
 

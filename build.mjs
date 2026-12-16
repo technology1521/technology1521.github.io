@@ -3,11 +3,12 @@ import { fileURLToPath } from 'node:url'
 import { dirname, join, posix } from 'node:path'
 import { tools, home, profile, demo, source, download } from './catalogue.mjs'
 import { labs, guides, subtitles } from './labs.mjs'
+import { short, filmTrack, screening } from './short.mjs'
 import { note, escape as e } from './notes.mjs'
 const root=dirname(fileURLToPath(import.meta.url))
 const check=process.argv.includes('--check')
 const pages=[]
-const pathFor=(lang,tool)=>(lang==='zh'?'zh/':'')+(tool?'notes/'+tool.note+'/':'')
+const pathFor=(lang,tool)=>(lang==='zh'?'zh/':'')+(tool?.route ?? (tool?'notes/'+tool.note+'/':''))
 const langs=['en','zh']
 function emit(file, text) {
   const target=join(root,file)
@@ -57,7 +58,9 @@ function page(lang, current) {
     <div>${guides.map((guide,n)=>`<a href="${notesLink(guide)}"><small>${serial(n)} &nbsp; ${guide.name}</small>${guide.title[i]}</a>`).join('')}</div>
   </details>`
   const start=`<section class="headline">
-    <h1>${t('Offline tools','离线工具箱')}<span class="dot">.</span></h1>
+    <div><h1>${t('Offline tools','离线工具箱')}<span class="dot">.</span></h1>
+      <a class="watch" href="${index(lang,short)}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M10 7v10l7-5Z" fill="white"/></svg>${t('Watch three examples in 27 seconds','27 秒看三个例子')}</a>
+    </div>
     <div class="takeaway">
       <p>${t('Try '+tools.length+' open-source tools in your browser or download the collection. Your files stay on your device.','在线试用 '+tools.length+' 款开源工具，或下载离线合集。文件只在本机处理。')}</p>
       <div class="bundle">
@@ -80,16 +83,20 @@ function page(lang, current) {
   }
   const chapters=tool=>{
     if(!tool.scenes)return ''
-    const lines=tool.scenes.map(([time,en,cn])=>`<li><span data-at="${time}">0:${String(Math.floor(time)).padStart(2,'0')}</span> ${e(t(en,cn))}</li>`).join('')
+    const lines=tool.scenes.map(([time,en,cn])=>`<li><span data-at="${time}">0:${time<10?'0':''}${time}</span> ${e(t(en,cn))}</li>`).join('')
     return `<details class="transcript"><summary>${t('Read the steps or jump to a scene','逐步说明与分段跳转')}</summary><ol>${lines}</ol></details>`
   }
   const clip=tool=>{
     const file=link('video/'+(tool.clip||tool.id)+'.mp4')
     const length=tool.duration||12
     const poster=link(zh&&tool.clip?'share/'+tool.clip+'.png':'art/'+tool.id+'.webp')
-    const caption=tool.clip?`<a href="${link('captions/'+tool.clip+'.'+lang+'.vtt')}" download>${t('English subtitles','中文字幕')} ${save}</a>`:''
+    const portrait=tool===short
+    const track=portrait?short.id:tool.clip
+    const caption=track?`<a href="${link('captions/'+track+'.'+lang+'.vtt')}" download>${t('English subtitles','中文字幕')} ${save}</a>`:''
+    const size=portrait?'width="1080" height="1920"':'width="1920" height="1080"'
+    const name=portrait?short.title[i]:tool.name+' '+t('demonstration','操作演示')
     return `<div class="clip">
-      <video width="1920" height="1080" preload="none" controls playsinline muted${tool.scenes&&!tool.clip?' data-bilingual':''} data-end="${length}" poster="${poster}" src="${file}" aria-label="${tool.name} ${t('demonstration','操作演示')}"></video>
+      <video ${size} preload="none" controls playsinline muted${tool.scenes&&!track?' data-bilingual':''} data-end="${length}" poster="${poster}" src="${file}" aria-label="${e(name)}"></video>
       <div class="row"><span>${length} ${t('seconds · Sample data · No audio','秒 · 示例数据 · 静音')}</span>
         <button type="button" class="copy-time" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M10 6l1.8-1.8a5.65 5.65 0 0 1 8 8L16 16a5.65 5.65 0 0 1-8 0M14 18l-1.8 1.8a5.65 5.65 0 0 1-8-8L8 8a5.65 5.65 0 0 1 8 0"/></svg><span>${t('Copy guide link','复制案例链接')}</span></button>
         ${caption}<a href="${file}" download>${t('Save video','下载视频')} ${save}</a>
@@ -144,7 +151,7 @@ function page(lang, current) {
     <a href="${profile}">GitHub ${arrow}</a>
   </nav>
 </header>
-<main id="main">${current?article(current):start}</main>
+<main id="main">${current===short?screening({lang,index,film:clip(short),arrow,next}):current?article(current):start}</main>
 <footer><span>© technology1521</span><a href="${profile}/technology1521.github.io">${t('Site source','站点源码')} ${arrow}</a></footer>
 </body>
 </html>
@@ -152,7 +159,8 @@ function page(lang, current) {
 }
 for (const lang of langs) {
   for (const lab of labs) emit('captions/'+lab.clip+'.'+lang+'.vtt',subtitles(lab,lang))
-  for (const tool of [null,...guides]) {
+  emit('captions/'+short.id+'.'+lang+'.vtt',filmTrack(lang))
+  for (const tool of [null,short,...guides]) {
     const path=pathFor(lang,tool)
     pages.push(home+path)
     emit(path+'index.html',page(lang,tool))

@@ -4,6 +4,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import { tools, home, demo, source, download } from './catalogue.mjs'
 import { examples } from './notes.mjs'
 import { labs, guides } from './labs.mjs'
+import { short, stops } from './short.mjs'
 const page=path=>readFileSync(new URL('./'+path,import.meta.url),'utf8')
 const siteMap=[...page('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 const urls=new Set(siteMap)
@@ -18,12 +19,14 @@ test('links to a shared moment use a public route and a timestamp within the cli
     assert(+at>=0 && +at<duration)
   }
 })
-test('an English and Chinese page for each guide, plus both homepages',()=>{
-  assert.equal(urls.size,2*(guides.length+1))
+test('an English and Chinese page for each guide, the short and the homepages',()=>{
+  assert.equal(urls.size,2*(guides.length+2))
   assert.equal(urls.size,siteMap.length)
   for(const prefix of ['', 'zh/']){
     const index=page(prefix+'index.html')
     assert(urls.has(home+prefix))
+    assert(urls.has(home+prefix+'watch/'))
+    assert(index.includes('href="watch/index.html"'))
     for(const tool of guides){
       assert(urls.has(home+prefix+'notes/'+tool.note+'/'))
       assert(index.includes('href="notes/'+tool.note+'/index.html"'))
@@ -36,10 +39,29 @@ test('an English and Chinese page for each guide, plus both homepages',()=>{
     }
   }
 })
+test('the short links each segment to its own editor and the same step in the full walkthrough',()=>{
+  assert.equal(stops.length,3)
+  for(const prefix of ['', 'zh/']){
+    const article=page(prefix+'watch/index.html')
+    const film=article.match(/<video [^>]*>/)[0]
+    assert(!film.includes('data-bilingual'))
+    assert(film.includes('width="1080" height="1920"'))
+    assert(film.includes('video/time-in-three.mp4'))
+    assert(article.includes('content="'+home+'share/time-in-three.png"'))
+    for(const {at,time,guide} of stops){
+      const section=article.split('data-from="'+at+'">')[1].split('</section>')[0]
+      assert(short.scenes.some(([start])=>start===at))
+      assert(guide.scenes.some(([start])=>start===time))
+      assert(section.includes('notes/'+guide.note+'/index.html#t='+time+'"'))
+      assert(section.includes('href="'+source(guide)+'"'))
+      assert(section.replaceAll('&amp;','&').includes('href="'+demo(guide,prefix?'zh':'en')+'"'))
+    }
+  }
+})
 test('captions cover each walkthrough continuously in both languages',()=>{
   const ms=s=>s.split(':').reduce((total,n)=>total*60+Number(n),0)
-  for(const lab of labs)for(const lang of ['en','zh']){
-    const blocks=page('captions/'+lab.note+'.'+lang+'.vtt').trim().split('\n\n')
+  for(const lab of [...labs,short])for(const lang of ['en','zh']){
+    const blocks=page('captions/'+(lab.note||lab.id)+'.'+lang+'.vtt').trim().split('\n\n')
     assert.equal(blocks.shift(),'WEBVTT')
     let time=0
     for(const block of blocks) {
@@ -70,7 +92,11 @@ test('relative links work from a local checkout and translations agree',()=>{
       const target=new URL(value,file)
       if(target.protocol==='file:'){
         assert(existsSync(target)&&statSync(target).isFile(),value)
-        if(target.hash)assert(readFileSync(target,'utf8').includes('id="'+target.hash.slice(1)+'"'),value)
+        if(target.hash.startsWith('#t=')){
+          assert.match(target.hash,/^#t=\d+(?:\.\d{1,3})?$/)
+          const video=readFileSync(target,'utf8').match(/<video [^>]*data-end="(\d+)"/)
+          assert(video && Number(target.hash.slice(3))<Number(video[1]),value)
+        }else if(target.hash)assert(readFileSync(target,'utf8').includes('id="'+target.hash.slice(1)+'"'),value)
       }else assert.equal(target.protocol,'https:')
     }
     const image=html.match(/property="og:image" content="([^"]+)"/)[1]
