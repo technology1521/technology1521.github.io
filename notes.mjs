@@ -88,7 +88,8 @@ export function note(tool, lang) {
         block(t('Compared pixels','参与比较的像素数'),'1104 × 684 = 755136\n755136 − 21 × 21 = 754695'),
         p(t('The status indicator is expected to change. Leave the button in the comparison if its color matters. Raising the threshold would also hide small differences elsewhere.','如果允许状态灯变化，只排除这个方块。按钮颜色需要验收时就保留它。调高全局阈值也会隐藏别处的细微色差。')),
         h(t('Choose what to share','选择分享内容')),
-        p(t('Switch to <b>Outline</b> to preview the PNG. It contains only the edges of changed shapes. Text might still be recognizable, so inspect the preview before sharing. The JSON and Markdown reports contain counts and region coordinates.','切到「轮廓」预览 PNG。导出图只画变化的边缘，部分文字仍可能被认出，分享前先检查预览。JSON 和 Markdown 报告只包含统计和区域坐标。'))
+        p(t('Switch to <b>Outline</b> to preview the PNG. It contains only the edges of changed shapes. Text might still be recognizable, so inspect the preview before sharing. For a reproducible comparison, check the <code>ignore</code> array in JSON or reuse the CLI options from the Markdown report.','切到「轮廓」预览 PNG。导出图只画变化的边缘，部分文字仍可能被认出，分享前先检查预览。需要复现时，可查看 JSON 中 <code>ignore</code> 数组里的坐标，或复用 Markdown 里的命令行参数。')),
+        block(t('Options for the ticket example','船票样例对应参数'),'--threshold 0 --ignore 856,135,21,21')
       ].join('')
     case 'optional-or-null':
       return [

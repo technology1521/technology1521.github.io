@@ -63,6 +63,6 @@ export const tools = [
 ]
 export const home = 'https://technology1521.github.io/'
 export const profile = 'https://github.com/technology1521'
-export const demo = (tool, lang) => home + tool.id + '/' + (tool.anchor?.(lang) || '')
+export const demo = (tool, lang) => home + tool.id + '/' + (tool.anchor?.(lang) ?? '?lang=' + lang)
 export const source = tool => profile + '/' + tool.id
 export const download = tool => source(tool) + '/releases/latest/download/' + (tool.file || tool.id + '.html')
