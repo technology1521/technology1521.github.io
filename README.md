@@ -4,6 +4,10 @@
 
 A bilingual collection of local-first browser tools and reproducible examples. Each guide starts with a small fictional input you can inspect. The catalogue has no external dependencies, analytics or service worker.
 
+[Download all seven tools and videos](https://github.com/technology1521/technology1521.github.io/releases/latest/download/offline-tools.zip) · [Release notes and checksums](https://github.com/technology1521/technology1521.github.io/releases/latest)
+
+Extract `offline-tools.zip` and open `index.html`. Each tool also runs as a standalone HTML file. The command-line editions are in the individual source repositories.
+
 [![Tool illustrations including a record made from Git dates and an event timeline](share/collection.png)](https://technology1521.github.io/)
 
 | Try a tool | Work through an example |
@@ -32,4 +36,6 @@ The generator writes both languages, canonical links, alternate links and the si
 
 ## 中文说明
 
-浏览器打开 `zh/index.html` 即可离线读案例。各款工具在独立项目中维护，点击「离线 HTML」下载后可以单独运行。所有案例使用模拟数据。反馈时请提供简短的虚构样例、期望结果和实际结果。
+[下载七款工具和演示视频](https://github.com/technology1521/technology1521.github.io/releases/latest/download/offline-tools.zip)，完整解压后打开 `zh.html`。也可以从作品集单独下载每款工具的离线 HTML。
+
+如果下载的是网站源码，打开 `zh/index.html` 即可离线读案例。所有案例使用模拟数据。反馈时请提供简短的虚构样例、期望结果和实际结果。

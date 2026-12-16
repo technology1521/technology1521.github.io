@@ -51,7 +51,13 @@ function page(lang, current) {
   const entry=(tool,n)=>`<li><a href="${notesLink(tool)}"><small>${serial(n)} &nbsp; ${tool.name}</small><span>${tool.title[i]}</span>${next}</a></li>`
   const start=`<section class="headline">
     <h1>${t('Offline tools','离线工具箱')}<span class="dot">.</span></h1>
-    <p>${t('Try a sample in your browser, or download a single HTML file. Your files stay on your device.','点开就能试用。下载单个 HTML 文件，断网也能用。你选的文件只在本机处理。')}</p>
+    <div class="takeaway">
+      <p>${t('Try a sample here or take all seven tools offline. Your files stay on your device.','点开示例直接试用，也可以打包带走七款工具。文件只在本机处理。')}</p>
+      <div class="bundle">
+        <a href="${profile}/technology1521.github.io/releases/latest/download/offline-tools.zip">${save} ${t('Download ZIP','下载离线合集')}</a>
+        <a href="${profile}/technology1521.github.io/releases/latest">${t('Setup & checksums','使用与校验')} ${arrow}</a>
+      </div>
+    </div>
   </section>
   <div id="tools" class="filters" hidden><div role="group" aria-label="${t('Filter tools','筛选工具')}">${Object.entries(categories).map(([id,caption])=>`<button data-show="${id}" aria-pressed="${id==='all'}">${caption}</button>`).join('')}</div><output aria-live="polite"></output></div>
   <section class="tools" aria-label="${t('Tools','工具')}">${tools.map(tile).join('\n')}</section>

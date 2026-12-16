@@ -33,6 +33,13 @@ h1,h2{font-family:var(--display);line-height:1.04;text-wrap:balance}
 .dot{color:var(--red)}
 .headline p{font-size:clamp(16px,1.45vw,20px);color:#44473f;line-height:1.43;max-width:35ch;padding-bottom:.4em}
 :lang(zh-CN) .headline p{line-height:1.65}
+.takeaway{min-width:0}
+.bundle{display:flex;align-items:center;gap:2px 16px;flex-wrap:wrap;margin-top:10px}
+.bundle a{display:inline-flex;align-items:center;gap:6px;min-height:42px;font-size:14px;font-weight:600}
+.bundle a:first-child{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:6px}
+.bundle a:first-child:hover{background:var(--deep)}
+.bundle a:last-child:hover{text-decoration:underline}
+.bundle a:last-child svg{width:1em;height:1em}
 .filters{margin-bottom:21px;scroll-margin:1em}
 .filters div{display:flex;gap:5px}
 .filters button{min-height:39px;border-radius:30px;padding:6px 17px;line-height:1.15;font-size:15px;font-weight:600}
