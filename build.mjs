@@ -5,6 +5,7 @@ import { tools, home, profile, demo, source, download } from './catalogue.mjs'
 import { labs, guides, subtitles } from './labs.mjs'
 import { short, filmTrack, screening } from './short.mjs'
 import { report, study } from './report.mjs'
+import { mask, fieldFilm, experiment } from './mask.mjs'
 import { note, escape as e } from './notes.mjs'
 const root=dirname(fileURLToPath(import.meta.url))
 const check=process.argv.includes('--check')
@@ -59,6 +60,7 @@ function page(lang, current) {
     <div>${guides.map((guide,n)=>`<a href="${notesLink(guide)}"><small>${serial(n)} &nbsp; ${guide.name}</small>${guide.title[i]}</a>`).join('')}</div>
   </details>`
   const fieldNote=`<a class="related research" href="${notesLink(report)}"><small>${t('Measurements · 3 releases','实测笔记 · 3 个版本')}</small><span>${report.title[i]}</span>${next}</a>`
+  const maskNote=`<a class="related research" href="${notesLink(mask)}"><small>${t('PNG · Pixel by pixel','PNG · 逐像素对照')}</small><span>${mask.title[i]}</span>${next}</a>`
   const start=`<section class="headline">
     <div><h1>${t('Offline tools','离线工具箱')}<span class="dot">.</span></h1>
       <a class="watch" href="${index(lang,short)}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M10 7v10l7-5Z" fill="white"/></svg>${t('Watch three examples in 27 seconds','27 秒看三个例子')}</a>
@@ -74,13 +76,17 @@ function page(lang, current) {
   ${tasks}
   <div id="tools" class="filters" hidden><div role="group" aria-label="${t('Filter tools','筛选工具')}">${Object.entries(categories).map(([id,caption])=>`<button data-show="${id}" aria-pressed="${id==='all'}">${caption}</button>`).join('')}</div><output aria-live="polite"></output></div>
   <section class="tools" aria-label="${t('Tools','工具')}">${tools.map(tile).join('\n')}</section>
-  ${fieldNote}
+  <section class="fieldwork" id="experiments">
+    <h2>${t('Experiments','动手实测')}<span class="dot">.</span></h2>
+    <div>${maskNote}${fieldNote}</div>
+  </section>
   <section id="guides" class="guides">
     <h2>${t('Worked examples','动手复现')}<span class="dot">.</span></h2>
     <ol>${guides.map(entry).join('\n')}</ol>
   </section>
   <aside><small>${t('More projects','更多项目')}</small><a href="${profile}/esp32-first-fault/blob/main/CASE.md">ESP32 First Fault &nbsp; · &nbsp; ${t('Read a Wi-Fi disconnect log','读懂一次 Wi-Fi 断开日志')} ${arrow}</a></aside>`
   const nextGuide=tool=>{
+    if(tool.id==='inkveil')return maskNote
     if(tool.id==='repo-loom' || tool.id==='frame-delta')return fieldNote
     const other=tool.base || labs.find(g=>g.base===tool)
     return other ? `<a class="related" href="${notesLink(other)}"><small>${t('Also in','更多案例')} · ${tool.name}</small><span>${other.title[i]}</span>${next}</a>` : ''
@@ -94,11 +100,11 @@ function page(lang, current) {
     const file=link('video/'+(tool.clip||tool.id)+'.mp4')
     const length=tool.duration||12
     const poster=link(zh&&tool.clip?'share/'+tool.clip+'.png':'art/'+tool.id+'.webp')
-    const portrait=tool===short
-    const track=portrait?short.id:tool.clip
+    const portrait=tool===short||tool.portrait
+    const track=portrait?tool.id:tool.clip
     const caption=track?`<a href="${link('captions/'+track+'.'+lang+'.vtt')}" download>${t('English subtitles','中文字幕')} ${save}</a>`:''
     const size=portrait?'width="1080" height="1920"':'width="1920" height="1080"'
-    const name=portrait?short.title[i]:tool.name+' '+t('demonstration','操作演示')
+    const name=tool===short?short.title[i]:tool.name+' '+t('demonstration','操作演示')
     return `<div class="clip">
       <video ${size} preload="none" controls playsinline muted${tool.scenes&&!track?' data-bilingual':''} data-end="${length}" poster="${poster}" src="${file}" aria-label="${e(name)}"></video>
       <div class="row"><span>${length} ${t('seconds · Sample data · No audio','秒 · 示例数据 · 静音')}</span>
@@ -118,6 +124,13 @@ function page(lang, current) {
     ${note(tool,lang)}
     ${nextGuide(tool)}<div class="end">${open(tool)}<a href="${index(lang)}#tools">${t('Browse all tools','浏览全部工具')} ${next}</a></div>
   </article>`
+  const articleFor=id=>({lang,index,link,tool:tools.find(t=>t.id===id),next,save,open})
+  function content(){
+    if(current===report)return study(articleFor('repo-loom'))
+    if(current===mask)return experiment({...articleFor('inkveil'),film:clip(fieldFilm)})
+    if(current===short)return screening({lang,index,film:clip(short),arrow,next})
+    return current?article(current):start
+  }
   return `<!doctype html>
 <html lang="${t('en','zh-CN')}">
 <head>
@@ -155,7 +168,7 @@ function page(lang, current) {
     <a href="${profile}">GitHub ${arrow}</a>
   </nav>
 </header>
-<main id="main">${current===report?study({lang,index,link,tool:tools.find(t=>t.id==='repo-loom'),next,save}):current===short?screening({lang,index,film:clip(short),arrow,next}):current?article(current):start}</main>
+<main id="main">${content()}</main>
 <footer><span>© technology1521</span><a href="${profile}/technology1521.github.io">${t('Site source','站点源码')} ${arrow}</a></footer>
 </body>
 </html>
@@ -164,7 +177,8 @@ function page(lang, current) {
 for (const lang of langs) {
   for (const lab of labs) emit('captions/'+lab.clip+'.'+lang+'.vtt',subtitles(lab,lang))
   emit('captions/'+short.id+'.'+lang+'.vtt',filmTrack(lang))
-  for (const tool of [null,short,report,...guides]) {
+  emit('captions/'+fieldFilm.id+'.'+lang+'.vtt',subtitles(fieldFilm,lang))
+  for (const tool of [null,short,report,mask,...guides]) {
     const path=pathFor(lang,tool)
     pages.push(home+path)
     emit(path+'index.html',page(lang,tool))

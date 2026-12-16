@@ -217,7 +217,10 @@ if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></figure>
     </details>
-    <h2>Repeat the measurement</h2>
+    <h2>Explore the ZIP in your browser</h2>
+    <p>Download the <a href="https://github.com/technology1521/frame-delta/archive/refs/tags/v1.1.0.zip">Frame Delta v1.1.0 ZIP</a> and drop it onto <a href="https://technology1521.github.io/repo-loom/#en">Repo Loom</a>. Select the compressed view and open <code>docs/</code>. Its two screenshots take up 84.4% of the compressed file data (250,861 of 297,177 bytes). In the chart above I counted two more PNGs and included the headers in the download size. That gives 84.6% (254,931 of 301,499 bytes).</p>
+    <p>Using the <a href="https://github.com/technology1521/repo-loom/tree/v1.1.0">Repo Loom v1.1.0</a> CLI? Save the archive as <code>frame.zip</code> next to the <code>repo-loom</code> folder. Run <code>node repo-loom/cli.cjs --zip frame.zip</code>. Add <code>--original</code> to compare uncompressed sizes.</p>
+    <h2>Repeat the original measurement</h2>
     <p>Save <code>check_zip.py</code> in an empty folder. From that folder, run these commands with Git, Node.js, curl and Python 3.7 or later. In Windows PowerShell use <code>curl.exe</code> for the download.</p>
     <figure><figcaption>Frame Delta v1.1.0<button data-copy hidden>Copy</button></figcaption><pre><code>git clone --depth 1 --branch v1.0.0 https://github.com/technology1521/repo-loom.git
 git clone --depth 1 --branch v1.1.0 https://github.com/technology1521/frame-delta.git

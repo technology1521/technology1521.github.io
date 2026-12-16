@@ -217,7 +217,10 @@ if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre></figure>
     </details>
-    <h2>自己量一次</h2>
+    <h2>直接拖进浏览器看看</h2>
+    <p>下载 <a href="https://github.com/technology1521/frame-delta/archive/refs/tags/v1.1.0.zip">Frame Delta v1.1.0 ZIP</a>，拖到 <a href="https://technology1521.github.io/repo-loom/#zh">Repo Loom</a> 页面。按压缩后的大小看，<code>docs/</code> 下两张截图占全部文件压缩数据的 84.4%（250,861 / 297,177）。上图还包括两张测试图，并且用含封装的整包大小作分母，得到 84.6%（254,931 / 301,499）。</p>
+    <p>如果已下载 <a href="https://github.com/technology1521/repo-loom/tree/v1.1.0">Repo Loom v1.1.0</a> 源码，把源码目录命名为 <code>repo-loom</code>，把要分析的压缩包保存为同级的 <code>frame.zip</code>。运行 <code>node repo-loom/cli.cjs --zip frame.zip</code>，加上 <code>--original</code> 就能比较原始大小。</p>
+    <h2>复现当时的测量</h2>
     <p>先把 <code>check_zip.py</code> 保存到空目录，再在这个目录里用 Git、Node.js、curl 和 Python 3.7 或更高版本跑下面几行。Windows PowerShell 中可用 <code>curl.exe</code> 下载。</p>
     <figure><figcaption>Frame Delta v1.1.0<button data-copy hidden>复制命令</button></figcaption><pre><code>git clone --depth 1 --branch v1.0.0 https://github.com/technology1521/repo-loom.git
 git clone --depth 1 --branch v1.1.0 https://github.com/technology1521/frame-delta.git

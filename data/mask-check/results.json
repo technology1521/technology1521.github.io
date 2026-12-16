@@ -1,0 +1,243 @@
+{
+  "units": "pixels",
+  "rectangles": "x,y,width,height from top left, right and bottom excluded",
+  "expected_RGBA": "#14151bff",
+  "images": {
+    "harbor.png": {
+      "bytes": 155692,
+      "sha256": "b17af120ca1a3e7e9b4f52dc8f76cb88195ab6e3310f718dd20d11ab6a26992e",
+      "dimensions": [
+        1440,
+        912
+      ],
+      "rgba_sha256": "620fb6672ab11c97e299590c06e02c1d9b599b22d71771cb771fd12be4012112",
+      "chunks": {
+        "IHDR": 1,
+        "IDAT": 39,
+        "IEND": 1
+      },
+      "crc_ok": true,
+      "bytes_after_IEND": 0,
+      "metadata": {}
+    },
+    "issue.png": {
+      "bytes": 161504,
+      "sha256": "7207b184501251e4a61e48e134e80817804cffcfedb5cdc8b25b50392ba9583d",
+      "dimensions": [
+        1440,
+        912
+      ],
+      "rgba_sha256": "ce71914acfda42f339192b92a1f41121777be11b3300ec1df1280f47173a9afd",
+      "chunks": {
+        "IHDR": 1,
+        "IDAT": 41,
+        "IEND": 1
+      },
+      "crc_ok": true,
+      "bytes_after_IEND": 0,
+      "metadata": {}
+    },
+    "card.png": {
+      "bytes": 1455,
+      "sha256": "f469e4110ba0a1d0c33586ae0cc4b1c1a4fbf5b290cab7b359367b032f9915e6",
+      "dimensions": [
+        464,
+        184
+      ],
+      "rgba_sha256": "232e5e86e313f0a4bf90dee89c0e191dd516ece5a1270af4881cf5134253c155",
+      "chunks": {
+        "IHDR": 1,
+        "eXIf": 1,
+        "tEXt": 1,
+        "IDAT": 1,
+        "IEND": 1
+      },
+      "crc_ok": true,
+      "bytes_after_IEND": 0,
+      "metadata": {
+        "ImageDescription": "LAB-EXIF-7",
+        "Comment": "LAB-TEXT-7"
+      }
+    },
+    "covered.png": {
+      "bytes": 3207,
+      "sha256": "21b1035356f44bd07617f9096f373a55d9ee088aa940ce16e911bd06b96e18e8",
+      "dimensions": [
+        464,
+        184
+      ],
+      "rgba_sha256": "8334b1a794a80a78ffbc01f428c63e9c76ee89bf5a1a0d9b2767d4265759c5ba",
+      "chunks": {
+        "IHDR": 1,
+        "IDAT": 2,
+        "IEND": 1
+      },
+      "crc_ok": true,
+      "bytes_after_IEND": 0,
+      "metadata": {}
+    },
+    "missed.png": {
+      "bytes": 3251,
+      "sha256": "51362eb8b10fcb7ad72793014ec413f30bf546a6bb93cc752950e37592c2df44",
+      "dimensions": [
+        464,
+        184
+      ],
+      "rgba_sha256": "72e023fa49d8ca50adf5239053fc49fde3b82cd7eb935bda2d5994980652c2a0",
+      "chunks": {
+        "IHDR": 1,
+        "IDAT": 2,
+        "IEND": 1
+      },
+      "crc_ok": true,
+      "bytes_after_IEND": 0,
+      "metadata": {}
+    }
+  },
+  "comparisons": [
+    {
+      "source": "harbor.png",
+      "export": "issue.png",
+      "masks": {
+        "email": {
+          "mask_xywh": [
+            73,
+            267,
+            300,
+            37
+          ],
+          "solid_pixels": 11100,
+          "ring_pixels": 678,
+          "unchanged_ring": 678,
+          "field_xywh": [
+            63,
+            260,
+            370,
+            52
+          ],
+          "nonwhite_source_pixels": 3062,
+          "surviving_source_pixels": 0,
+          "source_ink_bounds_xywh": [
+            81,
+            275,
+            272,
+            25
+          ]
+        },
+        "preview": {
+          "mask_xywh": [
+            489,
+            267,
+            374,
+            37
+          ],
+          "solid_pixels": 13838,
+          "ring_pixels": 826,
+          "unchanged_ring": 826,
+          "field_xywh": [
+            467,
+            260,
+            496,
+            52
+          ],
+          "nonwhite_source_pixels": 3383,
+          "surviving_source_pixels": 0,
+          "source_ink_bounds_xywh": [
+            497,
+            275,
+            325,
+            24
+          ]
+        }
+      },
+      "selected": 24938,
+      "changes_outside_masks": 20458
+    },
+    {
+      "source": "card.png",
+      "export": "covered.png",
+      "masks": {
+        "email": {
+          "mask_xywh": [
+            72,
+            90,
+            316,
+            36
+          ],
+          "solid_pixels": 11376,
+          "ring_pixels": 708,
+          "unchanged_ring": 708,
+          "field_xywh": [
+            40,
+            82,
+            384,
+            52
+          ],
+          "nonwhite_source_pixels": 3088,
+          "surviving_source_pixels": 0,
+          "source_ink_bounds_xywh": [
+            76,
+            94,
+            308,
+            28
+          ]
+        }
+      },
+      "selected": 11376,
+      "changes_outside_masks": 0,
+      "strip": {
+        "xywh": [
+          72,
+          90,
+          24,
+          36
+        ],
+        "pixels": 864,
+        "unchanged": 0
+      }
+    },
+    {
+      "source": "card.png",
+      "export": "missed.png",
+      "masks": {
+        "email": {
+          "mask_xywh": [
+            96,
+            90,
+            292,
+            36
+          ],
+          "solid_pixels": 10512,
+          "ring_pixels": 660,
+          "unchanged_ring": 660,
+          "field_xywh": [
+            40,
+            82,
+            384,
+            52
+          ],
+          "nonwhite_source_pixels": 3088,
+          "surviving_source_pixels": 176,
+          "source_ink_bounds_xywh": [
+            76,
+            94,
+            308,
+            28
+          ]
+        }
+      },
+      "selected": 10512,
+      "changes_outside_masks": 0,
+      "strip": {
+        "xywh": [
+          72,
+          90,
+          24,
+          36
+        ],
+        "pixels": 864,
+        "unchanged": 864
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { profile } from './catalogue.mjs'
+import { profile, demo } from './catalogue.mjs'
 import { escape as e } from './notes.mjs'
 
 export const report = {
@@ -120,7 +120,10 @@ export function study({lang,index,link,tool,next,save}) {
     <details class="script-source"><summary>${t('Read the verification script','查看复核脚本源码')}</summary>
       <figure><figcaption>check_zip.py<button data-copy hidden>${t('Copy script','复制脚本')}</button></figcaption><pre tabindex="0"><code>${e(script)}</code></pre></figure>
     </details>
-    <h2>${t('Repeat the measurement','自己量一次')}</h2>
+    <h2>${t('Explore the ZIP in your browser','直接拖进浏览器看看')}</h2>
+    <p>${t('Download the ', '下载 ')}<a href="${profile}/frame-delta/archive/refs/tags/v1.1.0.zip">Frame Delta v1.1.0 ZIP</a>${t(' and drop it onto ', '，拖到 ')}<a href="${demo(tool,lang)}">Repo Loom</a>${t('. Select the compressed view and open <code>docs/</code>. Its two screenshots take up 84.4% of the compressed file data (250,861 of 297,177 bytes). In the chart above I counted two more PNGs and included the headers in the download size. That gives 84.6% (254,931 of 301,499 bytes).', ' 页面。按压缩后的大小看，<code>docs/</code> 下两张截图占全部文件压缩数据的 84.4%（250,861 / 297,177）。上图还包括两张测试图，并且用含封装的整包大小作分母，得到 84.6%（254,931 / 301,499）。')}</p>
+    <p>${t('Using the ', '如果已下载 ')}<a href="${profile}/repo-loom/tree/v1.1.0">Repo Loom v1.1.0</a>${t(' CLI? Save the archive as <code>frame.zip</code> next to the <code>repo-loom</code> folder. Run <code>node repo-loom/cli.cjs --zip frame.zip</code>. Add <code>--original</code> to compare uncompressed sizes.', ' 源码，把源码目录命名为 <code>repo-loom</code>，把要分析的压缩包保存为同级的 <code>frame.zip</code>。运行 <code>node repo-loom/cli.cjs --zip frame.zip</code>，加上 <code>--original</code> 就能比较原始大小。')}</p>
+    <h2>${t('Repeat the original measurement','复现当时的测量')}</h2>
     <p>${t('Save <code>check_zip.py</code> in an empty folder. From that folder, run these commands with Git, Node.js, curl and Python 3.7 or later. In Windows PowerShell use <code>curl.exe</code> for the download.', '先把 <code>check_zip.py</code> 保存到空目录，再在这个目录里用 Git、Node.js、curl 和 Python 3.7 或更高版本跑下面几行。Windows PowerShell 中可用 <code>curl.exe</code> 下载。')}</p>
     <figure><figcaption>Frame Delta v1.1.0<button data-copy hidden>${t('Copy','复制命令')}</button></figcaption><pre><code>${e(commands)}</code></pre></figure>
     <p>${t('The commit should start with <code>f025b965f8</code>. Repo Loom counts the files tracked by Git at their size on disk. The Python script measures the compressed entries. Here the four PNGs totaled 254,931 bytes. The script accepts only the three original tag ZIPs by SHA-256. If GitHub repacks an archive the hash may change, even if the files are identical.', '提交号应以 <code>f025b965f8</code> 开头。Repo Loom 统计 Git 跟踪文件在工作区中的字节数，Python 脚本读取 ZIP 内每个条目的压缩后大小。这次四张 PNG 共占 254,931 字节。脚本根据 SHA-256 识别本次实测的三个标签 ZIP。如果 GitHub 重新打包，即使内容一样，校验值变化后脚本也会拒绝这份文件。')}</p>

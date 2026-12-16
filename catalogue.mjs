@@ -94,8 +94,8 @@ export const tools = [
     ]
   },
   {
-    id:'repo-loom', name:'Repo Loom', category:'developer', medium:'FOLDER → TREEMAP',
-    description:['Find the biggest folders in a project, then export a treemap with the names hidden.','一张图找出最占空间的目录，隐藏文件名后导出 SVG 或 PNG。'],
+    id:'repo-loom', name:'Repo Loom', category:'developer', medium:'ZIP / FOLDER → TREEMAP',
+    description:['Drop a ZIP or open a folder. Find the largest files and compare sizes before and after compression.','拖入 ZIP 或打开文件夹，找出最占空间的文件，对比压缩前后的大小。'],
     title:['How can one folder take up both 76.3% and 28.1%?','同一批文件，怎么既占 76.3% 又占 28.1%？'],
     intro:['Open the sea atlas and follow the largest block. The reef images take up most of one folder and just over a quarter of the whole project.','示例地图里有 185 个文件。沿着最大的色块点进去，看看 16 个珊瑚礁文件占了多少空间，再导出一张隐藏名称的图。'],
     coverAlt:['A treemap with a sailboat on the atlas folder at 36.9% and a waveform on sound at 26.2%.','矩形树图里，帆船标记的 atlas 目录占 36.9%，波形标记的 sound 目录占 26.2%。'],

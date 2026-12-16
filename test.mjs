@@ -6,6 +6,8 @@ import { examples } from './notes.mjs'
 import { labs, guides } from './labs.mjs'
 import { short, stops } from './short.mjs'
 import { report, rows } from './report.mjs'
+import { mask, fieldFilm, ink, full, gap } from './mask.mjs'
+import { createHash } from 'node:crypto'
 const page=path=>readFileSync(new URL('./'+path,import.meta.url),'utf8')
 const siteMap=[...page('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 const urls=new Set(siteMap)
@@ -21,7 +23,7 @@ test('links to a shared moment use a public route and a timestamp within the cli
   }
 })
 test('an English and Chinese page for each guide, the short and the homepages',()=>{
-  assert.equal(urls.size,2*(guides.length+3))
+  assert.equal(urls.size,2*(guides.length+4))
   assert.equal(urls.size,siteMap.length)
   for(const prefix of ['', 'zh/']){
     const index=page(prefix+'index.html')
@@ -30,6 +32,8 @@ test('an English and Chinese page for each guide, the short and the homepages',(
     assert(index.includes('href="watch/index.html"'))
     assert(urls.has(home+prefix+'notes/'+report.note+'/'))
     assert(index.includes('href="notes/'+report.note+'/index.html"'))
+    assert(urls.has(home+prefix+'notes/'+mask.note+'/'))
+    assert(index.includes('href="notes/'+mask.note+'/index.html"'))
     for(const tool of guides){
       assert(urls.has(home+prefix+'notes/'+tool.note+'/'))
       assert(index.includes('href="notes/'+tool.note+'/index.html"'))
@@ -83,10 +87,29 @@ test('measurements reconcile all 78 tracked paths with the three tagged ZIPs',()
   assert.equal(rows[0].zip_img_B,'254931')
   assert.equal((rows[0].tag_zip_B/rows[0].release_B).toFixed(1),'5.4')
 })
+test('the first stroke appears five columns in and both saved PNGs match the audit',()=>{
+  const root='data/'+mask.note+'/'
+  const audit=JSON.parse(page(root+'results.json'))
+  const hash=file=>createHash('sha256').update(readFileSync(new URL(root+file,import.meta.url))).digest('hex')
+  for(const f of ['card.png',full.export,gap.export])assert.equal(hash(f),audit.images[f].sha256)
+  assert.equal(hash('inkveil-png-lab.zip'),'cf3edabe71a25b9933d695d27c333796710cc154751a214d2da890af84af5c5c')
+  assert.equal(ink.length,25)
+  assert.equal(ink.findIndex(n=>n>0),5)
+  assert.equal(ink.at(-1),176)
+  assert.equal(full.selected-gap.selected,gap.strip.unchanged)
+  assert.equal(gap.strip.unchanged,864)
+  for (const prefix of ['', 'zh/']){
+    const html=page(prefix+'notes/'+mask.note+'/index.html')
+    assert(html.includes('video/'+fieldFilm.id+'.mp4'))
+    assert(html.includes('width="1080" height="1920"'))
+    assert(html.includes('data-counts="'+ink.join(',')+'"'))
+    assert(page(prefix+'notes/redact-a-screenshot/index.html').includes('../'+mask.note+'/index.html'))
+  }
+})
 test('captions cover each walkthrough continuously in both languages',()=>{
   const ms=s=>s.split(':').reduce((total,n)=>total*60+Number(n),0)
-  for(const lab of [...labs,short])for(const lang of ['en','zh']){
-    const blocks=page('captions/'+(lab.note||lab.id)+'.'+lang+'.vtt').trim().split('\n\n')
+  for(const lab of [...labs,short,fieldFilm])for(const lang of ['en','zh']){
+    const blocks=page('captions/'+(lab.clip||lab.id)+'.'+lang+'.vtt').trim().split('\n\n')
     assert.equal(blocks.shift(),'WEBVTT')
     let time=0
     for(const block of blocks) {

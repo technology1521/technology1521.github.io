@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>两次遮挡都通过检查，怎么还能读出一个字？ · technology1521</title>
+<meta name="description" content="我用 Inkveil 遮了两次同一个虚构邮箱。两份 PNG 里的黑块都完全不透明。第二次把左边缘向右收了 24 像素，邮箱的第一个字就露了出来。">
+<link rel="canonical" href="https://technology1521.github.io/zh/notes/mask-check/">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/mask-check/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/mask-check/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/mask-check/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="两次遮挡都通过检查，怎么还能读出一个字？ · technology1521">
+<meta property="og:description" content="我用 Inkveil 遮了两次同一个虚构邮箱。两份 PNG 里的黑块都完全不透明。第二次把左边缘向右收了 24 像素，邮箱的第一个字就露了出来。">
+<meta property="og:url" content="https://technology1521.github.io/zh/notes/mask-check/">
+<meta property="og:image" content="https://technology1521.github.io/share/mask-check.png">
+<meta property="og:image:alt" content="两个实际导出文件的三倍放大图。右图漏遮了 24 像素，黑块左边清楚地露出数字 7。">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../site.css">
+<script src="../../../site.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">跳到正文</a>
+<header>
+  <a class="brand" href="../../index.html"><img src="../../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="主导航">
+    <a class="wide" href="../../index.html#guides">案例</a>
+    <a class="translation" href="../../../notes/mask-check/index.html" lang="en" hreflang="en">EN</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><article class="note lab-note">
+    <div class="crumb"><a href="../../index.html#experiments">← 动手实测</a><span>Inkveil · v1.0.0</span></div>
+    <h1>两次遮挡都通过检查，怎么还能读出一个字？</h1>
+    <p class="intro">我用 Inkveil 遮了两次同一个虚构邮箱。两份 PNG 里的黑块都完全不透明。第二次把左边缘向右收了 24 像素，邮箱的第一个字就露了出来。</p>
+    <section class="mask-stage" aria-label="左边缘模拟" hidden>
+      <div class="row"><label for="edge">拖动左边缘</label><output for="edge" id="offset">24 px</output></div>
+      <canvas id="mask-crop" width="144" height="56" role="img" aria-label="遮挡框左边缘放大图"></canvas>
+      <input id="edge" type="range" min="0" max="24" step="1" value="24" data-counts="0,0,0,0,0,4,8,12,16,32,48,64,80,88,96,104,112,120,128,136,144,152,160,168,176" aria-describedby="edge-hint">
+      <div class="row mask-presets"><button type="button" data-gap="0">完整遮挡</button><button type="button" data-gap="5">刚露字 · 5 px</button><button type="button" data-gap="24">漏遮 24 px</button></div>
+      <div class="mask-tally">
+        <span><b id="solid">10,512</b>遮挡像素</span>
+        <span><b id="original">864</b>露出的原像素</span>
+        <span><b id="ink">176</b>其中的字迹像素</span>
+      </div>
+    </section>
+    <p id="edge-hint">前四列是白边。移到第 5 个像素就能看见笔画，移到 24 像素就能认出数字 <strong>7</strong>。<span class="simulation" hidden>上面的滑块用原图模拟局部变化，</span>下面两张是实际导出的 PNG。</p>
+    <div class="mask-exports">
+      <a href="../../../data/mask-check/covered.png"><img width="464" height="184" src="../../../data/mask-check/covered.png" alt="邮箱字符完全被遮住。"><span>完整遮挡 · covered.png</span></a>
+      <a href="../../../data/mask-check/missed.png"><img width="464" height="184" src="../../../data/mask-check/missed.png" alt="邮箱开头的数字 7 依然可见。"><span>漏遮 24 像素 · missed.png</span></a>
+    </div>
+    <h2>检查到底量了什么？</h2>
+    <p>检查逐个核对框内的像素，确认它们都是完全不透明的 <code>#14151b</code>。邮箱从哪儿开始，得由人来判断。这张<a href="../../../data/mask-check/card.png" id="card-link">原始测试卡</a>中，遮挡框右边缘固定在 x = 388，高度始终是 36 像素。</p>
+    <table class="mask-table">
+      <thead><tr><th scope="col">导出结果</th><th scope="col">完整遮挡</th><th scope="col">漏遮 24 px</th></tr></thead>
+      <tbody><tr><th scope="row">左边缘</th><td>72</td><td>96</td></tr><tr><th scope="row">纯色像素</th><td>11,376</td><td>10,512</td></tr><tr><th scope="row">窄条内未变的像素</th><td>0</td><td>864</td></tr><tr><th scope="row">残留字迹像素</th><td>0</td><td>176</td></tr></tbody>
+    </table>
+    <p>漏掉的 24 × 36 窄条里，176 个深色像素和 688 个白色像素都保留了原值。脚本逐点比对已知坐标上的颜色。我打开导出图，才认出这些点组成了数字 7。</p>
+    <p>我还给原图加了 EXIF 描述和 PNG 文字注释。两份导出都去掉了这两个标记，只保留 <code>IHDR</code>、<code>IDAT</code> 和 <code>IEND</code>。图像里的字迹仍可能露出来。</p>
+    <h2>遮挡面积一样，结果还会变吗？</h2>
+    <div class="edge-film">
+      <div class="clip">
+      <video width="1080" height="1920" preload="none" controls playsinline muted data-end="27" poster="../../../art/inkveil-edge.webp" src="../../../video/inkveil-edge.mp4" aria-label="Inkveil 操作演示"></video>
+      <div class="row"><span>27 秒 · 示例数据 · 静音</span>
+        <button type="button" class="copy-time" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M10 6l1.8-1.8a5.65 5.65 0 0 1 8 8L16 16a5.65 5.65 0 0 1-8 0M14 18l-1.8 1.8a5.65 5.65 0 0 1-8-8L8 8a5.65 5.65 0 0 1 8 0"/></svg><span>复制案例链接</span></button>
+        <a href="../../../captions/inkveil-edge.zh.vtt" download>中文字幕 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a><a href="../../../video/inkveil-edge.mp4" download>下载视频 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
+      </div>
+      <div class="link-result" role="status" aria-live="polite" aria-atomic="true"></div>
+      <input class="link-field" type="text" readonly hidden aria-label="公开案例链接">
+      <details class="transcript"><summary>逐步说明与分段跳转</summary><ol><li><span data-at="0">0:00</span> 这张虚构截图核对过了，邮箱怎么还在？</li><li><span data-at="2.75">0:02.75</span> 上传 29.8 MB，超过 25 MB 上限，页面报错 413。</li><li><span data-at="6">0:06</span> 把黑块往下拖，露出邮箱，再点「检查 PNG」。</li><li><span data-at="9.25">0:09.25</span> 24,938 个遮挡像素都已核对，邮箱却留在了框外。</li><li><span data-at="12.75">0:12.75</span> 回到编辑页，撤销拖动，让黑块重新盖住邮箱。</li><li><span data-at="16.25">0:16.25</span> 核对的像素数没变。这次两处都盖住了。</li><li><span data-at="19.5">0:19.5</span> 放大看边缘，扫一遍整张截图，再下载 PNG。</li><li><span data-at="23">0:23</span> Inkveil · 作者 technology1521。</li></ol></details></div>
+      <div class="edge-copy">
+        <p>第二次实验里，我把虚构报错截图中的整块遮挡往下拖。分别停在 <a href="#t=9.25">0:09.25</a> 和 <a href="#t=16.25">0:16.25</a>，两次核对的像素数都是 <strong>24,938</strong>，只有一次遮住了邮箱。</p>
+        <p>我又检查了修正后的 PNG。两个框里每个像素都是不透明的纯色，紧邻框外一圈的 1,504 个像素都和原图相同。</p>
+        <p><strong>发图前，</strong> 重新打开导出的文件，在 100% 下看清每行文字的两端，再扫一眼整张图，找找其他位置有没有重复出现同一条信息。</p>
+      </div>
+    </div>
+    <h2>自己复核这两组图片</h2>
+    <p>实验包里有五张 PNG、复核脚本和具体坐标。导出使用 <a href="https://github.com/technology1521/inkveil/releases/download/v1.0.0/inkveil.html">Inkveil v1.0.0</a>。解压到同一文件夹，在其中用 Python 3.8 或更高版本运行下方命令即可离线核对。通过检查代表重现了实测结果，其中包括故意漏出的那个 7。</p>
+    <div class="actions data-files">
+      <a class="open" href="../../../data/mask-check/inkveil-png-lab.zip" download>下载实验包 · 457 KiB <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
+      <a href="../../../data/mask-check/results.json">查看数据 · JSON</a>
+      <a href="../../../data/mask-check/check_png.py">查看脚本 · Python</a>
+    </div>
+    <figure><figcaption>Python 3.8+<button data-copy hidden>复制命令</button></figcaption><pre><code>python check_png.py</code></pre></figure>
+    <a href="../redact-a-screenshot/index.html" class="related"><small>Inkveil</small><span>发报错截图前，怎样确认邮箱已经遮住？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <div class="end"><a class="open" href="https://technology1521.github.io/inkveil/#zh">打开 Inkveil <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">浏览全部工具 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </article></main>
+<footer><span>© technology1521</span><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>

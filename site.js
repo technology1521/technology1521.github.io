@@ -3,6 +3,17 @@ const zh=document.documentElement.lang.startsWith('zh')
 // Use the published guide URL even in a local checkout. Never copy its local path.
 function setupClip(clip) {
   const video=clip.querySelector('video')
+  if (location.protocol==='file:') {
+    // The video already lives in the local checkout. Browsers may play a local
+    // MP4 in the tab even when a download attribute is present.
+    const local=clip.querySelector('a[download][href$=".mp4"]')
+    if(local){
+      local.removeAttribute('download')
+      local.textContent=zh?'打开本地视频':'Open local video'
+      local.target='_blank'
+      local.rel='noopener'
+    }
+  }
   const button=clip.querySelector('.copy-time')
   const canonical=document.querySelector('link[rel=canonical]')?.href
   if (!button || !canonical) return
@@ -170,6 +181,44 @@ if (location.protocol==='file:') {
   const file=document.querySelector('.data-files a[download="check_zip.py"]')
   if(source&&file)file.href=URL.createObjectURL(new Blob([source.textContent],{type:'text/plain;charset=utf-8'}))
 }
+// Draw only the address field. The two PNGs below remain available without JS.
+const stage=document.querySelector('.mask-stage')
+if(stage){
+  const slider=document.getElementById('edge')
+  const crop=document.getElementById('mask-crop')
+  const context=crop.getContext('2d')
+  const card=new Image()
+  const counts=slider.dataset.counts.split(',').map(Number)
+  const presets=[...stage.querySelectorAll('[data-gap]')]
+  function paint(){
+    const n=slider.valueAsNumber
+    const dark=counts[n]
+    context.drawImage(card,44,80,144,56,0,0,144,56)
+    context.fillStyle='#14151b'
+    context.fillRect(28+n,10,316-n,36)
+    document.getElementById('offset').textContent=n+' px'
+    document.getElementById('solid').textContent=((316-n)*36).toLocaleString('en-US')
+    document.getElementById('original').textContent=n*36
+    document.getElementById('ink').textContent=dark
+    const label=zh?n+' 像素，露出 '+dark+' 个字迹像素':n+' px, '+dark+' pixels of ink visible'
+    slider.setAttribute('aria-valuetext',label)
+    crop.setAttribute('aria-label',label)
+    for(const preset of presets)preset.setAttribute('aria-pressed',String(+preset.dataset.gap===n))
+  }
+  card.onload=()=>{
+    if (!context || card.naturalWidth!==464 || card.naturalHeight!==184) return
+    slider.addEventListener('input',paint)
+    for(const button of presets)button.addEventListener('click',()=>{
+      slider.value=button.dataset.gap
+      paint()
+    })
+    paint()
+    stage.hidden=false
+    document.querySelector('.simulation').hidden=false
+  }
+  card.src=document.getElementById('card-link').href
+}
+
 const filters=document.querySelector('.filters')
 if (filters) {
   const buttons=[...filters.querySelectorAll('[data-show]')]
