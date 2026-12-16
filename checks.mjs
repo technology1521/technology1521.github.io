@@ -7,7 +7,7 @@ export const checks = {
     '130 days 里的 30 days 被标黄。三条错误回答在宽松检查下都通过，核对字段后全部失败。']
 }
 
-export function checksPage({lang,index,tool,open,next}) {
+export function checksPage({lang,index,tool,open,next,aiQuiz}) {
   const zh=lang==='zh'
   const t=(en,cn)=>zh?cn:en
   const files='https://github.com/technology1521/prompt-race/tree/main/examples/check-the-checks'
@@ -63,6 +63,7 @@ export function checksPage({lang,index,tool,open,next}) {
   <p>${t('Extract the <a href="'+source+'/archive/refs/heads/main.zip">source ZIP</a>. From the project root, run the following with Node.js 22 or newer. The script uses the same two rules from the example. All answers are fictional.',
     '解压<a href="'+source+'/archive/refs/heads/main.zip">源码包</a>，在项目根目录用 Node.js 22 或更高版本执行下面的命令。脚本直接读取示例中的两套规则。所有回答都是虚构数据。')}</p>
   <figure><figcaption><b>Prompt Race · 0–365</b><button hidden data-copy>${t('Copy','复制')}</button></figcaption><pre tabindex="0"><code>node examples/check-the-checks/days.mjs</code></pre></figure>
+  <a class="related" href="${index(lang,aiQuiz)}#score"><small>${t('Quick quiz','动手答题')} · Prompt Race</small><span>${aiQuiz.title[+(lang==='zh')]}</span>${next}</a>
   <a class="related" href="${index(lang,tool)}"><small>Prompt Race</small><span>${t('Two runs scored 6/8. What changed?','两次都是 6/8，哪几题变了？')}</span>${next}</a>
   <div class="end"><a href="${source}">${t('Prompt Race source','Prompt Race 源码')} ${next}</a><a href="${index(lang)}#tools">${t('Browse all tools','浏览全部工具')} ${next}</a></div>
 </article>`

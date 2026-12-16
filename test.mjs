@@ -11,9 +11,55 @@ import { calendar, commits, results, yearFilm } from './calendar.mjs'
 import { createHash } from 'node:crypto'
 import { studies, feedPath } from './experiments.mjs'
 import { questions } from './challenge.mjs'
+import { quizItems } from './ai-quiz.mjs'
 const page=path=>readFileSync(new URL('./'+path,import.meta.url),'utf8')
 const siteMap=[...page('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 const urls=new Set(siteMap)
+test('check all three AI answers against the bilingual samples and preserve offline playback',()=>{
+  for(const lang of ['en','zh']){
+    const prefix=lang==='zh'?'zh/':''
+    const items=quizItems(lang)
+    const [score,pause,tokens]=items
+    assert.equal(score.answer,1)
+    assert('130 days'.includes('30 days') && Number.parseInt('130 days')!==30)
+    const times=pause.timeline.times
+    const intervals=times.slice(1).map((v,i)=>v-times[i])
+    assert.equal(Math.max(...intervals),820)
+    assert.equal(times[2]-times[0],prefix?1013:895)
+    assert.equal(pause.options[pause.answer],(times[2]-times[0]).toLocaleString('en-US')+' ms')
+    assert.equal(tokens.options[tokens.answer],(10000+1000).toLocaleString('en-US'))
+    assert.equal(new Set(items.map(x=>x.answer)).size,3)
+    const route=prefix+'ai-quiz/'
+    const published=page(route+'index.html')
+    const download='data/ai-quiz/three-numbers-'+lang+'.html'
+    const standalone=page(download)
+    assert(urls.has(home+route))
+    assert(page(prefix+'index.html').includes('href="ai-quiz/index.html"'))
+    assert(published.includes(download+'"'))
+    assert(published.includes('property="og:image" content="'+home+'share/ai-quiz-'+lang+'.png"'))
+    assert(standalone.includes('rel="canonical" href="'+home+route+'"'))
+    assert(!/<(?:script|img|video)\b[^>]*\bsrc=|rel="stylesheet"/.test(standalone))
+    const policy=standalone.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1]
+    assert(policy.includes("default-src 'none'"))
+    const inline=Array.from(standalone.matchAll(/<(script|style)>([\s\S]*?)<\/\1>/g))
+    assert.deepEqual(inline.map(m=>m[1]),['style','script','script'])
+    for (const [,kind,body] of inline){
+      const hash=createHash('sha256').update(body).digest('base64')
+      assert(policy.split(';').some(s=>s.trim().startsWith(kind+'-src ')&&s.includes("'sha256-"+hash+"'")))
+    }
+    for(const q of items){
+      const guide=page(prefix+'notes/'+q.slug+'/index.html')
+      assert(guide.includes('ai-quiz/index.html#'+q.key+'"'))
+      assert(standalone.includes('href="'+home+prefix+'notes/'+q.slug+'/"'))
+      assert(published.includes('href="../notes/'+q.slug+'/index.html"'))
+      for(const html of [published,standalone]){
+        assert(html.includes('id="'+q.key+'" data-right="'+q.answer+'"'))
+        assert(html.replaceAll('&amp;','&').includes('href="'+home+q.demo+'"'))
+        assert(html.includes('href="https://github.com/technology1521/'+q.repo+'"'))
+      }
+    }
+  }
+})
 test('puzzles lead to the matching experiment in both languages and the kit is intact',()=>{
   const ids=questions.map(q=>q.id)
   assert.equal(new Set(ids).size,6)
@@ -55,7 +101,7 @@ test('links to a shared moment use a public route and a timestamp within the cli
   }
 })
 test('an English and Chinese page for each guide, the short and the homepages',()=>{
-  assert.equal(urls.size,2*(guides.length+studies.length+4))
+  assert.equal(urls.size,2*(guides.length+studies.length+5))
   assert.equal(urls.size,siteMap.length)
   for(const prefix of ['', 'zh/']){
     const index=page(prefix+'index.html')
@@ -387,6 +433,9 @@ test('relative links work from a local checkout and translations agree',()=>{
           assert(target.pathname.endsWith('/notes/sse-byte-split/index.html'))
           assert.match(target.hash,/^#cut=[1-9]\d?$/)
           assert(+target.hash.slice(5)<statSync(new URL('./data/sse-byte-split/pier.sse',import.meta.url)).size)
+        }else if(target.hash.startsWith('#tools=')){
+          const root=readFileSync(target,'utf8')
+          assert(root.includes('id="tools"')&&root.includes('data-show="'+target.hash.slice(7)+'"'),value)
         }else if(target.hash)assert(readFileSync(target,'utf8').includes('id="'+target.hash.slice(1)+'"'),value)
       }else assert.equal(target.protocol,'https:')
     }

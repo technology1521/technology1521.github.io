@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>三个 AI 数字 · technology1521</title>
+<meta name="description" content="答错为什么能得分？收到空行算不算等到新字？先试三题，再打开原工具复算。">
+<link rel="canonical" href="https://technology1521.github.io/zh/ai-quiz/">
+<link rel="alternate" type="application/atom+xml" title="technology1521 · 动手实测" href="https://technology1521.github.io/zh/feed.xml">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/ai-quiz/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/ai-quiz/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/ai-quiz/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="三个 AI 数字 · technology1521">
+<meta property="og:description" content="答错为什么能得分？收到空行算不算等到新字？先试三题，再打开原工具复算。">
+<meta property="og:url" content="https://technology1521.github.io/zh/ai-quiz/">
+<meta property="og:image" content="https://technology1521.github.io/share/ai-quiz-zh.png">
+<meta property="og:image:alt" content="三张题卡分别展示 30 和 130 天、820 毫秒间隔与两种 token 计数。">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../site.js" defer></script>
+<link rel="stylesheet" href="../../ai-quiz.css">
+<script src="../../ai-quiz-poster.js" defer></script>
+<script src="../../ai-quiz.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">跳到正文</a>
+<header>
+  <a class="brand" href="../index.html"><img src="../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="主导航">
+    <a class="wide" href="../experiments/index.html">实测</a>
+    <a class="wide" href="../index.html#guides">案例</a>
+    <a class="translation" href="../../ai-quiz/index.html" lang="en" hreflang="en">EN</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><div class="ai-quiz">
+    <div class="aq-intro">
+      <div><p class="aq-small">动手核对 &nbsp; / &nbsp; 01 — 03</p>
+        <h1>三个 AI 数字</h1>
+        <p>你能看出哪里算错了吗？选完就能打开原始示例，自己算一遍。</p>
+      </div>
+      <div class="aq-tools"><a download href="../../data/ai-quiz/three-numbers-zh.html">离线答题 · HTML ↓</a>
+        <button id="aqShare" hidden>复制题目链接</button>
+      </div>
+    </div>
+    <div class="aq-manual" hidden><label>选中后复制<textarea rows="2" readonly></textarea></label></div>
+    <div class="aq-progress"><div><a href="#score" data-tab="0"><b>01</b> 评测<span></span></a><a href="#pause" data-tab="1"><b>02</b> 流式响应<span></span></a><a href="#tokens" data-tab="2"><b>03</b> 用量<span></span></a></div><span role="status" id="aqCount"></span></div>
+    <section class="aq-problem" id="score" data-right="1" aria-labelledby="question-0">
+    <div class="aq-evidence">
+      <div class="aq-meta"><span>01 / 03</span><b>Prompt Race</b></div>
+      <div class="aq-paper aq-rule">
+    <p>退货政策</p><strong>30 days</strong>
+    <p>模型回答</p><strong><span>1</span><span>30 days</span></strong>
+  </div>
+    </div>
+    <div class="aq-question">
+      <h2 id="question-0" tabindex="-1">哪条规则会给这份错答打勾？</h2>
+      <p>退货期是 30 天，模型把它写成了 130 天。</p>
+      <div class="aq-options" role="group" aria-labelledby="question-0" hidden><button type="button" data-answer="0"><b>A</b><span>天数等于 30</span><em></em></button><button type="button" data-answer="1"><b>B</b><span>文字中包含 “30 days”</span><em></em></button><button type="button" data-answer="2"><b>C</b><span>全文等于 “30 days”</span><em></em></button></div>
+      <noscript><ol type="A"><li>天数等于 30</li><li>文字中包含 “30 days”</li><li>全文等于 “30 days”</li></ol></noscript>
+      <details class="aq-solution">
+        <summary>核对答案</summary>
+        <div class="aq-explain"><h3 tabindex="-1">正确选项 B · 文字中包含 “30 days”</h3>
+          <p>把 “130 days” 的第一个字符挡住，剩下的就是 “30 days”。只检查是否包含这段文字会给分，完整比较天数才会发现 130 不符合要求。</p><p>从「片段与漏项」切换到「字段检查」。三条回答的通过数从 3/3 变为 0/3。</p>
+          <div class="aq-links">
+            <a href="https://technology1521.github.io/prompt-race/#checks-zh" target="_blank" rel="noreferrer">打开 Prompt Race ↗</a>
+            <a href="../notes/check-the-checks/index.html" target="_blank" rel="noreferrer">复算过程 ↗</a>
+            <a href="https://github.com/technology1521/prompt-race" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </details>
+      <button type="button" data-advance hidden>下一题 ↓</button>
+    </div>
+  </section>
+<section class="aq-problem" id="pause" data-right="2" aria-labelledby="question-1">
+    <div class="aq-evidence">
+      <div class="aq-meta"><span>02 / 03</span><b>Stream Tape</b></div>
+      <div class="aq-paper aq-tape">
+      <div class="aq-tape-top"><span>事件</span><span>到达时刻</span><span>内容</span></div>
+      <div><b>#19</b><strong>2,561 <small>ms</small></strong><span>有字</span></div><div><b>#20</b><strong>3,381 <small>ms</small></strong><span>空行</span></div><div><b>#21</b><strong>3,574 <small>ms</small></strong><span>有字</span></div>
+    </div>
+    </div>
+    <div class="aq-question">
+      <h2 id="question-1" tabindex="-1">两次有新字的事件相隔多久？</h2>
+      <p>时间从回放开始时算起。只含空白的事件没有带来新字。</p>
+      <div class="aq-options" role="group" aria-labelledby="question-1" hidden><button type="button" data-answer="0"><b>A</b><span>820 ms</span><em></em></button><button type="button" data-answer="1"><b>B</b><span>193 ms</span><em></em></button><button type="button" data-answer="2"><b>C</b><span>1,013 ms</span><em></em></button></div>
+      <noscript><ol type="A"><li>820 ms</li><li>193 ms</li><li>1,013 ms</li></ol></noscript>
+      <details class="aq-solution">
+        <summary>核对答案</summary>
+        <div class="aq-explain"><h3 tabindex="-1">正确选项 C · 1,013 ms</h3>
+          <p>第 20 个事件只有换行。从第 19 个事件到第 21 个事件，文字停顿为 3,574 − 2,561 = 1,013 毫秒。820 毫秒只覆盖其中一对相邻事件。</p><p>点击「最长文字停顿」旁的 #19 和 #21。中英文示例的文字分段不同，停顿也不同。</p>
+          <div class="aq-links">
+            <a href="https://technology1521.github.io/stream-tape/#sample=orbit&amp;event=20&amp;lang=zh" target="_blank" rel="noreferrer">打开 Stream Tape ↗</a>
+            <a href="../notes/share-sse-timing/index.html" target="_blank" rel="noreferrer">复算过程 ↗</a>
+            <a href="https://github.com/technology1521/stream-tape" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </details>
+      <button type="button" data-advance hidden>下一题 ↓</button>
+    </div>
+  </section>
+<section class="aq-problem" id="tokens" data-right="0" aria-labelledby="question-2">
+    <div class="aq-evidence">
+      <div class="aq-meta"><span>03 / 03</span><b>Token Receipt</b></div>
+      <div class="aq-paper aq-slip">
+    <div>输入<strong>10,000</strong></div>
+    <div>↳ 缓存<b>8,000</b></div>
+    <div>输出<strong>1,000</strong></div>
+    <div>↳ 推理<b>400</b></div>
+  </div>
+    </div>
+    <div class="aq-question">
+      <h2 id="question-2" tabindex="-1">这次调用一共用了多少 token？</h2>
+      <p>这条 Chat 记录给出输入、输出和各自的明细。每个 token 只算一次。</p>
+      <div class="aq-options" role="group" aria-labelledby="question-2" hidden><button type="button" data-answer="0"><b>A</b><span>11,000</span><em></em></button><button type="button" data-answer="1"><b>B</b><span>19,400</span><em></em></button><button type="button" data-answer="2"><b>C</b><span>10,600</span><em></em></button></div>
+      <noscript><ol type="A"><li>11,000</li><li>19,400</li><li>10,600</li></ol></noscript>
+      <details class="aq-solution">
+        <summary>核对答案</summary>
+        <div class="aq-explain"><h3 tabindex="-1">正确选项 A · 11,000</h3>
+          <p>10,000 + 1,000 = 11,000。8,000 个缓存命中已计入输入，400 个推理 token 已计入输出。再加明细会多算 8,400。</p><p>从 Chat 切换到 Messages，两条记录的总量都是 11,000。Messages 这条记录没列出推理明细。</p>
+          <div class="aq-links">
+            <a href="https://technology1521.github.io/token-receipt/?lang=zh&amp;sample=chat" target="_blank" rel="noreferrer">打开 Token Receipt ↗</a>
+            <a href="../notes/count-tokens-once/index.html" target="_blank" rel="noreferrer">复算过程 ↗</a>
+            <a href="https://github.com/technology1521/token-receipt" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </details>
+      <button type="button" data-advance hidden>下一题 ↓</button>
+    </div>
+  </section>
+    <section class="aq-result" hidden>
+      <div>
+        <h2 tabindex="-1">你的成绩 <span id="aqPoints"></span></h2>
+        <p id="aqNext"></p>
+        <p>成绩图包含得分和每题对错，朋友可以从头自己答题。</p>
+        <div class="aq-links">
+          <a id="aqDownload" download="three-ai-numbers-zh.png">保存成绩图 · PNG ↓</a>
+          <button id="aqCopy">复制成绩和链接</button>
+          <button id="aqAgain">再试一次</button>
+        </div>
+        <div class="aq-manual" hidden><label>选中后复制<textarea rows="5" readonly></textarea></label></div>
+      </div>
+      <div id="aqCard"></div>
+    </section>
+    <div class="aq-end">
+      <p>题目使用虚构样例。作答记录仅留在当前页面，刷新即可清空。</p>
+      <a href="../index.html#tools=ai">浏览工具 ↗</a>
+    </div>
+    <div class="aq-toast" hidden role="status"></div>
+  </div></main>
+<footer><span>© technology1521</span><a href="../experiments/index.html">动手实测</a><a href="../feed.xml">订阅实测 · Atom</a><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>

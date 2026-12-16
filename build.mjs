@@ -18,6 +18,8 @@ import { citation, citationPage } from './citation.mjs'
 import { minutes, minutesPage } from './minutes.mjs'
 import { math, mathPage } from './token-math.mjs'
 import { challenge, practicePage } from './challenge.mjs'
+import { aiQuiz, quizPage } from './ai-quiz.mjs'
+import { standalone } from './ai-quiz-offline.mjs'
 const root=dirname(fileURLToPath(import.meta.url))
 const check=process.argv.includes('--check')
 const pages=[]
@@ -53,11 +55,12 @@ function page(lang, current) {
   const langName=t('zh-CN','en')
   const categories={all:t('All tools','全部工具'),ai:'AI',time:t('Time','时间'),screenshots:t('Screenshots','截图'),data:t('Data','数据'),visual:t('Creative','创作'),developer:t('Developer','开发')}
   const href=home+dir
-  const cover=current===challenge?'challenge-'+lang:coverFor(current,lang)
+  const cover=current===aiQuiz?'ai-quiz-'+lang:current===challenge?'challenge-'+lang:coverFor(current,lang)
   const coverAlt=current?.coverAlt?.[i]??t('Six illustrated tools for Git, streams, screenshots, subtitles, CSV and model comparisons.','六款工具的插图展示 Git、流式回复、截图、字幕、CSV 和模型对比。')
-  const moduleName=new Map([[chunk,'chunk'],[orders,'orders'],[drift,'drift'],[challenge,'challenge'],[ferry,'ferry'],[checks,'checks'],[citation,'citation'],[minutes,'minutes'],[math,'token-math']]).get(current)
+  const moduleName=new Map([[chunk,'chunk'],[orders,'orders'],[drift,'drift'],[challenge,'challenge'],[aiQuiz,'ai-quiz'],[ferry,'ferry'],[checks,'checks'],[citation,'citation'],[minutes,'minutes'],[math,'token-math']]).get(current)
   const allStudies=`<a class="see-studies" href="${index(lang,directory)}">${t('All experiments','全部实测')} ${next}</a>`
   const quiz=`<a class="see-studies" href="${index(lang,challenge)}">${t('Try six puzzles','挑战六道题')} ${next}</a>`
+  const three=`<a class="see-studies" href="${index(lang,aiQuiz)}">${t('Three AI numbers','三个 AI 数字')} ${next}</a>`
   const image=tool=>`<img width="1000" height="510" alt="" src="${link('art/'+tool.id+'.webp')}">`
   const notesLink=tool=>index(lang,tool)
   const open=tool=>`<a class="open" href="${e(demo(tool,lang))}">${tool.action?.[i] || t('Open','打开')+' '+tool.name} ${arrow}</a>`
@@ -83,6 +86,7 @@ function page(lang, current) {
       <a class="watch" href="${index(lang,short)}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M10 7v10l7-5Z" fill="white"/></svg>${t('Watch three examples in 27 seconds','27 秒看三个例子')}</a>
       ${allStudies}
       ${quiz}
+      ${three}
     </div>
     <div class="takeaway">
       <p>${t('Try '+tools.length+' open-source tools in your browser or download the collection. Your files stay on your device.','在线试用 '+tools.length+' 款开源工具，或下载离线合集。文件只在本机处理。')}</p>
@@ -112,7 +116,9 @@ function page(lang, current) {
     const other=tool.base || labs.find(g=>g.base===tool)
     const linked=other ? `<a class="related" href="${notesLink(other)}"><small>${t('Also in','更多案例')} · ${tool.name}</small><span>${other.title[i]}</span>${next}</a>` : ''
     const bridge=tool.id==='stream-tape' || tool.id==='prompt-race' ? studies.filter(s=>[minutes,citation].includes(s.article)).map(experimentLink).join('') : ''
-    return linked+(tool.note==='year-in-git'?yearNote:study && study.article!==calendar?experimentLink(study):'')+bridge
+    const topic=({'prompt-race':'score','stream-tape':'pause','token-receipt':'tokens'})[tool.id]
+    const quizLink=topic?`<a class="related" href="${index(lang,aiQuiz)}#${topic}"><small>${t('Quick quiz','动手答题')} · ${tool.name}</small><span>${aiQuiz.title[i]}</span>${next}</a>`:''
+    return quizLink+linked+(tool.note==='year-in-git'?yearNote:study && study.article!==calendar?experimentLink(study):'')+bridge
   }
   const chapters=tool=>{
     if(!tool.scenes)return ''
@@ -152,6 +158,7 @@ function page(lang, current) {
   </article>`
   const articleFor=id=>({lang,index,link,tool:tools.find(t=>t.id===id),next,save,open})
   function content(){
+    if(current===aiQuiz)return quizPage({lang,index,link})
     if(current===directory)return readingRoom({lang,index,link,arrow,next,quiz})
     if(current===challenge){
       const materials='data/challenge/debugging-workshop-v1'
@@ -162,7 +169,7 @@ function page(lang, current) {
       return practicePage({lang,index,link,arrow,next,resources})
     }
     if(current===ferry)return ferryPage(articleFor('frame-delta'))
-    if(current===checks)return checksPage(articleFor('prompt-race'))
+    if(current===checks)return checksPage({...articleFor('prompt-race'),aiQuiz})
     if(current===citation)return citationPage(articleFor('stream-tape'))
     if(current===minutes)return minutesPage(articleFor('prompt-race'))
     if(current===math)return mathPage(articleFor('token-receipt'))
@@ -203,7 +210,8 @@ function page(lang, current) {
 <link rel="stylesheet" href="${link('site.css')}">${current===directory?`
 <link rel="stylesheet" href="${link('experiments.css')}">`:''}
 <script src="${link('site.js')}" defer></script>${moduleName?`
-<link rel="stylesheet" href="${link(moduleName+'.css')}">
+<link rel="stylesheet" href="${link(moduleName+'.css')}">${current===aiQuiz?`
+<script src="${link('ai-quiz-poster.js')}" defer></script>`:''}
 <script src="${link(moduleName+'.js')}" defer></script>`:''}
 </head>
 <body>
@@ -231,7 +239,8 @@ for (const lang of langs) {
   emit('captions/'+yearFilm.id+'.'+lang+'.vtt',subtitles(yearFilm,lang))
   const meeting=tools.find(t=>t.id==='meeting-drift')
   emit('captions/'+meeting.id+'.'+lang+'.vtt',subtitles(meeting,lang))
-  for (const tool of [null,short,directory,challenge,...studies.map(s=>s.article),...guides]) {
+  emit('data/ai-quiz/three-numbers-'+lang+'.html',standalone(lang))
+  for (const tool of [null,short,directory,challenge,aiQuiz,...studies.map(s=>s.article),...guides]) {
     const path=pathFor(lang,tool)
     pages.push(home+path)
     emit(path+'index.html',page(lang,tool))

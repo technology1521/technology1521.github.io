@@ -4,6 +4,8 @@
 
 Try 14 open-source browser tools, 17 worked examples and eleven experiments in English and Chinese. All run in your browser. The catalogue has no external dependencies, analytics or service worker.
 
+**[Three AI numbers](https://technology1521.github.io/ai-quiz/) · [三个 AI 数字](https://technology1521.github.io/zh/ai-quiz/)** — Pick a rule, time two text updates and read a usage receipt. Open the original examples to check each answer. The quiz also works as a single HTML file. [English](https://technology1521.github.io/data/ai-quiz/three-numbers-en.html) · [中文](https://technology1521.github.io/data/ai-quiz/three-numbers-zh.html)
+
 **[Six debugging puzzles](https://technology1521.github.io/challenge/) · [六道排错题](https://technology1521.github.io/zh/challenge/)** — Why do two order sheets with the same total hide four changes? Answer first, then check the original files and save a personal review sheet.
 
 [Download the offline workshop](https://technology1521.github.io/data/challenge/debugging-workshop-v1.zip) · [SHA-256](https://technology1521.github.io/data/challenge/debugging-workshop-v1-sha256.txt) · 6.24 MB. Extract the whole folder and open `index.html`. For a 12-minute group session, open `workshop.html`. The ZIP includes the slides, presenter notes and printable A4 cards.

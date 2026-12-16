@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Three AI numbers · technology1521</title>
+<meta name="description" content="Can a wrong answer pass? Does a blank event end a text pause? Try three examples, then open the original tools and check the numbers.">
+<link rel="canonical" href="https://technology1521.github.io/ai-quiz/">
+<link rel="alternate" type="application/atom+xml" title="technology1521 · Experiments" href="https://technology1521.github.io/feed.xml">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/ai-quiz/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/ai-quiz/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/ai-quiz/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Three AI numbers · technology1521">
+<meta property="og:description" content="Can a wrong answer pass? Does a blank event end a text pause? Try three examples, then open the original tools and check the numbers.">
+<meta property="og:url" content="https://technology1521.github.io/ai-quiz/">
+<meta property="og:image" content="https://technology1521.github.io/share/ai-quiz-en.png">
+<meta property="og:image:alt" content="Three examples with 30 and 130 days, an 820 ms gap and two token counts.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css">
+<script src="../site.js" defer></script>
+<link rel="stylesheet" href="../ai-quiz.css">
+<script src="../ai-quiz-poster.js" defer></script>
+<script src="../ai-quiz.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <a class="brand" href="../index.html"><img src="../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="Main">
+    <a class="wide" href="../experiments/index.html">Experiments</a>
+    <a class="wide" href="../index.html#guides">Guides</a>
+    <a class="translation" href="../zh/ai-quiz/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><div class="ai-quiz">
+    <div class="aq-intro">
+      <div><p class="aq-small">A QUICK CHECK &nbsp; / &nbsp; 01 — 03</p>
+        <h1>Three AI numbers</h1>
+        <p>Can you spot the mistakes? Pick an answer and check it against the source.</p>
+      </div>
+      <div class="aq-tools"><a download href="../data/ai-quiz/three-numbers-en.html">Offline quiz · HTML ↓</a>
+        <button id="aqShare" hidden>Copy quiz link</button>
+      </div>
+    </div>
+    <div class="aq-manual" hidden><label>Select and copy<textarea rows="2" readonly></textarea></label></div>
+    <div class="aq-progress"><div><a href="#score" data-tab="0"><b>01</b> Scoring<span></span></a><a href="#pause" data-tab="1"><b>02</b> Streaming<span></span></a><a href="#tokens" data-tab="2"><b>03</b> Usage<span></span></a></div><span role="status" id="aqCount"></span></div>
+    <section class="aq-problem" id="score" data-right="1" aria-labelledby="question-0">
+    <div class="aq-evidence">
+      <div class="aq-meta"><span>01 / 03</span><b>Prompt Race</b></div>
+      <div class="aq-paper aq-rule">
+    <p>Return policy</p><strong>30 days</strong>
+    <p>Model answer</p><strong><span>1</span><span>30 days</span></strong>
+  </div>
+    </div>
+    <div class="aq-question">
+      <h2 id="question-0" tabindex="-1">Which check accepts this wrong answer?</h2>
+      <p>The policy allows returns for 30 days. A model wrote 130 days.</p>
+      <div class="aq-options" role="group" aria-labelledby="question-0" hidden><button type="button" data-answer="0"><b>A</b><span>The day count equals 30</span><em></em></button><button type="button" data-answer="1"><b>B</b><span>The text contains “30 days”</span><em></em></button><button type="button" data-answer="2"><b>C</b><span>The full text equals “30 days”</span><em></em></button></div>
+      <noscript><ol type="A"><li>The day count equals 30</li><li>The text contains “30 days”</li><li>The full text equals “30 days”</li></ol></noscript>
+      <details class="aq-solution">
+        <summary>Check the answer</summary>
+        <div class="aq-explain"><h3 tabindex="-1">Correct choice B · The text contains “30 days”</h3>
+          <p>Start at the second character of “130 days”. The remaining text is “30 days”, so a substring check passes. Comparing the entire number rejects 130.</p><p>Switch from Partial checks to Field checks. The number of passing answers drops from 3/3 to 0/3.</p>
+          <div class="aq-links">
+            <a href="https://technology1521.github.io/prompt-race/#checks" target="_blank" rel="noreferrer">Try Prompt Race ↗</a>
+            <a href="../notes/check-the-checks/index.html" target="_blank" rel="noreferrer">Steps ↗</a>
+            <a href="https://github.com/technology1521/prompt-race" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </details>
+      <button type="button" data-advance hidden>Next question ↓</button>
+    </div>
+  </section>
+<section class="aq-problem" id="pause" data-right="2" aria-labelledby="question-1">
+    <div class="aq-evidence">
+      <div class="aq-meta"><span>02 / 03</span><b>Stream Tape</b></div>
+      <div class="aq-paper aq-tape">
+      <div class="aq-tape-top"><span>Event</span><span>Arrived at</span><span>Content</span></div>
+      <div><b>#18</b><strong>2,486 <small>ms</small></strong><span>Text</span></div><div><b>#19</b><strong>2,561 <small>ms</small></strong><span>Blank</span></div><div><b>#20</b><strong>3,381 <small>ms</small></strong><span>Text</span></div>
+    </div>
+    </div>
+    <div class="aq-question">
+      <h2 id="question-1" tabindex="-1">How far apart were the two text updates?</h2>
+      <p>Times are measured from the start of the replay. Ignore whitespace.</p>
+      <div class="aq-options" role="group" aria-labelledby="question-1" hidden><button type="button" data-answer="0"><b>A</b><span>820 ms</span><em></em></button><button type="button" data-answer="1"><b>B</b><span>75 ms</span><em></em></button><button type="button" data-answer="2"><b>C</b><span>895 ms</span><em></em></button></div>
+      <noscript><ol type="A"><li>820 ms</li><li>75 ms</li><li>895 ms</li></ol></noscript>
+      <details class="aq-solution">
+        <summary>Check the answer</summary>
+        <div class="aq-explain"><h3 tabindex="-1">Correct choice C · 895 ms</h3>
+          <p>Event 19 has no visible text. From event 18 to 20, the pause is 3,381 − 2,486 = 895 ms. The 820 ms gap only covers one pair of neighboring events.</p><p>Jump to #18 and #20 under Longest text pause. The English and Chinese samples split the story differently.</p>
+          <div class="aq-links">
+            <a href="https://technology1521.github.io/stream-tape/#sample=orbit&amp;event=20&amp;lang=en" target="_blank" rel="noreferrer">Try Stream Tape ↗</a>
+            <a href="../notes/share-sse-timing/index.html" target="_blank" rel="noreferrer">Steps ↗</a>
+            <a href="https://github.com/technology1521/stream-tape" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </details>
+      <button type="button" data-advance hidden>Next question ↓</button>
+    </div>
+  </section>
+<section class="aq-problem" id="tokens" data-right="0" aria-labelledby="question-2">
+    <div class="aq-evidence">
+      <div class="aq-meta"><span>03 / 03</span><b>Token Receipt</b></div>
+      <div class="aq-paper aq-slip">
+    <div>Input<strong>10,000</strong></div>
+    <div>↳ Cached<b>8,000</b></div>
+    <div>Output<strong>1,000</strong></div>
+    <div>↳ Reasoning<b>400</b></div>
+  </div>
+    </div>
+    <div class="aq-question">
+      <h2 id="question-2" tabindex="-1">How many tokens did this call use?</h2>
+      <p>This Chat record includes details for the input and output. Count each token once.</p>
+      <div class="aq-options" role="group" aria-labelledby="question-2" hidden><button type="button" data-answer="0"><b>A</b><span>11,000</span><em></em></button><button type="button" data-answer="1"><b>B</b><span>19,400</span><em></em></button><button type="button" data-answer="2"><b>C</b><span>10,600</span><em></em></button></div>
+      <noscript><ol type="A"><li>11,000</li><li>19,400</li><li>10,600</li></ol></noscript>
+      <details class="aq-solution">
+        <summary>Check the answer</summary>
+        <div class="aq-explain"><h3 tabindex="-1">Correct choice A · 11,000</h3>
+          <p>10,000 + 1,000 = 11,000. The 8,000 cache reads sit inside the input. The 400 reasoning tokens sit inside the output. Adding the details again overcounts by 8,400.</p><p>Switch from Chat to Messages. Both samples total 11,000. The Messages sample has no reasoning breakdown.</p>
+          <div class="aq-links">
+            <a href="https://technology1521.github.io/token-receipt/?lang=en&amp;sample=chat" target="_blank" rel="noreferrer">Try Token Receipt ↗</a>
+            <a href="../notes/count-tokens-once/index.html" target="_blank" rel="noreferrer">Steps ↗</a>
+            <a href="https://github.com/technology1521/token-receipt" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </details>
+      <button type="button" data-advance hidden>Next question ↓</button>
+    </div>
+  </section>
+    <section class="aq-result" hidden>
+      <div>
+        <h2 tabindex="-1">Your result <span id="aqPoints"></span></h2>
+        <p id="aqNext"></p>
+        <p>The card shows your score and which questions you got right. It leaves the solutions out.</p>
+        <div class="aq-links">
+          <a id="aqDownload" download="three-ai-numbers-en.png">Save card · PNG ↓</a>
+          <button id="aqCopy">Copy score and link</button>
+          <button id="aqAgain">Start over</button>
+        </div>
+        <div class="aq-manual" hidden><label>Select and copy<textarea rows="5" readonly></textarea></label></div>
+      </div>
+      <div id="aqCard"></div>
+    </section>
+    <div class="aq-end">
+      <p>Fictional samples. Answers stay in this tab. Reload to clear them.</p>
+      <a href="../index.html#tools=ai">Browse tools ↗</a>
+    </div>
+    <div class="aq-toast" hidden role="status"></div>
+  </div></main>
+<footer><span>© technology1521</span><a href="../experiments/index.html">Experiments</a><a href="../feed.xml">Subscribe via Atom</a><a href="https://github.com/technology1521/technology1521.github.io">Site source <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>
