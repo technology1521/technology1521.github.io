@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>消失的 [1] · Stream Tape + Prompt Race</title>
+<meta name="description" content="发送端依次发来 See、[1] 和句号，导出的文字却只有 See.。引用是发送时就缺了，还是读取时丢的？">
+<link rel="canonical" href="https://technology1521.github.io/zh/notes/missing-citation/">
+<link rel="alternate" type="application/atom+xml" title="technology1521 · 动手实测" href="https://technology1521.github.io/zh/feed.xml">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/missing-citation/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/missing-citation/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/missing-citation/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="消失的 [1] · Stream Tape + Prompt Race">
+<meta property="og:description" content="发送端依次发来 See、[1] 和句号，导出的文字却只有 See.。引用是发送时就缺了，还是读取时丢的？">
+<meta property="og:url" content="https://technology1521.github.io/zh/notes/missing-citation/">
+<meta property="og:image" content="https://technology1521.github.io/share/missing-citation-zh.png">
+<meta property="og:image:alt" content="同一个 [1] 在纯文本模式下保留下来，在自动解析时被读成数组，工具提示需要核对。">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../site.css">
+<script src="../../../site.js" defer></script>
+<link rel="stylesheet" href="../../../citation.css">
+<script src="../../../citation.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">跳到正文</a>
+<header>
+  <a class="brand" href="../../index.html"><img src="../../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="主导航">
+    <a class="wide" href="../../experiments/index.html">实测</a>
+    <a class="wide" href="../../index.html#guides">案例</a>
+    <a class="translation" href="../../../notes/missing-citation/index.html" lang="en" hreflang="en">EN</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><article class="note cite-note">
+  <div class="crumb"><a href="../../index.html#experiments">← 动手实测</a><span>Stream Tape + Prompt Race</span></div>
+  <h1>消失的 [1]</h1>
+  <p class="intro">发送端依次发来 See、[1] 和句号，导出的文字却只有 See.。引用是发送时就缺了，还是读取时丢的？</p>
+  <section class="cite-lab" aria-label="读取一份 SSE 记录">
+    <div class="cite-controls" hidden>
+      <fieldset><legend>1. 发送方式</legend><div class="cite-choices"><label><input type="radio" name="sender" value="citation" checked><span>单独发 [1]</span></label><label><input type="radio" name="sender" value="delta"><span>放进 JSON</span></label><label><input type="radio" name="sender" value="omitted"><span>没有发 [1]</span></label></div></fieldset>
+      <fieldset><legend>2. 读取方式</legend><div class="cite-choices"><label><input type="radio" name="reader" value="auto" checked><span>自动解析</span></label><label><input type="radio" name="reader" value="plain"><span>纯文本</span></label></div></fieldset>
+    </div>
+    <div class="cite-ref">期望回答 <code>See[1].</code></div>
+    <div aria-live="polite" aria-atomic="true"><div class="cite-case" data-pair="citation-auto">
+      <div class="cite-flow">
+        <div class="cite-wire"><strong>4 个事件</strong>
+          <ol><li><code>data: See</code></li><li class="cite-focus"><code>data: [1]</code></li><li><code>data: .</code></li><li><code>data: [DONE]</code></li></ol>
+        </div>
+        <div class="cite-text"><strong>还原文字</strong>
+          <code class="cite-answer">See.</code>
+          <strong class="cite-state review">核对事件 2</strong>
+        </div>
+      </div>
+      <p class="cite-why">第 3 行的 [1] 是合法的 JSON 数组。Stream Tape 跳过数组并提示核对。此时先暂停评分。</p>
+    </div><div class="cite-case" data-pair="citation-plain" hidden>
+      <div class="cite-flow">
+        <div class="cite-wire"><strong>4 个事件</strong>
+          <ol><li><code>data: See</code></li><li class="cite-focus"><code>data: [1]</code></li><li><code>data: .</code></li><li><code>data: [DONE]</code></li></ol>
+        </div>
+        <div class="cite-text"><strong>还原文字</strong>
+          <code class="cite-answer">See<mark>[1]</mark>.</code>
+          <strong class="cite-state passed">整句相同</strong>
+        </div>
+      </div>
+      <p class="cite-why">发送方用纯文本传递脚注。保留方括号和数字后，七个字符全部吻合。</p>
+    </div><div class="cite-case" data-pair="delta-auto" hidden>
+      <div class="cite-flow">
+        <div class="cite-wire"><strong>4 个事件</strong>
+          <ol><li><code>data: {&quot;delta&quot;:&quot;See&quot;}</code></li><li class="cite-focus"><code>data: {&quot;delta&quot;:&quot;[1]&quot;}</code></li><li><code>data: {&quot;delta&quot;:&quot;.&quot;}</code></li><li><code>data: [DONE]</code></li></ol>
+        </div>
+        <div class="cite-text"><strong>还原文字</strong>
+          <code class="cite-answer">See<mark>[1]</mark>.</code>
+          <strong class="cite-state passed">整句相同</strong>
+        </div>
+      </div>
+      <p class="cite-why">字段名明确了要拼接的文字，引用编号也会保留。</p>
+    </div><div class="cite-case" data-pair="delta-plain" hidden>
+      <div class="cite-flow">
+        <div class="cite-wire"><strong>4 个事件</strong>
+          <ol><li><code>data: {&quot;delta&quot;:&quot;See&quot;}</code></li><li class="cite-focus"><code>data: {&quot;delta&quot;:&quot;[1]&quot;}</code></li><li><code>data: {&quot;delta&quot;:&quot;.&quot;}</code></li><li><code>data: [DONE]</code></li></ol>
+        </div>
+        <div class="cite-text"><strong>还原文字</strong>
+          <code class="cite-answer cite-long">{&quot;delta&quot;:&quot;See&quot;}{&quot;delta&quot;:&quot;<mark>[1]</mark>&quot;}{&quot;delta&quot;:&quot;.&quot;}</code>
+          <strong class="cite-state regression">整句不同</strong>
+        </div>
+      </div>
+      <p class="cite-why">整段 JSON 都进了回答。切回自动解析，才能只读取字段里的文字。</p>
+    </div><div class="cite-case" data-pair="omitted-auto" hidden>
+      <div class="cite-flow">
+        <div class="cite-wire"><strong>3 个事件</strong>
+          <ol><li><code>data: See</code></li><li><code>data: .</code></li><li><code>data: [DONE]</code></li></ol>
+        </div>
+        <div class="cite-text"><strong>还原文字</strong>
+          <code class="cite-answer">See.</code>
+          <strong class="cite-state regression">整句不同</strong>
+        </div>
+      </div>
+      <p class="cite-why">See 后面直接就是句号。原始记录里没有脚注。</p>
+    </div><div class="cite-case" data-pair="omitted-plain" hidden>
+      <div class="cite-flow">
+        <div class="cite-wire"><strong>3 个事件</strong>
+          <ol><li><code>data: See</code></li><li><code>data: .</code></li><li><code>data: [DONE]</code></li></ol>
+        </div>
+        <div class="cite-text"><strong>还原文字</strong>
+          <code class="cite-answer">See.</code>
+          <strong class="cite-state regression">整句不同</strong>
+        </div>
+      </div>
+      <p class="cite-why">记录里只有三个事件。发送方漏掉的内容，换一种读取方式也补不回来。</p>
+    </div></div>
+  </section>
+  <p>选「单独发 [1]」，切到「纯文本」。再保持这个选项，把发送方式改成「放进 JSON」。这次方括号还在，字段名也一起出现了。</p>
+  <h2>同样是 See.，原因有两种</h2>
+  <p>第一份记录里，解析器提示跳过了一个数组。拿这段不完整的文字直接评分，会把读取时丢失的内容算到回答者头上。第三份记录从发送时就缺少引用，才有依据判定漏写。</p>
+  <div class="scroll"><table class="cite-matrix">
+    <caption>同一条整句匹配规则下的六种实测结果</caption>
+    <thead><tr><th scope="col">发送方式</th><th scope="col">自动解析</th><th scope="col">纯文本</th></tr></thead>
+    <tbody><tr><th scope="row">单独发 [1]</th><td>核对事件 2</td><td>整句相同</td></tr><tr><th scope="row">放进 JSON</th><td>整句相同</td><td>整句不同</td></tr><tr><th scope="row">没有发 [1]</th><td>整句不同</td><td>整句不同</td></tr></tbody>
+  </table></div>
+  <p>三份 SSE 都是虚构记录。Stream Tape 1.4.0 还原文字。只有收到一段完整回答且没有解析异常时，实验才交给 Prompt Race 1.4.0 和 <code>See[1].</code> 整句比较。这个检查只能确认引用标记写对了，无法判断来源是否可信。</p>
+  <h2>在本机跑一遍</h2>
+  <div class="actions"><a class="open" href="../../../data/missing-citation/missing-citation.zip" download>下载实验包 · 16 KiB <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
+    <a href="../../../data/missing-citation/SHA256SUMS.txt">SHA-256</a><a href="../../../data/missing-citation/outcomes.json">实测记录</a></div>
+  <p>完整解压后，进入 <code>replay.mjs</code> 所在文件夹，用 Node.js 22 或更高版本逐条运行。包里已有两个工具的相关代码和三份记录。后两条命令分别创建一个新文件夹。</p>
+  <figure><figcaption><b>Node.js · 离线运行</b><button hidden data-copy>复制</button></figcaption><pre tabindex="0"><code>node replay.mjs
+node replay.mjs --save citation plain kept
+node replay.mjs --save omitted auto missing</code></pre></figure>
+  <p>打开 <a href="https://technology1521.github.io/prompt-race/?lang=zh">Prompt Race</a>，选择「对比 JSONL」。在同一文件夹里，把 <code>before.jsonl</code> 放入 A，<code>after.jsonl</code> 放入 B，在可选规则里加入 <code>case.json</code>。「kept」通过检查，「missing」显示具体缺失的字符。</p>
+  <a class="related" href="../sse-timing/index.html"><small>Stream Tape</small><span>看懂流式回答的时间间隔</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  <div class="end"><a href="https://github.com/technology1521/stream-tape">Stream Tape <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="https://github.com/technology1521/prompt-race">Prompt Race <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+</article></main>
+<footer><span>© technology1521</span><a href="../../experiments/index.html">动手实测</a><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>

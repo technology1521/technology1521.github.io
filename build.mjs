@@ -14,6 +14,7 @@ import { orders, ordersPage } from './orders.mjs'
 import { drift, driftPage } from './drift.mjs'
 import { ferry, ferryPage } from './ferry.mjs'
 import { checks, checksPage } from './checks.mjs'
+import { citation, citationPage } from './citation.mjs'
 import { challenge, practicePage } from './challenge.mjs'
 const root=dirname(fileURLToPath(import.meta.url))
 const check=process.argv.includes('--check')
@@ -51,7 +52,7 @@ function page(lang, current) {
   const categories={all:t('All tools','全部工具'),visual:t('Creative','创作'),developer:t('Developer','开发'),data:t('Data','数据')}
   const href=home+dir
   const cover=current===challenge?'challenge-'+lang:coverFor(current,lang)
-  const moduleName=new Map([[chunk,'chunk'],[orders,'orders'],[drift,'drift'],[challenge,'challenge'],[ferry,'ferry'],[checks,'checks']]).get(current)
+  const moduleName=new Map([[chunk,'chunk'],[orders,'orders'],[drift,'drift'],[challenge,'challenge'],[ferry,'ferry'],[checks,'checks'],[citation,'citation']]).get(current)
   const allStudies=`<a class="see-studies" href="${index(lang,directory)}">${t('All experiments','全部实测')} ${next}</a>`
   const quiz=`<a class="see-studies" href="${index(lang,challenge)}">${t('Try six puzzles','挑战六道题')} ${next}</a>`
   const image=tool=>`<img width="1000" height="510" alt="" src="${link('art/'+tool.id+'.webp')}">`
@@ -107,7 +108,8 @@ function page(lang, current) {
     const study=studies.find(s=>s.source===tool.name)
     const other=tool.base || labs.find(g=>g.base===tool)
     const linked=other ? `<a class="related" href="${notesLink(other)}"><small>${t('Also in','更多案例')} · ${tool.name}</small><span>${other.title[i]}</span>${next}</a>` : ''
-    return linked+(tool.note==='year-in-git'?yearNote:study && study.article!==calendar?experimentLink(study):'')
+    const bridge=tool.id==='stream-tape' || tool.id==='prompt-race' ? experimentLink(studies.find(s=>s.article===citation)) : ''
+    return linked+(tool.note==='year-in-git'?yearNote:study && study.article!==calendar?experimentLink(study):'')+bridge
   }
   const chapters=tool=>{
     if(!tool.scenes)return ''
@@ -156,6 +158,7 @@ function page(lang, current) {
     }
     if(current===ferry)return ferryPage(articleFor('frame-delta'))
     if(current===checks)return checksPage(articleFor('prompt-race'))
+    if(current===citation)return citationPage(articleFor('stream-tape'))
     if(current===chunk)return chunkPage(articleFor('stream-tape'))
     if(current===orders)return ordersPage(articleFor('rowshift'))
     if(current===drift)return driftPage(articleFor('subtitle-loom'))

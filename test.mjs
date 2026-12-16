@@ -161,6 +161,36 @@ test('the first stroke appears five columns in and both saved PNGs match the aud
     assert(page(prefix+'notes/redact-a-screenshot/index.html').includes('../'+mask.note+'/index.html'))
   }
 })
+test('the same missing footnote calls for review or a regression depending on the original events',()=>{
+  const dir='data/missing-citation/'
+  const results=JSON.parse(page(dir+'outcomes.json'))
+  const byKey=new Map(results.map(r=>[r.source+'-'+r.mode,r]))
+  assert.equal(byKey.size,6)
+  const ambiguous=byKey.get('citation-auto')
+  const absent=byKey.get('omitted-auto')
+  assert.equal(ambiguous.text,absent.text)
+  assert.deepEqual([ambiguous.issue,ambiguous.event,ambiguous.state],['ambiguousArray',2,'review'])
+  assert.equal(absent.state,'regression')
+  assert.equal(byKey.get('omitted-plain').state,'regression')
+  for(const key of ['delta-auto','citation-plain']){
+    const r=byKey.get(key)
+    assert.deepEqual([r.text,r.state],['See[1].','passed'])
+  }
+  assert.equal(byKey.get('delta-plain').state,'regression')
+  const kit=readFileSync(new URL(dir+'missing-citation.zip',import.meta.url))
+  const sha=createHash('sha256').update(kit).digest('hex')
+  assert.equal(page(dir+'SHA256SUMS.txt').trim(),sha+'  missing-citation.zip')
+  for(const prefix of ['','zh/']){
+    const html=page(prefix+'notes/missing-citation/index.html')
+    for(const key of byKey.keys())assert(html.includes('data-pair="'+key+'"'))
+    assert(html.includes('node replay.mjs --save citation plain kept'))
+    assert(html.includes('node replay.mjs --save omitted auto missing'))
+    for(const guide of ['same-score','sse-timing']){
+      assert(page(prefix+'notes/'+guide+'/index.html').includes('../missing-citation/index.html'))
+    }
+  }
+})
+
 test('both rule experiments link to the exact public demo and explain the control group',()=>{
   for(const prefix of ['','zh/']){
     const html=page(prefix+'notes/check-the-checks/index.html')

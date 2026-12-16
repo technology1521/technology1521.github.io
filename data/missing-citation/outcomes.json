@@ -1,0 +1,62 @@
+[
+  {
+    "source": "citation",
+    "mode": "auto",
+    "input": "data: See\n\ndata: [1]\n\ndata: .\n\ndata: [DONE]\n\n",
+    "text": "See.",
+    "events": 4,
+    "issue": "ambiguousArray",
+    "event": 2,
+    "state": "review"
+  },
+  {
+    "source": "citation",
+    "mode": "plain",
+    "input": "data: See\n\ndata: [1]\n\ndata: .\n\ndata: [DONE]\n\n",
+    "text": "See[1].",
+    "events": 4,
+    "issue": null,
+    "event": null,
+    "state": "passed"
+  },
+  {
+    "source": "delta",
+    "mode": "auto",
+    "input": "data: {\"delta\":\"See\"}\n\ndata: {\"delta\":\"[1]\"}\n\ndata: {\"delta\":\".\"}\n\ndata: [DONE]\n\n",
+    "text": "See[1].",
+    "events": 4,
+    "issue": null,
+    "event": null,
+    "state": "passed"
+  },
+  {
+    "source": "delta",
+    "mode": "plain",
+    "input": "data: {\"delta\":\"See\"}\n\ndata: {\"delta\":\"[1]\"}\n\ndata: {\"delta\":\".\"}\n\ndata: [DONE]\n\n",
+    "text": "{\"delta\":\"See\"}{\"delta\":\"[1]\"}{\"delta\":\".\"}",
+    "events": 4,
+    "issue": null,
+    "event": null,
+    "state": "regression"
+  },
+  {
+    "source": "omitted",
+    "mode": "auto",
+    "input": "data: See\n\ndata: .\n\ndata: [DONE]\n\n",
+    "text": "See.",
+    "events": 3,
+    "issue": null,
+    "event": null,
+    "state": "regression"
+  },
+  {
+    "source": "omitted",
+    "mode": "plain",
+    "input": "data: See\n\ndata: .\n\ndata: [DONE]\n\n",
+    "text": "See.",
+    "events": 3,
+    "issue": null,
+    "event": null,
+    "state": "regression"
+  }
+]

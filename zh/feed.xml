@@ -3,11 +3,21 @@
   <id>https://technology1521.github.io/zh/experiments/</id>
   <title>technology1521 · 动手实测</title>
   <subtitle>动手改一个条件，看看结果怎么变。每篇都有样本和复现步骤，下载后就能自己验证。</subtitle>
-  <updated>2026-12-17T04:27:00+08:00</updated>
+  <updated>2026-12-17T04:56:00+08:00</updated>
   <author><name>technology1521</name><uri>https://technology1521.github.io/</uri></author>
   <icon>https://technology1521.github.io/icon.svg</icon>
   <link rel="self" type="application/atom+xml" href="https://technology1521.github.io/zh/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://technology1521.github.io/zh/experiments/"/>
+  <entry>
+    <id>https://technology1521.github.io/zh/notes/missing-citation/</id>
+    <title>消失的 [1]</title>
+    <link rel="alternate" type="text/html" href="https://technology1521.github.io/zh/notes/missing-citation/"/>
+    <published>2026-12-17T04:56:00+08:00</published>
+    <updated>2026-12-17T04:56:00+08:00</updated>
+    <category term="SSE 解析"/>
+    <category term="Stream Tape + Prompt Race"/>
+    <summary>导出回答后，引用编号消失了。用两种方式读三份记录，看看脚注是在哪一步丢的。</summary>
+  </entry>
   <entry>
     <id>https://technology1521.github.io/zh/notes/check-the-checks/</id>
     <title>三条回答全错，怎么都通过了？</title>
