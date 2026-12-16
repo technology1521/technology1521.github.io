@@ -1,0 +1,10 @@
+{
+  "tip": "159884688b50e40542827e93dec2f9c547256e21",
+  "rows": [
+    {"key":"author","y24":"A","y25":"BCDE","n24":1,"n25":4},
+    {"key":"utc","y24":"ABCD","y25":"E","n24":4,"n25":1},
+    {"key":"utcNoMerges","y24":"ABCD","y25":"","n24":4,"n25":0},
+    {"key":"authorNoMerges","y24":"A","y25":"BCD","n24":1,"n25":3},
+    {"key":"committerUtc","y24":"ABD","y25":"CE","n24":3,"n25":2}
+  ]
+}

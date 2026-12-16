@@ -7,6 +7,7 @@ import { labs, guides } from './labs.mjs'
 import { short, stops } from './short.mjs'
 import { report, rows } from './report.mjs'
 import { mask, fieldFilm, ink, full, gap } from './mask.mjs'
+import { calendar, commits, results } from './calendar.mjs'
 import { createHash } from 'node:crypto'
 const page=path=>readFileSync(new URL('./'+path,import.meta.url),'utf8')
 const siteMap=[...page('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
@@ -23,7 +24,7 @@ test('links to a shared moment use a public route and a timestamp within the cli
   }
 })
 test('an English and Chinese page for each guide, the short and the homepages',()=>{
-  assert.equal(urls.size,2*(guides.length+4))
+  assert.equal(urls.size,2*(guides.length+5))
   assert.equal(urls.size,siteMap.length)
   for(const prefix of ['', 'zh/']){
     const index=page(prefix+'index.html')
@@ -34,6 +35,8 @@ test('an English and Chinese page for each guide, the short and the homepages',(
     assert(index.includes('href="notes/'+report.note+'/index.html"'))
     assert(urls.has(home+prefix+'notes/'+mask.note+'/'))
     assert(index.includes('href="notes/'+mask.note+'/index.html"'))
+    assert(urls.has(home+prefix+'notes/'+calendar.note+'/'))
+    assert(index.includes('href="notes/'+calendar.note+'/index.html"'))
     for(const tool of guides){
       assert(urls.has(home+prefix+'notes/'+tool.note+'/'))
       assert(index.includes('href="notes/'+tool.note+'/index.html"'))
@@ -43,6 +46,25 @@ test('an English and Chinese page for each guide, the short and the homepages',(
         assert(detail.replaceAll('&amp;','&').includes(anchor),url)
         if(tools.includes(tool)) assert(index.replaceAll('&amp;','&').includes(anchor),url)
       }
+    }
+  }
+})
+test('the five Git objects and three text inputs produce the years recorded by Git',()=>{
+  const route='data/'+calendar.note+'/'
+  for(const [name,field,merges] of [['author','author',true],['committer','committer',true],['no-merges','author',false]]){
+    const stamps=page(route+name+'.txt').trim().split('\n').map(Date.parse)
+    const wanted=commits.filter(c=>merges||c.parents.length<2).map(c=>Date.parse(c[field]))
+    assert.deepEqual(stamps.sort(),wanted.sort())
+  }
+  for(const row of results.rows){
+    const select=commits.filter(c=>!row.key.endsWith('NoMerges')||c.parents.length<2)
+    for(const year of [2024,2025]){
+      const ids=select.filter(c=>{
+        const date=row.key==='committerUtc'?c.committer:c.author
+        const when=row.key.startsWith('author')?Number(date.slice(0,4)):new Date(date).getUTCFullYear()
+        return when===year
+      }).map(c=>c.id)
+      assert.equal(ids.join(''),row['y'+String(year).slice(-2)])
     }
   }
 })

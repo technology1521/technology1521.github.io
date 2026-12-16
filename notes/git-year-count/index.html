@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Why did four Git commits become one, then zero? · technology1521</title>
+<meta name="description" content="Five fictional commits, one branch tip. Change the time zone and three commits move into December. Exclude the merge and January is empty.">
+<link rel="canonical" href="https://technology1521.github.io/notes/git-year-count/">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/git-year-count/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/git-year-count/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/git-year-count/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Why did four Git commits become one, then zero? · technology1521">
+<meta property="og:description" content="Five fictional commits, one branch tip. Change the time zone and three commits move into December. Exclude the merge and January is empty.">
+<meta property="og:url" content="https://technology1521.github.io/notes/git-year-count/">
+<meta property="og:image" content="https://technology1521.github.io/share/git-year-count-en.png">
+<meta property="og:image:alt" content="Three records show the number of commits in 2025 going from four to one and then zero.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../site.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <a class="brand" href="../../index.html"><img src="../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="Main">
+    <a class="wide" href="../../index.html#guides">Guides</a>
+    <a class="translation" href="../../zh/notes/git-year-count/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><article class="note calendar">
+    <div class="crumb"><a href="../../index.html#experiments">← Experiments</a><span>Commit Vinyl · v1.3.0</span></div>
+    <h1>Why did four Git commits become one, then zero?</h1>
+    <p class="intro">Five fictional commits, one branch tip. Change the time zone and three commits move into December. Exclude the merge and January is empty.</p>
+    <section class="year-deck" aria-label="Count the commits" hidden>
+      <fieldset>
+        <legend>Which time should count?</legend>
+        <div class="year-options">
+          <label><input type="checkbox" id="year-utc">Group by UTC</label>
+          <label><input type="checkbox" id="year-merge">Exclude merges</label>
+          <label><input type="checkbox" id="year-field">Use committer time</label>
+        </div>
+      </fieldset>
+      <div class="year-main">
+        <div class="record-panel">
+          <div class="record"><div><span>2025</span><b class="year-total">4</b></div></div>
+          <output id="year-output" for="year-utc year-merge year-field" aria-live="polite"></output>
+        </div>
+        <div class="year-matrix">
+          <div class="year-caption"><span>Git</span><span id="year-column">Author</span><span>Year</span></div>
+          <div class="year-commit" data-id="A" data-author="2024-12-31T15:59:00+00:00" data-committer="2024-12-31T15:59:30+00:00" data-parents="0">
+      <b>A</b><span>2024-12-31 15:59 UTC</span><strong>2024</strong>
+    </div><div class="year-commit" data-id="B" data-author="2025-01-01T00:01:00+08:00" data-committer="2024-12-31T16:01:30+00:00" data-parents="1">
+      <b>B</b><span>2025-01-01 00:01 +08:00</span><strong>2025</strong>
+    </div><div class="year-commit" data-id="C" data-author="2025-01-01T00:02:00+08:00" data-committer="2025-01-01T00:01:30+00:00" data-parents="1">
+      <b>C</b><span>2025-01-01 00:02 +08:00</span><strong>2025</strong>
+    </div><div class="year-commit" data-id="D" data-author="2025-01-01T00:03:00+08:00" data-committer="2024-12-31T16:03:30+00:00" data-parents="1">
+      <b>D</b><span>2025-01-01 00:03 +08:00</span><strong>2025</strong>
+    </div><div class="year-commit" data-id="E" data-author="2025-01-01T00:04:00+00:00" data-committer="2025-01-01T00:04:30+00:00" data-parents="2">
+      <b>E</b><span>2025-01-01 00:04 UTC</span><strong>2025</strong>
+    </div>
+        </div>
+      </div>
+      <div class="year-footer"><button data-preset="0" type="button">Reset</button>
+        <button data-preset="1" type="button">Try UTC</button>
+        <button data-preset="2" type="button">UTC without merges</button></div>
+      <p class="current-command"><code>git log --format=%aI</code></p>
+    </section>
+    <noscript><img class="year-poster" width="1200" height="630" src="../../share/git-year-count-en.png" alt="Three records show the number of commits in 2025 going from four to one and then zero."></noscript>
+    <h2>Follow commit B across midnight</h2>
+    <p>B was written at 00:01 on January 1, 2025 at +08:00. Subtract eight hours and you get 16:01 on December 31, 2024 UTC. C and D move with it. A was already in December. Only E, the merge of C and D, stays in January.</p>
+    <p>What if you keep UTC but change the field? C was authored at 16:02 UTC on December 31 and committed at 00:01:30 UTC on January 1. Using <code>%cI</code> instead of <code>%aI</code> puts C back into 2025, even with merges excluded.</p>
+    <table class="year-table">
+      <thead><tr><th scope="col">Measured with Git</th><th scope="col">2024</th><th scope="col">2025</th></tr></thead>
+      <tbody><tr><th scope="row">Author date</th><td>1 · A</td><td>4 · B C D E</td></tr><tr><th scope="row">Author · UTC</th><td>4 · A B C D</td><td>1 · E</td></tr><tr><th scope="row">Author · UTC, no merges</th><td>4 · A B C D</td><td>0</td></tr><tr><th scope="row">Author date, no merges</th><td>1 · A</td><td>3 · B C D</td></tr><tr><th scope="row">Committer · UTC</th><td>3 · A B D</td><td>2 · C E</td></tr></tbody>
+    </table>
+    <p>Each letter names one commit. The Git commands choose the timestamps and filter out merges when requested. The display groups those timestamps into years. A line like <code>2025-01-01</code> has lost its time and offset. All four January dates stay in 2025 if you paste dates alone.</p>
+    <h2>Try these five timestamps</h2>
+    <figure><figcaption>Author time · git log --format=%aI<button data-copy hidden>Copy</button></figcaption><pre><code>2025-01-01T00:04:00Z
+2025-01-01T00:03:00+08:00
+2025-01-01T00:02:00+08:00
+2025-01-01T00:01:00+08:00
+2024-12-31T15:59:00Z</code></pre></figure>
+    <p>Paste the five lines into Commit Vinyl, select 2025 and turn on <strong>Group by UTC</strong>. Now try the four lines without the merge. In v1.3.0 a year with zero records disappears from the menu.</p>
+    <div class="actions"><a class="open" href="https://technology1521.github.io/commit-vinyl/#en">Open Commit Vinyl <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../data/git-year-count/author.txt">author.txt</a><a href="../../data/git-year-count/no-merges.txt">no-merges.txt</a><a href="../../data/git-year-count/committer.txt">committer.txt</a></div>
+    <details class="key"><summary>Try the other two inputs</summary>
+      <figure><figcaption>git log --no-merges --format=%aI<button data-copy hidden>Copy</button></figcaption><pre><code>2025-01-01T00:03:00+08:00
+2025-01-01T00:02:00+08:00
+2025-01-01T00:01:00+08:00
+2024-12-31T15:59:00Z</code></pre></figure>
+      <figure><figcaption>git log --format=%cI<button data-copy hidden>Copy</button></figcaption><pre><code>2025-01-01T00:04:30Z
+2024-12-31T16:03:30Z
+2025-01-01T00:01:30Z
+2024-12-31T16:01:30Z
+2024-12-31T15:59:30Z</code></pre></figure>
+    </details>
+    <h2>Rebuild the five commits</h2>
+    <p>Extract the lab and run <code>node replay.cjs</code> with Node.js 22 or newer and Git. The script creates a new bare repository under <code>work/</code> and checks the five rows above. Every run uses the same fictional names, times and empty tree. The tip starts with <code>159884688b</code>.</p>
+    <div class="actions">
+      <a class="open" href="../../data/git-year-count/git-new-year.zip" download>Download lab · 91 KiB <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
+      <a href="../../data/git-year-count/fixture.json">Input data</a><a href="../../data/git-year-count/result.json">Results</a>
+      <a href="https://github.com/technology1521/commit-vinyl/tree/564466c0e8d9e29fefef920a76bde1ea049694d6">Commit Vinyl v1.3.0</a>
+    </div>
+    <a class="related" href="../year-in-git/index.html"><small>Commit Vinyl</small><span>Which year gets the first groove?</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <div class="end"><a class="open" href="https://technology1521.github.io/commit-vinyl/#en">Open Commit Vinyl <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">Browse all tools <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </article></main>
+<footer><span>© technology1521</span><a href="https://github.com/technology1521/technology1521.github.io">Site source <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>

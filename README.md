@@ -4,6 +4,8 @@
 
 Try 12 open-source browser tools with 15 worked examples in English and Chinese. Each guide uses fictional data you can inspect. The catalogue has no external dependencies, analytics or service worker.
 
+[Why did four Git commits become one, then zero?](https://technology1521.github.io/notes/git-year-count/) · [中文实测](https://technology1521.github.io/zh/notes/git-year-count/) · Move five fictional Git records across a New Year boundary. Switch between author and committer time, change the time zone or exclude the merge.
+
 [Watch three examples in 27 seconds](https://technology1521.github.io/watch/) · A missing zero on a clock, an 820 ms pause in an AI response and a three-second podcast chapter. Jump from any scene to the working example.
 
 [Why is the source ZIP 5.4 times the size of the HTML?](https://technology1521.github.io/notes/source-zip-vs-html/) · [中文实测](https://technology1521.github.io/zh/notes/source-zip-vs-html/) · Compare three tagged releases, inspect the 78 files and repeat the ZIP measurement with Python.
@@ -61,7 +63,7 @@ The generator writes both languages, canonical links, alternate links and the si
 
 [27 秒看三个例子](https://technology1521.github.io/zh/watch/)。给时钟补个零，找出 AI 回复里 820 毫秒的停顿，给播客标一章。点片段旁的「看操作结果」就能直接看到这一步的画面。
 
-作品集里有 12 款工具、15 篇中文案例和两篇实测。拖动[截图遮挡框](https://technology1521.github.io/zh/notes/mask-check/)，看第几列开始露出字迹。用 [Repo Loom](https://technology1521.github.io/repo-loom/#zh) 打开源码 ZIP，复核[四张图片占了压缩包的 84.6%](https://technology1521.github.io/zh/notes/source-zip-vs-html/)。
+作品集里有 12 款工具、15 篇中文案例和三篇实测。切换时区，看看[跨年提交](https://technology1521.github.io/zh/notes/git-year-count/)去了哪一年。拖动[截图遮挡框](https://technology1521.github.io/zh/notes/mask-check/)，看第几列开始露出字迹。用 [Repo Loom](https://technology1521.github.io/repo-loom/#zh) 打开源码 ZIP，复核[四张图片占了压缩包的 84.6%](https://technology1521.github.io/zh/notes/source-zip-vs-html/)。
 
 暂停任意演示，点「复制当前时间链接」，就能把这一步发给别人。例如，[在第 8.45 秒查看章节结果](https://technology1521.github.io/zh/notes/podcast-chapters/#t=8.45)。打开链接时画面保持暂停，切换语言也会回到这个位置。
 

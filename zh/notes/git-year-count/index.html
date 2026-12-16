@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Git 年度提交数怎么从 4 变成了 1，又变成了 0？ · technology1521</title>
+<meta name="description" content="用同一组虚构提交，按作者日期算，2025 年有 4 条。换成 UTC，只剩 1 条。再排除合并提交，那一年就空了。">
+<link rel="canonical" href="https://technology1521.github.io/zh/notes/git-year-count/">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/git-year-count/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/git-year-count/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/git-year-count/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Git 年度提交数怎么从 4 变成了 1，又变成了 0？ · technology1521">
+<meta property="og:description" content="用同一组虚构提交，按作者日期算，2025 年有 4 条。换成 UTC，只剩 1 条。再排除合并提交，那一年就空了。">
+<meta property="og:url" content="https://technology1521.github.io/zh/notes/git-year-count/">
+<meta property="og:image" content="https://technology1521.github.io/share/git-year-count-zh.png">
+<meta property="og:image:alt" content="三张唱片对照 2025 年的提交数。按作者日期是 4，换成 UTC 是 1，再排除合并提交是 0。">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../site.css">
+<script src="../../../site.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">跳到正文</a>
+<header>
+  <a class="brand" href="../../index.html"><img src="../../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="主导航">
+    <a class="wide" href="../../index.html#guides">案例</a>
+    <a class="translation" href="../../../notes/git-year-count/index.html" lang="en" hreflang="en">EN</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><article class="note calendar">
+    <div class="crumb"><a href="../../index.html#experiments">← 动手实测</a><span>Commit Vinyl · v1.3.0</span></div>
+    <h1>Git 年度提交数怎么从 4 变成了 1，又变成了 0？</h1>
+    <p class="intro">用同一组虚构提交，按作者日期算，2025 年有 4 条。换成 UTC，只剩 1 条。再排除合并提交，那一年就空了。</p>
+    <section class="year-deck" aria-label="统计提交" hidden>
+      <fieldset>
+        <legend>用哪个时间统计？</legend>
+        <div class="year-options">
+          <label><input type="checkbox" id="year-utc">按 UTC 分组</label>
+          <label><input type="checkbox" id="year-merge">排除合并</label>
+          <label><input type="checkbox" id="year-field">改用提交者时间</label>
+        </div>
+      </fieldset>
+      <div class="year-main">
+        <div class="record-panel">
+          <div class="record"><div><span>2025</span><b class="year-total">4</b></div></div>
+          <output id="year-output" for="year-utc year-merge year-field" aria-live="polite"></output>
+        </div>
+        <div class="year-matrix">
+          <div class="year-caption"><span>Git</span><span id="year-column">作者</span><span>年份</span></div>
+          <div class="year-commit" data-id="A" data-author="2024-12-31T15:59:00+00:00" data-committer="2024-12-31T15:59:30+00:00" data-parents="0">
+      <b>A</b><span>2024-12-31 15:59 UTC</span><strong>2024</strong>
+    </div><div class="year-commit" data-id="B" data-author="2025-01-01T00:01:00+08:00" data-committer="2024-12-31T16:01:30+00:00" data-parents="1">
+      <b>B</b><span>2025-01-01 00:01 +08:00</span><strong>2025</strong>
+    </div><div class="year-commit" data-id="C" data-author="2025-01-01T00:02:00+08:00" data-committer="2025-01-01T00:01:30+00:00" data-parents="1">
+      <b>C</b><span>2025-01-01 00:02 +08:00</span><strong>2025</strong>
+    </div><div class="year-commit" data-id="D" data-author="2025-01-01T00:03:00+08:00" data-committer="2024-12-31T16:03:30+00:00" data-parents="1">
+      <b>D</b><span>2025-01-01 00:03 +08:00</span><strong>2025</strong>
+    </div><div class="year-commit" data-id="E" data-author="2025-01-01T00:04:00+00:00" data-committer="2025-01-01T00:04:30+00:00" data-parents="2">
+      <b>E</b><span>2025-01-01 00:04 UTC</span><strong>2025</strong>
+    </div>
+        </div>
+      </div>
+      <div class="year-footer"><button data-preset="0" type="button">重置</button>
+        <button data-preset="1" type="button">切换 UTC</button>
+        <button data-preset="2" type="button">UTC 并排除合并</button></div>
+      <p class="current-command"><code>git log --format=%aI</code></p>
+    </section>
+    <noscript><img class="year-poster" width="1200" height="630" src="../../../share/git-year-count-zh.png" alt="三张唱片对照 2025 年的提交数。按作者日期是 4，换成 UTC 是 1，再排除合并提交是 0。"></noscript>
+    <h2>跟着 B 跨过零点</h2>
+    <p>B 的作者时间是东八区 2025 年 1 月 1 日 00:01。减去 8 小时，换成 UTC 就是 2024 年 12 月 31 日 16:01。C 和 D 也一起回到了 12 月。A 原本就在 12 月，留在 1 月的只有合并 C、D 的那条记录 E。</p>
+    <p>保留 UTC，再换一个时间字段。C 的作者时间是 12 月 31 日 16:02 UTC，提交者时间却是 1 月 1 日 00:01:30 UTC。把 <code>%aI</code> 换成 <code>%cI</code>，C 又回到了 2025 年，即使排除合并也算一次。</p>
+    <table class="year-table">
+      <thead><tr><th scope="col">Git 实测</th><th scope="col">2024</th><th scope="col">2025</th></tr></thead>
+      <tbody><tr><th scope="row">作者日期</th><td>1 · A</td><td>4 · B C D E</td></tr><tr><th scope="row">作者 · UTC</th><td>4 · A B C D</td><td>1 · E</td></tr><tr><th scope="row">作者 · UTC，排除合并</th><td>4 · A B C D</td><td>0</td></tr><tr><th scope="row">作者日期，排除合并</th><td>1 · A</td><td>3 · B C D</td></tr><tr><th scope="row">提交者 · UTC</th><td>3 · A B D</td><td>2 · C E</td></tr></tbody>
+    </table>
+    <p>每个字母代表一次提交。Git 命令负责选取时间字段和筛掉合并记录，页面再按年份分组。只留下 <code>2025-01-01</code> 这样的日期，时间和时区就丢了。把日期单独贴进去，切到 UTC 后仍有 4 条归在 2025 年。</p>
+    <h2>复制这五行，自己试一次</h2>
+    <figure><figcaption>作者时间 · git log --format=%aI<button data-copy hidden>复制</button></figcaption><pre><code>2025-01-01T00:04:00Z
+2025-01-01T00:03:00+08:00
+2025-01-01T00:02:00+08:00
+2025-01-01T00:01:00+08:00
+2024-12-31T15:59:00Z</code></pre></figure>
+    <p>把五行时间贴进 Commit Vinyl，选 2025，勾选「按 UTC 分组」。接着换成下方排除合并的四行，保留 UTC 选项。v1.3.0 会从菜单中移除没有记录的年份，这时只剩 2024。</p>
+    <div class="actions"><a class="open" href="https://technology1521.github.io/commit-vinyl/#zh">打开 Commit Vinyl <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../../data/git-year-count/author.txt">author.txt</a><a href="../../../data/git-year-count/no-merges.txt">no-merges.txt</a><a href="../../../data/git-year-count/committer.txt">committer.txt</a></div>
+    <details class="key"><summary>换一组输入</summary>
+      <figure><figcaption>git log --no-merges --format=%aI<button data-copy hidden>复制</button></figcaption><pre><code>2025-01-01T00:03:00+08:00
+2025-01-01T00:02:00+08:00
+2025-01-01T00:01:00+08:00
+2024-12-31T15:59:00Z</code></pre></figure>
+      <figure><figcaption>git log --format=%cI<button data-copy hidden>复制</button></figcaption><pre><code>2025-01-01T00:04:30Z
+2024-12-31T16:03:30Z
+2025-01-01T00:01:30Z
+2024-12-31T16:01:30Z
+2024-12-31T15:59:30Z</code></pre></figure>
+    </details>
+    <h2>在本地重建五次提交</h2>
+    <p>解压实验包，在目录里用 Node.js 22 或更新版本和 Git 运行 <code>node replay.cjs</code>。脚本在 <code>work/</code> 下新建独立的裸仓库并核对上表的五行。每次都使用同样的虚构身份、时间和空文件树，最后一条提交的哈希以 <code>159884688b</code> 开头。</p>
+    <div class="actions">
+      <a class="open" href="../../../data/git-year-count/git-new-year.zip" download>下载实验包 · 91 KiB <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
+      <a href="../../../data/git-year-count/fixture.json">原始数据</a><a href="../../../data/git-year-count/result.json">统计结果</a>
+      <a href="https://github.com/technology1521/commit-vinyl/tree/564466c0e8d9e29fefef920a76bde1ea049694d6">Commit Vinyl v1.3.0</a>
+    </div>
+    <a class="related" href="../year-in-git/index.html"><small>Commit Vinyl</small><span>元旦凌晨的提交，刻在哪一年的唱片上？</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <div class="end"><a class="open" href="https://technology1521.github.io/commit-vinyl/#zh">打开 Commit Vinyl <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">浏览全部工具 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </article></main>
+<footer><span>© technology1521</span><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>

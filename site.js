@@ -219,6 +219,51 @@ if(stage){
   card.src=document.getElementById('card-link').href
 }
 
+const yearDeck=document.querySelector('.year-deck')
+if(yearDeck){
+  const utc=document.getElementById('year-utc')
+  const skip=document.getElementById('year-merge')
+  const byCommitter=document.getElementById('year-field')
+  const rows=yearDeck.querySelectorAll('.year-commit')
+  function renderYears(){
+    let total=0,older=0,omitted=0
+    for(const row of rows){
+      const data=row.dataset
+      const ts=byCommitter.checked?data.committer:data.author
+      const iso=utc.checked?new Date(ts).toISOString():ts
+      const shown=iso.slice(0,4)
+      const excluded=skip.checked&&Number(data.parents)>1
+      if(excluded)omitted++
+      else if(shown==='2025')total++
+      else older++
+      const zone=iso.endsWith('Z')||iso.endsWith('+00:00')?'UTC':iso.slice(-6)
+      row.querySelector('span').textContent=iso.slice(5,10)+' '+iso.slice(11,19)+' '+zone
+      row.querySelector('strong').textContent=excluded?(zh?'排除':'Skip'):shown
+      row.dataset.which=excluded?'skip':shown
+    }
+    document.getElementById('year-column').textContent=byCommitter.checked?(zh?'提交者时间':'Committer'):(zh?'作者时间':'Author')
+    yearDeck.querySelector('.year-total').textContent=total
+    yearDeck.dataset.size=total
+    const extra=omitted?(zh?' · 已排除 1 条':' · 1 skipped'):''
+    document.getElementById('year-output').textContent=(zh?'2025 年 '+total+' 条 · 2024 年 '+older+' 条':'2025 · '+total+' / 2024 · '+older)+extra
+    yearDeck.querySelector('code').textContent='git log '+(skip.checked?'--no-merges ':'')+'--format='+(byCommitter.checked?'%cI':'%aI')
+    for(const button of yearDeck.querySelectorAll('[data-preset]')){
+      const n=Number(button.dataset.preset)
+      button.setAttribute('aria-pressed',String(!byCommitter.checked&&utc.checked===(n>0)&&skip.checked===(n===2)))
+    }
+  }
+  yearDeck.addEventListener('change',renderYears)
+  for(const button of yearDeck.querySelectorAll('[data-preset]'))button.addEventListener('click',()=>{
+    const n=Number(button.dataset.preset)
+    byCommitter.checked=false
+    utc.checked=n>0
+    skip.checked=n===2
+    renderYears()
+  })
+  renderYears()
+  yearDeck.hidden=false
+}
+
 const filters=document.querySelector('.filters')
 if (filters) {
   const buttons=[...filters.querySelectorAll('[data-show]')]
