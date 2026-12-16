@@ -1,0 +1,120 @@
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { dirname, join, posix } from 'node:path'
+import { tools, home, profile, demo, source, download } from './catalogue.mjs'
+import { note, escape as e } from './notes.mjs'
+const root=dirname(fileURLToPath(import.meta.url))
+const check=process.argv.includes('--check')
+const pages=[]
+const pathFor=(lang,tool)=>(lang==='zh'?'zh/':'')+(tool?'notes/'+tool.note+'/':'')
+const langs=['en','zh']
+function emit(file, text) {
+  const target=join(root,file)
+  if (check) {
+    if (!existsSync(target)||readFileSync(target,'utf8')!==text) throw Error('Run node build.mjs to refresh '+file)
+  } else {
+    mkdirSync(dirname(target),{recursive:true})
+    writeFileSync(target,text)
+  }
+}
+const arrow='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg>'
+const save='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg>'
+const github='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg>'
+const next='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>'
+const serial=index=>String(index+1).padStart(2,'0')
+
+function page(lang, current) {
+  const zh=lang==='zh'
+  const i=+zh
+  const t=(a,b)=>zh?b:a
+  const dir=pathFor(lang,current)
+  const link=target=>posix.relative(dir||'.',target)||'.'
+  const index=(lng,tool)=>link(pathFor(lng,tool)+'index.html')
+  const title=current?current.title[i]+' · '+current.name:t('Offline tools for local files','离线工具箱')+' · technology1521'
+  const summary=current?current.intro[i]:t('Open-source browser tools for Git art, streaming logs, bilingual subtitles and saved AI responses. Try the examples or download an offline copy.','用 Git 记录制作唱片封面、回放流式日志、校正双语字幕、比较 AI 回复。浏览器里直接试用，下载后也能离线运行。')
+  const alt=t('zh','en')
+  const langName=t('zh-CN','en')
+  const categories={all:t('All tools','全部工具'),visual:t('Creative','创作'),developer:t('Developer','开发')}
+  const href=home+dir
+  const cover=current?current.id:'collection'
+  const image=tool=>`<img width="1000" height="510" alt="" src="${link('art/'+tool.id+'.webp')}">`
+  const notesLink=tool=>index(lang,tool)
+  const open=tool=>`<a class="open" href="${e(demo(tool,lang))}">${t('Open','打开')} ${tool.name} ${arrow}</a>`
+  const actions=tool=>`<a href="${source(tool)}" aria-label="${tool.name} ${t('on GitHub','源码')}">${github} GitHub</a><a href="${download(tool)}" aria-label="${tool.name} ${t('offline HTML','离线 HTML')}">${save} ${t('Offline HTML','离线 HTML')}</a>`
+  const tile=(tool,n)=>`<article class="tool" data-category="${tool.category}" id="${tool.id}">
+    <a href="${e(demo(tool,lang))}" class="poster" aria-label="${t('Open','打开')} ${tool.name}">${image(tool)}<span>${arrow}</span></a>
+    <div class="row label"><span>${tool.medium}</span><span>№ ${serial(n)}</span></div>
+    <h2><a href="${e(demo(tool,lang))}">${tool.name}</a></h2>
+    <p>${tool.description[i]}</p>
+    <div class="actions"><a href="${notesLink(tool)}" aria-label="${tool.name} ${t('guide','案例')}">${t('Guide','看案例')} ${next}</a>${actions(tool)}</div>
+  </article>`
+  const entry=(tool,n)=>`<li><a href="${notesLink(tool)}"><small>${serial(n)} &nbsp; ${tool.name}</small><span>${tool.title[i]}</span>${next}</a></li>`
+  const start=`<section class="headline">
+    <h1>${t('Offline tools','离线工具箱')}<span class="dot">.</span></h1>
+    <p>${t('Try a sample in your browser, or download a single HTML file. Your files stay on your device.','点开就能试用。下载单个 HTML 文件，断网也能用。你选的文件只在本机处理。')}</p>
+  </section>
+  <div id="tools" class="filters" hidden><div role="group" aria-label="${t('Filter tools','筛选工具')}">${Object.entries(categories).map(([id,caption])=>`<button data-show="${id}" aria-pressed="${id==='all'}">${caption}</button>`).join('')}</div><output aria-live="polite"></output></div>
+  <section class="tools" aria-label="${t('Tools','工具')}">${tools.map(tile).join('\n')}</section>
+  <section id="guides" class="guides">
+    <h2>${t('Worked examples','动手复现')}<span class="dot">.</span></h2>
+    <ol>${tools.map(entry).join('\n')}</ol>
+  </section>
+  <aside><small>${t('More projects','更多项目')}</small><a href="${profile}/esp32-first-fault/blob/main/CASE.md">ESP32 First Fault &nbsp; · &nbsp; ${t('Read a Wi-Fi disconnect log','读懂一次 Wi-Fi 断开日志')} ${arrow}</a></aside>`
+  const article=tool=>`<article class="note">
+    <div class="crumb"><a href="${index(lang)}#guides">← ${t('Worked examples','动手复现')}</a><span>${tool.name}</span></div>
+    <h1>${tool.title[i]}</h1>
+    <p class="intro">${tool.intro[i]}</p>
+    <div class="actions">${open(tool)}${actions(tool)}</div>
+    <div class="visual">${image(tool)}</div>
+    ${note(tool,lang)}
+    <div class="end">${open(tool)}<a href="${index(lang)}#tools">${t('Browse all tools','浏览全部工具')} ${next}</a></div>
+  </article>`
+  return `<!doctype html>
+<html lang="${t('en','zh-CN')}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>${e(title)}</title>
+<meta name="description" content="${e(summary)}">
+<link rel="canonical" href="${href}">
+<link rel="alternate" hreflang="en" href="${home+pathFor('en',current)}">
+<link rel="alternate" hreflang="zh-CN" href="${home+pathFor('zh',current)}">
+<link rel="alternate" hreflang="x-default" href="${home+pathFor('en',current)}">
+<meta property="og:type" content="${current?'article':'website'}">
+<meta property="og:locale" content="${t('en_US','zh_CN')}">
+<meta property="og:title" content="${e(title)}">
+<meta property="og:description" content="${e(summary)}">
+<meta property="og:url" content="${href}">
+<meta property="og:image" content="${home}share/${cover}.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${link('icon.svg')}" type="image/svg+xml">
+<link rel="stylesheet" href="${link('site.css')}">
+<script src="${link('site.js')}" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">${t('Skip to content','跳到正文')}</a>
+<header>
+  <a class="brand" href="${index(lang)}"><img src="${link('icon.svg')}" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="${t('Main','主导航')}">
+    <a class="wide" href="${index(lang)}#guides">${t('Guides','案例')}</a>
+    <a class="translation" href="${index(alt,current)}" lang="${langName}" hreflang="${langName}">${t('中文','EN')}</a>
+    <a href="${profile}">GitHub ${arrow}</a>
+  </nav>
+</header>
+<main id="main">${current?article(current):start}</main>
+<footer><span>© technology1521</span><a href="${profile}/technology1521.github.io">${t('Site source','站点源码')} ${arrow}</a></footer>
+</body>
+</html>
+`
+}
+for (const lang of langs) {
+  for (const tool of [null,...tools]) {
+    const path=pathFor(lang,tool)
+    pages.push(home+path)
+    emit(path+'index.html',page(lang,tool))
+  }
+}
+emit('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>\n')
+console.log(check?'Verified':'Built',pages.length,'pages and sitemap')

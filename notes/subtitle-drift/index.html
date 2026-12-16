@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>The first line is in sync. Why is the last one late? · Subtitle Loom</title>
+<meta name="description" content="In The Last Ferry, a fixed offset leaves almost a second of drift. Try two matching lines instead.">
+<link rel="canonical" href="https://technology1521.github.io/notes/subtitle-drift/">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/subtitle-drift/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/subtitle-drift/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/subtitle-drift/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="The first line is in sync. Why is the last one late? · Subtitle Loom">
+<meta property="og:description" content="In The Last Ferry, a fixed offset leaves almost a second of drift. Try two matching lines instead.">
+<meta property="og:url" content="https://technology1521.github.io/notes/subtitle-drift/">
+<meta property="og:image" content="https://technology1521.github.io/share/subtitle-loom.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../site.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <a class="brand" href="../../index.html"><img src="../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="Main">
+    <a class="wide" href="../../index.html#guides">Guides</a>
+    <a class="translation" href="../../zh/notes/subtitle-drift/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><article class="note">
+    <div class="crumb"><a href="../../index.html#guides">← Worked examples</a><span>Subtitle Loom</span></div>
+    <h1>The first line is in sync. Why is the last one late?</h1>
+    <p class="intro">In The Last Ferry, a fixed offset leaves almost a second of drift. Try two matching lines instead.</p>
+    <div class="actions"><a class="open" href="https://technology1521.github.io/subtitle-loom/">Open Subtitle Loom <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/technology1521/subtitle-loom" aria-label="Subtitle Loom on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg> GitHub</a><a href="https://github.com/technology1521/subtitle-loom/releases/latest/download/subtitle-loom.html" aria-label="Subtitle Loom offline HTML"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg> Offline HTML</a></div>
+    <div class="visual"><img width="1000" height="510" alt="" src="../../art/subtitle-loom.webp"></div>
+    <h2>Find the same words twice</h2><p>Open the built-in story and choose <b>Two-point sync</b>. The English track A is the reference. The Chinese track B runs slightly slower. Here are three pairs from the story.</p><div class="scroll"><table><thead><tr><th scope="col">Line</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Delay</th></tr></thead><tbody><tr><th scope="row">Last ferry</th><td>0.600 s</td><td>0.972 s</td><td>372 ms</td></tr><tr><th scope="row">Water</th><td>8.000 s</td><td>8.520 s</td><td>520 ms</td></tr><tr><th scope="row">Our stop</th><td>48.600 s</td><td>49.932 s</td><td>1,332 ms</td></tr></tbody></table></div><h2>Why a single offset falls short</h2><p>Subtract 372 ms from B. The first line lands perfectly. The last one is still 960 ms late. The interval between the anchors is 48 seconds on A and 48.96 on B.</p><figure><figcaption><b>Times in seconds</b><button hidden data-copy>Copy</button></figcaption><pre tabindex="0"><code>rate = (48.600 - 0.600) / (49.932 - 0.972)
+A = 0.600 + (B - 0.972) × rate</code></pre></figure><p>The line at 8.520 seconds now maps to 8.000. Checking an unused line helps catch a bad anchor. A missing scene or an extra title card can also break the linear assumption.</p><h2>The two lines left over</h2><p>Apply the two original anchors with zero extra offset. The unpaired count falls from five to two. A horn is only in A, a laugh only in B. Check each one before deciding whether to add a translation.</p><p>Keeping both sound cues yields 15 entries. Excluding them yields 13. Export a subtitle file for playback, or save the project to keep editing later.</p>
+    <div class="end"><a class="open" href="https://technology1521.github.io/subtitle-loom/">Open Subtitle Loom <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">Browse all tools <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </article></main>
+<footer><span>© technology1521</span><a href="https://github.com/technology1521/technology1521.github.io">Site source <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>
