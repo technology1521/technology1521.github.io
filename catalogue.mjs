@@ -1,6 +1,24 @@
 // All examples use fictional data, either built into the tool or supplied in the guide.
 export const tools = [
   {
+    id:'scroll-splice', name:'Scroll Splice', category:'visual', medium:'SCREENSHOTS → LONG PNG',
+    topics:['screenshots'],
+    coverAlt:['An octopus, sea turtle and humpback whale on three overlapping pages of an ocean guide.','章鱼、海龟和座头鲸出现在三张有重叠的海洋图册截图上。'],
+    description:['Stitch scrolling screenshots into one long PNG. Compare the overlap and keep a single header and footer.','把滚动截图拼成长图。叠图对照接缝，只保留一次顶栏和底栏，导出 PNG。'],
+    title:['Which row disappears when the overlap grows by one pixel?','重叠多算 1 像素，长图少了哪一行？'],
+    intro:['Three screenshots should make a 1648 px page. Change the first overlap from 232 to 233 px. The turtle still looks fine, but the picture is now a row short.','三张截图应该拼成一张高 1648 像素的图。把第一处重叠从 232 调到 233，海龟看起来没变，图却少了一行。'],
+    note:'one-pixel-join',
+    duration:12,
+    scenes:[
+      [0,'The first overlap is 232 px.','第一处重叠 232 像素。'],
+      [2,'At 233 px, one row disappears.','加到 233 像素，少了一行。'],
+      [4,'Back to 232. Height returns to 1648.','调回 232，高度恢复为 1648。'],
+      [6,'The second overlap is 176 px.','第二处重叠 176 像素。'],
+      [8,'Remove the header and footer.','取消保留页首和页尾。'],
+      [10,'The image is now 1536 px tall.','长图现在高 1536 像素。']
+    ]
+  },
+  {
     id:'bead-ledger', name:'Bead Ledger', category:'visual', medium:'PHOTO → FUSE BEADS / A4',
     coverAlt:['A winking tabby made from 610 beads in nine colors on a 29 × 29 board.','一只眨眼橘猫，29 × 29 的拼板上用了 9 种颜色、610 颗拼豆。'],
     description:['Turn a picture into a fuse bead pattern. Check your colors, mark your progress and print a chart for each board.','把照片做成拼豆图纸，按颜色核对库存，标记进度，按拼板打印。'],

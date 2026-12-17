@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Which row disappears when the overlap grows by one pixel? · Scroll Splice</title>
+<meta name="description" content="Three screenshots should make a 1648 px page. Change the first overlap from 232 to 233 px. The turtle still looks fine, but the picture is now a row short.">
+<link rel="canonical" href="https://technology1521.github.io/notes/one-pixel-join/">
+<link rel="alternate" type="application/atom+xml" title="technology1521 · Experiments" href="https://technology1521.github.io/feed.xml">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/one-pixel-join/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/one-pixel-join/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/one-pixel-join/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Which row disappears when the overlap grows by one pixel? · Scroll Splice">
+<meta property="og:description" content="Three screenshots should make a 1648 px page. Change the first overlap from 232 to 233 px. The turtle still looks fine, but the picture is now a row short.">
+<meta property="og:url" content="https://technology1521.github.io/notes/one-pixel-join/">
+<meta property="og:image" content="https://technology1521.github.io/share/scroll-splice.png">
+<meta property="og:image:alt" content="An octopus, sea turtle and humpback whale on three overlapping pages of an ocean guide.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../site.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <a class="brand" href="../../index.html"><img src="../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="Main">
+    <a class="wide" href="../../experiments/index.html">Experiments</a>
+    <a class="wide" href="../../index.html#guides">Guides</a>
+    <a class="translation" href="../../zh/notes/one-pixel-join/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><article class="note">
+    <div class="crumb"><a href="../../index.html#guides">← Worked examples</a><span>Scroll Splice</span></div>
+    <h1>Which row disappears when the overlap grows by one pixel?</h1>
+    <p class="intro">Three screenshots should make a 1648 px page. Change the first overlap from 232 to 233 px. The turtle still looks fine, but the picture is now a row short.</p>
+    <div class="actions"><a class="open" href="https://technology1521.github.io/scroll-splice/?lang=en">Open Scroll Splice <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/technology1521/scroll-splice" aria-label="Scroll Splice on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg> GitHub</a><a href="https://github.com/technology1521/scroll-splice/releases/latest/download/scroll-splice.html" aria-label="Scroll Splice offline HTML"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg> Offline HTML</a></div>
+    <div class="clip">
+      <video width="1920" height="1080" preload="none" controls playsinline muted data-bilingual data-end="12" poster="../../art/scroll-splice.webp" src="../../video/scroll-splice.mp4" aria-label="Scroll Splice demonstration"></video>
+      <div class="row"><span>12 seconds · Sample data · No audio</span>
+        <button type="button" class="copy-time" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M10 6l1.8-1.8a5.65 5.65 0 0 1 8 8L16 16a5.65 5.65 0 0 1-8 0M14 18l-1.8 1.8a5.65 5.65 0 0 1-8-8L8 8a5.65 5.65 0 0 1 8 0"/></svg><span>Copy guide link</span></button>
+        <a href="../../captions/scroll-splice.en.vtt" download>English subtitles <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a><a href="../../video/scroll-splice.mp4" download>Save video <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
+      </div>
+      <div class="link-result" role="status" aria-live="polite" aria-atomic="true"></div>
+      <input class="link-field" type="text" readonly hidden aria-label="Public guide link">
+      <details class="transcript"><summary>Read the steps or jump to a scene</summary><ol><li><span data-at="0">0:00</span> The first overlap is 232 px.</li><li><span data-at="2">0:02</span> At 233 px, one row disappears.</li><li><span data-at="4">0:04</span> Back to 232. Height returns to 1648.</li><li><span data-at="6">0:06</span> The second overlap is 176 px.</li><li><span data-at="8">0:08</span> Remove the header and footer.</li><li><span data-at="10">0:10</span> The image is now 1536 px tall.</li></ol></details></div>
+    <h2>Move the join across the turtle</h2><p>Open Scroll Splice. The ocean sample loads with a dashed line across the turtle. Choose <b>Compare</b>, then click <b>+</b> once. The first overlap grows to <b>233 px</b>. The result shrinks from 560 × 1648 to <b>560 × 1647</b>.</p><p>The editor keeps the first screenshot up to the start of its footer. That gives you <b>760 − 44 = 716</b> rows, counting the header. The next row should come from the second screenshot.</p><div class="scroll"><table><thead><tr><th scope="col">First overlap</th><th scope="col">Skip in image 2</th><th scope="col">First row used</th></tr></thead><tbody><tr><th scope="row">232 px</th><td>68 + 232 = 300</td><td>Row 301</td></tr><tr><th scope="row">233 px</th><td>68 + 233 = 301</td><td>Row 302</td></tr></tbody></table></div><p>Counting from 1, the lost row is <b>row 717</b> of the long image. It corresponds to row 301 of the second input. Press <b>−</b> to restore it. The second join, near the whale, still overlaps by 176 px.</p><h2>Check the height without the bars</h2><p>Each screenshot has a 68 px header and a 44 px footer. Its body is 760 − 68 − 44 = 648 px tall. Uncheck <b>Keep the first header and last footer</b>. The body measures <b>648 × 3 − 232 − 176 = 1536</b> px. Add the outer bars once to get 1648 px.</p><h2>Use the original as a check</h2><p><a href="../../data/scroll-splice/ocean-joins.zip" download="ocean-joins.zip">Download the ocean screenshots · ZIP · 1.2 MiB</a>. Unzip the files, select <b>Open images</b> and load only <code>01.png</code>, <code>02.png</code> and <code>03.png</code>, in order. Check the suggested cuts of 68 and 44. Keep the outer bars, then save the PNG. Compare it with <code>whole.png</code>. In this sample all 922,880 pixels match.</p><p>For your own screenshots, start with a line of text that appears only once. If letters look doubled in Compare, try a different overlap. Blank areas and repeating lists may need a manual choice.</p>
+    <div class="end"><a class="open" href="https://technology1521.github.io/scroll-splice/?lang=en">Open Scroll Splice <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">Browse all tools <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    <p class="feedback">Got a different result? <a href="https://github.com/technology1521/scroll-splice/issues">Report it to Scroll Splice</a>. Include the sample name, steps and what you saw. Use fictional data only.</p>
+  </article></main>
+<footer><span>© technology1521</span><a href="../../experiments/index.html">Experiments</a><a href="../../feed.xml">Subscribe via Atom</a><a href="https://github.com/technology1521/technology1521.github.io">Site source <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>

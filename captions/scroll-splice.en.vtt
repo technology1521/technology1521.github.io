@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.000
+The first overlap is 232 px.
+
+00:00:02.000 --> 00:00:04.000
+At 233 px, one row disappears.
+
+00:00:04.000 --> 00:00:06.000
+Back to 232. Height returns to 1648.
+
+00:00:06.000 --> 00:00:08.000
+The second overlap is 176 px.
+
+00:00:08.000 --> 00:00:10.000
+Remove the header and footer.
+
+00:00:10.000 --> 00:00:12.000
+The image is now 1536 px tall.

@@ -373,6 +373,24 @@ test('token receipts use three pricing models and keep the offline examples reac
     assert(html.includes('captions/token-receipt.'+lang+'.vtt'))
   }
 })
+test('the ocean guide removes the right row and ships the original image set',()=>{
+  const tool=tools.find(t=>t.id==='scroll-splice')
+  const kit='data/scroll-splice/ocean-joins.zip'
+  const raw=readFileSync(new URL('./'+kit,import.meta.url))
+  assert.equal(createHash('sha256').update(raw).digest('hex'),'b08e8faa4dd9e799d5457453fcf05205c52077ffdb61521bd567717b08c7a7d0')
+  const body=760-68-44
+  const complete=3*body-232-176+68+44
+  assert.equal(complete*560,922880)
+  for(const lang of ['en','zh']){
+    const prefix=lang==='zh'?'zh/':''
+    const html=page(prefix+'notes/'+tool.note+'/index.html')
+    for(const value of ['560 × '+complete,'560 × '+(complete-1),String(760-44+1),'68 + 232 = 300','68 + 233 = 301','922,880',kit,'whole.png'])assert(html.includes(value),value)
+    assert(html.includes('download="ocean-joins.zip"'))
+    assert(html.includes('share/scroll-splice'+(lang==='zh'?'-zh':'')+'.png'))
+    const vtt=page('captions/scroll-splice.'+lang+'.vtt')
+    for(const scene of tool.scenes)assert(vtt.includes(scene[lang==='zh'?2:1]))
+  }
+})
 test('the actual cat download has three marked beads and a five-bead shortage in B only',()=>{
   const tool=tools.find(t=>t.id==='bead-ledger')
   const data=JSON.parse(page('data/bead-ledger/five-orange-short.json'))
@@ -421,7 +439,7 @@ test('the five Mondays guide opens the original, wider hours and the proposed me
 })
 test('captions cover each walkthrough continuously in both languages',()=>{
   const ms=s=>s.split(':').reduce((total,n)=>total*60+Number(n),0)
-  for(const lab of [...labs,short,fieldFilm,yearFilm,...tools.filter(t=>['meeting-drift','bead-ledger'].includes(t.id))])for(const lang of ['en','zh']){
+  for(const lab of [...labs,short,fieldFilm,yearFilm,...tools.filter(t=>['meeting-drift','bead-ledger','scroll-splice'].includes(t.id))])for(const lang of ['en','zh']){
     const blocks=page('captions/'+(lab.clip||lab.id)+'.'+lang+'.vtt').trim().split('\n\n')
     assert.equal(blocks.shift(),'WEBVTT')
     let time=0

@@ -47,6 +47,24 @@ export function note(tool, lang) {
   const block=(label,value)=>`<figure><figcaption><b>${label}</b><button hidden data-copy>${t('Copy','复制')}</button></figcaption><pre tabindex="0"><code>${escape(value)}</code></pre></figure>`
   const tryLink=(anchor,label)=>`<a href="${escape(home+tool.id+'/#'+anchor+'&lang='+lang)}">${label} ↗</a>`
   switch (tool.note) {
+    case 'one-pixel-join': {
+      const zip='<a href="'+(zh?'../../../':'../../')+'data/scroll-splice/ocean-joins.zip" download="ocean-joins.zip">'+t('Download the ocean screenshots','下载海洋图册截图')+' · ZIP · 1.2 MiB</a>'
+      return [
+        h(t('Move the join across the turtle','从海龟身上的接缝开始')),
+        p(t('Open Scroll Splice. The ocean sample loads with a dashed line across the turtle. Choose <b>Compare</b>, then click <b>+</b> once. The first overlap grows to <b>233 px</b>. The result shrinks from 560 × 1648 to <b>560 × 1647</b>.','打开 Scroll Splice，示例图上第一条虚线穿过海龟。点「叠图对照」，再按一次加号。第一处重叠变成 <b>233 像素</b>，整张图从 560 × 1648 缩到 <b>560 × 1647</b>。')),
+        p(t('The editor keeps the first screenshot up to the start of its footer. That gives you <b>760 − 44 = 716</b> rows, counting the header. The next row should come from the second screenshot.','拼接时用第一张截图覆盖重叠区。去掉底栏后，第一张连同顶栏共留下 <b>760 − 44 = 716</b> 行。接下来该从第二张的哪一行继续？')),
+        table([t('First overlap','第一处重叠'),t('Skip in image 2','第二张跳过'),t('First row used','接着使用')],[
+          ['232 px','68 + 232 = 300',t('Row 301','第 301 行')],
+          ['233 px','68 + 233 = 301',t('Row 302','第 302 行')]
+        ]),
+        p(t('Counting from 1, the lost row is <b>row 717</b> of the long image. It corresponds to row 301 of the second input. Press <b>−</b> to restore it. The second join, near the whale, still overlaps by 176 px.','从第 1 行开始数，漏掉的是长图的<b>第 717 行</b>，对应第二张截图的第 301 行。按减号把它补回来。点右箭头，座头鲸附近的第二处重叠依然是 176 像素。')),
+        h(t('Check the height without the bars','再算一遍正文高度')),
+        p(t('Each screenshot has a 68 px header and a 44 px footer. Its body is 760 − 68 − 44 = 648 px tall. Uncheck <b>Keep the first header and last footer</b>. The body measures <b>648 × 3 − 232 − 176 = 1536</b> px. Add the outer bars once to get 1648 px.','每张都有 68 像素的顶栏和 44 像素的底栏，正文高度是 760 − 68 − 44 = 648 像素。取消勾选「保留首张顶栏和末张底栏」，正文应为 <b>648 × 3 − 232 − 176 = 1536</b> 像素。把首尾栏各加回一次，就得到 1648 像素。')),
+        h(t('Use the original as a check','用完整原图核对')),
+        p(t(zip+'. Unzip the files, select <b>Open images</b> and load only <code>01.png</code>, <code>02.png</code> and <code>03.png</code>, in order. Check the suggested cuts of 68 and 44. Keep the outer bars, then save the PNG. Compare it with <code>whole.png</code>. In this sample all 922,880 pixels match.',zip+'。解压后点「打开图片」，只按顺序载入 <code>01.png</code>、<code>02.png</code> 和 <code>03.png</code>。核对固定栏的 68 和 44 两个数，保留首尾栏并保存 PNG。用压缩包中的 <code>whole.png</code> 作对照，这个例子的 922,880 个像素全部相同。')),
+        p(t('For your own screenshots, start with a line of text that appears only once. If letters look doubled in Compare, try a different overlap. Blank areas and repeating lists may need a manual choice.','拼自己的截图时，先找一句只出现一次的话。如果叠图时文字出现重影，就调整重叠高度。遇到大段空白或重复列表，请逐一核对接缝。'))
+      ].join('')
+    }
     case 'five-orange-short': {
       const base=home+'bead-ledger/'
       const sample=(id,label)=>`<a href="${base}?lang=${lang}&amp;sample=${id}">${label} ↗</a>`
