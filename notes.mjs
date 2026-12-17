@@ -47,6 +47,29 @@ export function note(tool, lang) {
   const block=(label,value)=>`<figure><figcaption><b>${label}</b><button hidden data-copy>${t('Copy','复制')}</button></figcaption><pre tabindex="0"><code>${escape(value)}</code></pre></figure>`
   const tryLink=(anchor,label)=>`<a href="${escape(home+tool.id+'/#'+anchor+'&lang='+lang)}">${label} ↗</a>`
   switch (tool.note) {
+    case 'overlapping-days': {
+      const root=zh?'../../../':'../../'
+      const preview=root+'share/agent-wrapped'+(zh?'-zh':'')+'.png'
+      const sample='<a href="'+root+'data/agent-wrapped/midnight.jsonl" download="midnight.jsonl">'+t('Download the two fictional prompts','下载两条虚构提问')+' · midnight.jsonl</a>'
+      return [
+        h(t('Count the dates the two agents share','把两边都亮的格子找出来')),
+        p(t('Open Agent Wrapped. In the fictional demo, set the year to <b>2026</b> and the time zone to <b>UTC</b>. Switch from Claude to Codex and then to Both. Look at the active days below the poster.','打开 Agent Wrapped，使用内置的虚构示例，选 <b>2026</b> 年和 <b>UTC</b> 时区。依次选择 Claude、Codex 和全部，观察海报上的活跃天数。')),
+        '<a class="wrapped-calendar" href="'+preview+'"><img src="'+preview+'" alt="'+escape(tool.coverAlt[Number(zh)])+'" width="1200" height="630"></a>',
+        p(t('The orange circles mark 45 days with Claude Code alone. The blue diamonds mark 78 days with Codex alone. The lime squares mark <b>127 shared days</b>. Each appears once in the 172 and again in the 205. Subtract one copy of each shared date to get <b>172 + 205 − 127 = 250</b>.','橙色圆点是只用 Claude Code 的 45 天，蓝色菱形是只用 Codex 的 78 天。黄绿色方块代表<b>两者都用的 127 天</b>。这 127 天在 172 天和 205 天里各出现了一遍。减去多算的那一份，<b>172 ＋ 205 − 127 ＝ 250 天</b>。')),
+        p(t('All the prompts still count. Claude Code received 1,134 and Codex received 1,529, for a total of <b>2,663</b>. Select January 7 in each calendar to check the three, four and seven prompts.','提问次数可以直接相加，1,134 ＋ 1,529 ＝ <b>2,663 次</b>。依次切换编程助手，点选 1 月 7 日，核对当天的 3 次、4 次和 7 次。')),
+        h(t('Move midnight by changing the time zone','换个时区，跨年了吗？')),
+        p(sample+t('. Choose <b>Open session logs</b> and load that file. One prompt draws a lighthouse on a map. Ten minutes later, the other turns the light on. Change the time zone and check the year selector.','。点「导入会话记录」，选择刚下载的文件。第一条提问让 Claude Code 在地图上画座灯塔，10 分钟后第二条让 Codex 点亮灯塔。切换时区，看看年份选项会发生什么变化。')),
+        table([t('Time zone','时区'),t('Local times','当地时间'),t('Active dates','活跃日期')],[
+          ['UTC','23:55 → 00:05','2025-12-31 + 2026-01-01'],
+          ['Asia/Shanghai','07:55 → 08:05','2026-01-01'],
+          ['America/New_York','18:55 → 19:05','2025-12-31']
+        ]),
+        p(t('UTC puts the two prompts in different years. In Shanghai they both land on January 1. In New York they both land on December 31. Pick one time zone before comparing reports.','UTC 下，两次提问分别落在两年。上海和纽约都只亮一格，一个落在元旦，一个落在前一年的最后一天。比较两份年报前，先统一时区。')),
+        h(t('Keep your hours off a public card','分享时隐藏作息')),
+        p(t('Choose <b>Clear data</b> to return to the demo. Check <b>Hide my hourly pattern on PNG and SVG</b>. The spiral changes to a fixed design and all four counts stay the same. Open the image before posting it. The JSON summary still contains exact dates and times of peak activity.','点击「清除数据」回到示例，勾选「在 PNG 和 SVG 海报上隐藏作息规律」。螺旋图案换成固定样式，四个数字保持不变。分享前先打开图片检查。统计 JSON 仍保留活跃日期和高峰时段。')),
+        block(t('Generate a sample SVG with Node.js 20+ and Git','用 Node.js 20+ 和 Git 生成示例海报'),'npx "github:technology1521/agent-wrapped#v1.0.0" --demo --year 2026 --lang '+lang+' --svg demo-'+lang+'.svg --hide-hours')
+      ].join('')
+    }
     case 'three-of-eight': {
       const file='save-'+lang+'.json'
       const sample='<a href="'+(zh?'../../../':'../../')+'data/turn-folio/'+file+'" download="'+file+'">'+t('Download the fictional chat','下载虚构对话')+' · '+file+'</a>'

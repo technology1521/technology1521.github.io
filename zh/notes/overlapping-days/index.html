@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>172 天加上 205 天，怎么只有 250 天？ · Agent Wrapped</title>
+<meta name="description" content="1 月 7 日，开发者向 Claude Code 提问 3 次，又向 Codex 提问 4 次。7 次提问在日历上只亮了一格。用一份虚构的编程年报，算算两款助手有多少天同时在用。">
+<link rel="canonical" href="https://technology1521.github.io/zh/notes/overlapping-days/">
+<link rel="alternate" type="application/atom+xml" title="technology1521 · 动手实测" href="https://technology1521.github.io/zh/feed.xml">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/overlapping-days/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/overlapping-days/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/overlapping-days/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="172 天加上 205 天，怎么只有 250 天？ · Agent Wrapped">
+<meta property="og:description" content="1 月 7 日，开发者向 Claude Code 提问 3 次，又向 Codex 提问 4 次。7 次提问在日历上只亮了一格。用一份虚构的编程年报，算算两款助手有多少天同时在用。">
+<meta property="og:url" content="https://technology1521.github.io/zh/notes/overlapping-days/">
+<meta property="og:image" content="https://technology1521.github.io/share/agent-wrapped-zh.png">
+<meta property="og:image:alt" content="全年日历上，45 天只用 Claude Code，78 天只用 Codex，127 天两者都用。">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../site.css">
+<script src="../../../site.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">跳到正文</a>
+<header>
+  <a class="brand" href="../../index.html"><img src="../../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="主导航">
+    <a class="wide" href="../../experiments/index.html">实测</a>
+    <a class="wide" href="../../index.html#guides">案例</a>
+    <a class="translation" href="../../../notes/overlapping-days/index.html" lang="en" hreflang="en">EN</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><article class="note">
+    <div class="crumb"><a href="../../index.html#guides">← 动手复现</a><span>Agent Wrapped</span></div>
+    <h1>172 天加上 205 天，怎么只有 250 天？</h1>
+    <p class="intro">1 月 7 日，开发者向 Claude Code 提问 3 次，又向 Codex 提问 4 次。7 次提问在日历上只亮了一格。用一份虚构的编程年报，算算两款助手有多少天同时在用。</p>
+    <div class="actions"><a class="open" href="https://technology1521.github.io/agent-wrapped/?lang=zh">打开 Agent Wrapped <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/technology1521/agent-wrapped" aria-label="Agent Wrapped 源码"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg> GitHub</a><a href="https://github.com/technology1521/agent-wrapped/releases/latest/download/agent-wrapped.html" aria-label="Agent Wrapped 离线 HTML"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg> 离线 HTML</a></div>
+    <div class="clip">
+      <video width="1920" height="1080" preload="none" controls playsinline muted data-bilingual data-end="12" poster="../../../art/agent-wrapped.webp" src="../../../video/agent-wrapped.mp4" aria-label="Agent Wrapped 操作演示"></video>
+      <div class="row"><span>12 秒 · 示例数据 · 静音</span>
+        <button type="button" class="copy-time" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M10 6l1.8-1.8a5.65 5.65 0 0 1 8 8L16 16a5.65 5.65 0 0 1-8 0M14 18l-1.8 1.8a5.65 5.65 0 0 1-8-8L8 8a5.65 5.65 0 0 1 8 0"/></svg><span>复制案例链接</span></button>
+        <a href="../../../captions/agent-wrapped.zh.vtt" download>中文字幕 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a><a href="../../../video/agent-wrapped.mp4" download>下载视频 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
+      </div>
+      <div class="link-result" role="status" aria-live="polite" aria-atomic="true"></div>
+      <input class="link-field" type="text" readonly hidden aria-label="公开案例链接">
+      <details class="transcript"><summary>逐步说明与分段跳转</summary><ol><li><span data-at="0">0:00</span> 选 Claude，查看 1,134 条提示。</li><li><span data-at="2">0:02</span> 切到 Codex，共 1,529 条。</li><li><span data-at="4">0:04</span> 选 Both，两者合计 2,663 条。</li><li><span data-at="6">0:06</span> 选择蓝紫色配色。</li><li><span data-at="8">0:08</span> 点击保存 PNG 海报。</li><li><span data-at="10">0:10</span> 分享前请核对导出的图片。</li></ol></details></div>
+    <h2>把两边都亮的格子找出来</h2><p>打开 Agent Wrapped，使用内置的虚构示例，选 <b>2026</b> 年和 <b>UTC</b> 时区。依次选择 Claude、Codex 和全部，观察海报上的活跃天数。</p><a class="wrapped-calendar" href="../../../share/agent-wrapped-zh.png"><img src="../../../share/agent-wrapped-zh.png" alt="全年日历上，45 天只用 Claude Code，78 天只用 Codex，127 天两者都用。" width="1200" height="630"></a><p>橙色圆点是只用 Claude Code 的 45 天，蓝色菱形是只用 Codex 的 78 天。黄绿色方块代表<b>两者都用的 127 天</b>。这 127 天在 172 天和 205 天里各出现了一遍。减去多算的那一份，<b>172 ＋ 205 − 127 ＝ 250 天</b>。</p><p>提问次数可以直接相加，1,134 ＋ 1,529 ＝ <b>2,663 次</b>。依次切换编程助手，点选 1 月 7 日，核对当天的 3 次、4 次和 7 次。</p><h2>换个时区，跨年了吗？</h2><p><a href="../../../data/agent-wrapped/midnight.jsonl" download="midnight.jsonl">下载两条虚构提问 · midnight.jsonl</a>。点「导入会话记录」，选择刚下载的文件。第一条提问让 Claude Code 在地图上画座灯塔，10 分钟后第二条让 Codex 点亮灯塔。切换时区，看看年份选项会发生什么变化。</p><div class="scroll"><table><thead><tr><th scope="col">时区</th><th scope="col">当地时间</th><th scope="col">活跃日期</th></tr></thead><tbody><tr><th scope="row">UTC</th><td>23:55 → 00:05</td><td>2025-12-31 + 2026-01-01</td></tr><tr><th scope="row">Asia/Shanghai</th><td>07:55 → 08:05</td><td>2026-01-01</td></tr><tr><th scope="row">America/New_York</th><td>18:55 → 19:05</td><td>2025-12-31</td></tr></tbody></table></div><p>UTC 下，两次提问分别落在两年。上海和纽约都只亮一格，一个落在元旦，一个落在前一年的最后一天。比较两份年报前，先统一时区。</p><h2>分享时隐藏作息</h2><p>点击「清除数据」回到示例，勾选「在 PNG 和 SVG 海报上隐藏作息规律」。螺旋图案换成固定样式，四个数字保持不变。分享前先打开图片检查。统计 JSON 仍保留活跃日期和高峰时段。</p><figure><figcaption><b>用 Node.js 20+ 和 Git 生成示例海报</b><button hidden data-copy>复制</button></figcaption><pre tabindex="0"><code>npx &quot;github:technology1521/agent-wrapped#v1.0.0&quot; --demo --year 2026 --lang zh --svg demo-zh.svg --hide-hours</code></pre></figure>
+    <div class="end"><a class="open" href="https://technology1521.github.io/agent-wrapped/?lang=zh">打开 Agent Wrapped <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">浏览全部工具 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    <p class="feedback">结果和示例不同？ <a href="https://github.com/technology1521/agent-wrapped/issues">反馈给 Agent Wrapped</a>。请写明示例名、操作步骤、预期和实际结果，只附虚构数据。</p>
+  </article></main>
+<footer><span>© technology1521</span><a href="../../experiments/index.html">动手实测</a><a href="../../feed.xml">订阅实测 · Atom</a><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>

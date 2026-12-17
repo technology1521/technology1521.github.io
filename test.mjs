@@ -15,6 +15,29 @@ import { quizItems } from './ai-quiz.mjs'
 const page=path=>readFileSync(new URL('./'+path,import.meta.url),'utf8')
 const siteMap=[...page('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 const urls=new Set(siteMap)
+test('the two-agent year counts shared dates once and the two-line sample crosses midnight in UTC',()=>{
+  const tool=tools.find(t=>t.id==='agent-wrapped')
+  assert.equal(tool.note,'overlapping-days')
+  const prompts=page('data/agent-wrapped/midnight.jsonl').trim().split(/\r?\n/).map(line=>JSON.parse(line))
+  assert.deepEqual(prompts.map(p=>p.type),['user','event_msg'])
+  assert.equal(prompts[1].payload.type,'user_message')
+  const dates=prompts.map(p=>new Date(p.timestamp))
+  assert.equal(dates[1]-dates[0],600000)
+  for(const [timeZone, expected] of [['UTC',['2025-12-31','2026-01-01']],['Asia/Shanghai',['2026-01-01']],['America/New_York',['2025-12-31']]]){
+    const fmt=new Intl.DateTimeFormat('sv-SE',{year:'numeric',month:'2-digit',day:'2-digit',timeZone})
+    assert.deepEqual([...new Set(dates.map(date=>fmt.format(date)))],expected)
+  }
+  for(const lang of ['en','zh']){
+    const zh=lang==='zh', dir=zh?'zh/':''
+    const slug=dir+'notes/'+tool.note+'/'
+    const guide=page(slug+'index.html')
+    assert(urls.has(home+slug))
+    assert(page(dir+'index.html').includes('href="'+demo(tool,lang)+'"'))
+    for(const term of ['1,134','1,529','2,663','172','205','127','250','--hide-hours','23:55','08:05','19:05','data/agent-wrapped/midnight.jsonl" download="midnight.jsonl"','captions/agent-wrapped.'+lang+'.vtt','share/agent-wrapped'+(zh?'-zh':'')+'.png'])assert(guide.includes(term),term)
+    assert.equal(172+205-127,250)
+    assert.equal(1134+1529,2663)
+  }
+})
 test('check all three AI answers against the bilingual samples and preserve offline playback',()=>{
   for(const lang of ['en','zh']){
     const prefix=lang==='zh'?'zh/':''
@@ -469,7 +492,7 @@ test('the five Mondays guide opens the original, wider hours and the proposed me
 })
 test('captions cover each walkthrough continuously in both languages',()=>{
   const ms=s=>s.split(':').reduce((total,n)=>total*60+Number(n),0)
-  for(const lab of [...labs,short,fieldFilm,yearFilm,...tools.filter(t=>['meeting-drift','bead-ledger','scroll-splice','turn-folio'].includes(t.id))])for(const lang of ['en','zh']){
+  for(const lab of [...labs,short,fieldFilm,yearFilm,...tools.filter(t=>['meeting-drift','bead-ledger','scroll-splice','turn-folio','agent-wrapped'].includes(t.id))])for(const lang of ['en','zh']){
     const blocks=page('captions/'+(lab.clip||lab.id)+'.'+lang+'.vtt').trim().split('\n\n')
     assert.equal(blocks.shift(),'WEBVTT')
     let time=0

@@ -1,0 +1,2 @@
+{"timestamp":"2025-12-31T23:55:00.000Z","type":"user","sessionId":"fictional-lighthouse","uuid":"fictional-first","message":{"role":"user","content":"Draw a lighthouse on the map."}}
+{"timestamp":"2026-01-01T00:05:00.000Z","type":"event_msg","payload":{"type":"user_message","message":"Light the beacon."}}

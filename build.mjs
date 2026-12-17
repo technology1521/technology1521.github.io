@@ -49,8 +49,8 @@ function page(lang, current) {
   const index=(lng,tool)=>link(pathFor(lng,tool)+'index.html')
   const title=current?current.title[i]+' · '+current.name:t('Offline tools for local files','离线工具箱')+' · technology1521'
   const summary=current?current.intro[i]:t(
-    tools.length+' offline tools for AI chat handoffs, screenshot stitching, fuse bead patterns, meeting times, redaction and comparison, folder sizes, Git diff images, podcast chapters, CSV, token usage, AI evaluation, JSON types, SSE logs, Git art, palettes and subtitles.',
-    tools.length+' 款开源离线工具。从 AI 对话里整理交接稿、拼接长图、制作拼豆图纸、安排跨时区周会、遮挡截图隐私、查找大文件夹、用 Git 改动做配图、标记播客章节、对比 CSV 和截图、核对 token 用量、盲评 AI 回复、从 JSON 推导类型、回放流式日志、制作 Git 唱片封面、从照片取色和校正字幕。')
+    tools.length+' offline tools for Claude Code and Codex year cards, AI chat handoffs, screenshot stitching, fuse bead patterns, meeting times, redaction and comparison, folder sizes, Git diff images, podcast chapters, CSV, token usage, AI evaluation, JSON types, SSE logs, Git art, palettes and subtitles.',
+    tools.length+' 款开源离线工具。做 Claude Code 和 Codex 编程年报、从 AI 对话里整理交接稿、拼接长图、制作拼豆图纸、安排跨时区周会、遮挡截图隐私、查找大文件夹、用 Git 改动做配图、标记播客章节、对比 CSV 和截图、核对 token 用量、盲评 AI 回复、从 JSON 推导类型、回放流式日志、制作 Git 唱片封面、从照片取色和校正字幕。')
   const alt=t('zh','en')
   const langName=t('zh-CN','en')
   const categories={all:t('All tools','全部工具'),ai:'AI',time:t('Time','时间'),screenshots:t('Screenshots','截图'),data:t('Data','数据'),visual:t('Creative','创作'),developer:t('Developer','开发')}
@@ -84,6 +84,7 @@ function page(lang, current) {
   const start=`<section class="headline">
     <div><h1>${t('Offline tools','离线工具箱')}<span class="dot">.</span></h1>
       <a class="watch" href="${index(lang,short)}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M10 7v10l7-5Z" fill="white"/></svg>${t('Watch three examples in 27 seconds','27 秒看三个例子')}</a>
+      <a class="see-studies" href="${e(demo(tools.find(t=>t.id==='agent-wrapped'),lang))}">${t('Make your AI year card','生成 AI 编程年报')} ${arrow}</a>
       ${allStudies}
       ${quiz}
       ${three}
@@ -131,7 +132,7 @@ function page(lang, current) {
     const poster=link(tool.clip?'share/'+coverFor(tool,lang)+'.png':'art/'+tool.id+'.webp')
     const portrait=tool===short||tool.portrait
     const track=portrait?tool.id:tool.clip
-    const captionFile=['token-receipt','meeting-drift','bead-ledger','scroll-splice','turn-folio'].includes(tool.id)?tool.id:track
+    const captionFile=['token-receipt','meeting-drift','bead-ledger','scroll-splice','turn-folio','agent-wrapped'].includes(tool.id)?tool.id:track
     const caption=captionFile?`<a href="${link('captions/'+captionFile+'.'+lang+'.vtt')}" download>${t('English subtitles','中文字幕')} ${save}</a>`:''
     const size=portrait?'width="1080" height="1920"':'width="1920" height="1080"'
     const name=tool===short?short.title[i]:tool.name+' '+t('demonstration','操作演示')
@@ -237,7 +238,7 @@ for (const lang of langs) {
   emit('captions/'+short.id+'.'+lang+'.vtt',filmTrack(lang))
   emit('captions/'+fieldFilm.id+'.'+lang+'.vtt',subtitles(fieldFilm,lang))
   emit('captions/'+yearFilm.id+'.'+lang+'.vtt',subtitles(yearFilm,lang))
-  for (const tool of tools.filter(t=>['meeting-drift','bead-ledger','scroll-splice','turn-folio'].includes(t.id))) {
+  for (const tool of tools.filter(t=>['meeting-drift','bead-ledger','scroll-splice','turn-folio','agent-wrapped'].includes(t.id))) {
     emit('captions/'+tool.id+'.'+lang+'.vtt',subtitles(tool,lang))
   }
   emit('data/ai-quiz/three-numbers-'+lang+'.html',standalone(lang))

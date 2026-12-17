@@ -1,6 +1,24 @@
 // All examples use fictional data, either built into the tool or supplied in the guide.
 export const tools = [
   {
+    id:'agent-wrapped', name:'Agent Wrapped', category:'developer', medium:'CLAUDE CODE + CODEX → PNG / SVG',
+    topics:['ai'],
+    coverAlt:['A year of prompts with 45 days in Claude Code alone, 78 in Codex alone and 127 in both.','全年日历上，45 天只用 Claude Code，78 天只用 Codex，127 天两者都用。'],
+    description:['Turn your Claude Code and Codex logs into a year card and heatmap. Keep your hours off the image if you like.','用 Claude Code 和 Codex 本地记录做 AI 编程年报和热力图，分享海报时可以隐藏作息。'],
+    title:['Why do 172 days plus 205 days make 250?','172 天加上 205 天，怎么只有 250 天？'],
+    intro:['On January 7, a developer sent three prompts to Claude Code and four to Codex. That makes seven prompts, but only one square on the calendar. Try it with a fictional year.','1 月 7 日，开发者向 Claude Code 提问 3 次，又向 Codex 提问 4 次。7 次提问在日历上只亮了一格。用一份虚构的编程年报，算算两款助手有多少天同时在用。'],
+    note:'overlapping-days',
+    duration:12,
+    scenes:[
+      [0,'Choose Claude for 1,134 prompts.','选 Claude，查看 1,134 条提示。'],
+      [2,'Switch to Codex for 1,529.','切到 Codex，共 1,529 条。'],
+      [4,'Both agents total 2,663 prompts.','选 Both，两者合计 2,663 条。'],
+      [6,'Pick the Periwinkle palette.','选择蓝紫色配色。'],
+      [8,'Save the card as a PNG.','点击保存 PNG 海报。'],
+      [10,'Review the image before sharing.','分享前请核对导出的图片。']
+    ]
+  },
+  {
     id:'turn-folio', name:'Turn Folio', category:'developer', medium:'AI CHAT → HTML / MD / TXT',
     topics:['ai'],
     coverAlt:['Messages #3, #4 and #8 from an eight-message chat show the save rule, the code and the result of two rapid clicks.','八条对话中勾选了 #3、#4 和 #8，交接稿依次列出保存规则、代码和连点测试结果。'],

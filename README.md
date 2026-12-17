@@ -2,7 +2,9 @@
 
 [English](https://technology1521.github.io/) · [简体中文](https://technology1521.github.io/zh/) · [MIT license](LICENSE)
 
-Try 17 open-source browser tools, 20 worked examples and eleven experiments in English and Chinese. All run in your browser. The catalogue has no external dependencies, analytics or service worker.
+Try 18 open-source browser tools, 21 worked examples and eleven experiments in English and Chinese. All run in your browser. The catalogue has no external dependencies, analytics or service worker.
+
+**[Make your Claude Code and Codex year card](https://technology1521.github.io/agent-wrapped/?lang=en) · [生成 AI 编程年报](https://technology1521.github.io/agent-wrapped/?lang=zh)**. Explore a fictional year first. You can hide your hourly activity when you share the card.
 
 **[Three AI numbers](https://technology1521.github.io/ai-quiz/) · [三个 AI 数字](https://technology1521.github.io/zh/ai-quiz/)** — Pick a rule, time two text updates and read a usage receipt. Open the original examples to check each answer. The quiz also works as a single HTML file. [English](https://technology1521.github.io/data/ai-quiz/three-numbers-en.html) · [中文](https://technology1521.github.io/data/ai-quiz/three-numbers-zh.html)
 
@@ -40,6 +42,7 @@ Extract `offline-tools.zip` and open `index.html`. Each tool also runs as a stan
 
 | Try a tool | Work through an example |
 | --- | --- |
+| [Agent Wrapped](https://technology1521.github.io/agent-wrapped/?lang=en) | [Why do 172 days plus 205 days make 250?](https://technology1521.github.io/notes/overlapping-days/) |
 | [Turn Folio](https://technology1521.github.io/turn-folio/?lang=en) | [Hand off three messages from an eight-message chat](https://technology1521.github.io/notes/three-of-eight/) |
 | [Scroll Splice](https://technology1521.github.io/scroll-splice/) | [Find the missing row in three screenshots](https://technology1521.github.io/notes/one-pixel-join/) |
 | [Bead Ledger](https://technology1521.github.io/bead-ledger/) | [625 beads for a 610-bead cat. Which color runs out?](https://technology1521.github.io/notes/five-orange-short/) |
@@ -88,7 +91,7 @@ The generator writes both languages, canonical links, alternate links and the si
 
 [27 秒看三个例子](https://technology1521.github.io/zh/watch/)。给时钟补个零，找出 AI 回复里 820 毫秒的停顿，给播客标一章。点片段旁的「看操作结果」就能直接看到这一步的画面。
 
-作品集里有 17 款工具、20 篇中文案例和十一篇实测。用 [Turn Folio](https://technology1521.github.io/turn-folio/?lang=zh) 从八条对话里[选出三条交接给同事](https://technology1521.github.io/zh/notes/three-of-eight/)，保留原编号，省去排练室的名字。
+作品集里有 18 款工具、21 篇中文案例和十一篇实测。用 [Agent Wrapped](https://technology1521.github.io/agent-wrapped/?lang=zh) 看看[两份编程年报有多少天重合](https://technology1521.github.io/zh/notes/overlapping-days/)。用 [Turn Folio](https://technology1521.github.io/turn-folio/?lang=zh) 从八条对话里[选出三条交接给同事](https://technology1521.github.io/zh/notes/three-of-eight/)，保留原编号，省去排练室的名字。
 
 把三张截图拼成长图，找出[消失的那一行](https://technology1521.github.io/zh/notes/one-pixel-join/)。手里有 625 颗豆子，为什么还拼不完[这只 610 颗的橘猫](https://technology1521.github.io/zh/notes/five-orange-short/)？试着为[纽约、伦敦和上海](https://technology1521.github.io/zh/notes/five-mondays/)排一场周会。用[用量小票](https://technology1521.github.io/zh/notes/count-tokens-once/)找出重复累加的 8,400 个 token。切换时区，看看[跨年提交](https://technology1521.github.io/zh/notes/git-year-count/)去了哪一年。拖动[截图遮挡框](https://technology1521.github.io/zh/notes/mask-check/)，看第几列开始露出字迹。用 [Repo Loom](https://technology1521.github.io/repo-loom/#zh) 打开源码 ZIP，复核[四张图片占了压缩包的 84.6%](https://technology1521.github.io/zh/notes/source-zip-vs-html/)。
 
