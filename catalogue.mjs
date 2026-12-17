@@ -1,6 +1,24 @@
 // All examples use fictional data, either built into the tool or supplied in the guide.
 export const tools = [
   {
+    id:'turn-folio', name:'Turn Folio', category:'developer', medium:'AI CHAT → HTML / MD / TXT',
+    topics:['ai'],
+    coverAlt:['Messages #3, #4 and #8 from an eight-message chat show the save rule, the code and the result of two rapid clicks.','八条对话中勾选了 #3、#4 和 #8，交接稿依次列出保存规则、代码和连点测试结果。'],
+    description:['Pick messages from an AI chat and keep their original numbers. Save a handoff as HTML, Markdown or plain text.','从 AI 对话里挑出关键消息，保留原编号，导出 HTML、Markdown 或纯文本交接稿。'],
+    title:['Which three messages would you hand off?','八条对话，交接时该留哪三条？'],
+    intro:['Two clicks on Save created two drafts. Give a teammate the rule, the fix and the test result. Can you keep the original message numbers and leave out the rehearsal room name?','连点两次保存，生成了两份草稿。接手的同事需要知道保存规则、修复代码和测试结果。怎样保留原消息编号，又不带上排练室的名字？'],
+    note:'three-of-eight',
+    duration:12,
+    scenes:[
+      [0,'Start with 3 of 8 messages.','8 条消息，已选 3 条。'],
+      [2,'Check #5 to include the room name.','勾选第 5 条，加入房间名。'],
+      [4,'Uncheck #5 to leave it out.','取消勾选，去掉房间名。'],
+      [6,'Choose Markdown.','选择 Markdown 格式。'],
+      [8,'Preview the file.','预览导出文件。'],
+      [10,'Review #8 and download.','核对第 8 条，下载文件。']
+    ]
+  },
+  {
     id:'scroll-splice', name:'Scroll Splice', category:'visual', medium:'SCREENSHOTS → LONG PNG',
     topics:['screenshots'],
     coverAlt:['An octopus, sea turtle and humpback whale on three overlapping pages of an ocean guide.','章鱼、海龟和座头鲸出现在三张有重叠的海洋图册截图上。'],

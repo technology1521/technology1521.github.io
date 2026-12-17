@@ -373,6 +373,36 @@ test('token receipts use three pricing models and keep the offline examples reac
     assert(html.includes('captions/token-receipt.'+lang+'.vtt'))
   }
 })
+test('the handoff keeps the original three message numbers and omits the room in both examples',()=>{
+  const tool=tools.find(t=>t.id==='turn-folio')
+  assert.equal(tool.note,'three-of-eight')
+  assert.equal(tool.category,'developer')
+  assert(tool.topics.includes('ai'))
+  for(const lang of ['en','zh']){
+    const zh=lang==='zh'
+    const file='save-'+lang+'.json'
+    const room=zh?'杜松':'Juniper'
+    const {messages}=JSON.parse(page('data/turn-folio/'+file))
+    assert.equal(messages.length,8)
+    const rows=messages.map(({content},i)=>[i+1,content])
+    assert.deepEqual(rows.filter(([,s])=>s.includes(room)).map(([n])=>n),[5])
+    assert.deepEqual(rows.filter(([,s])=>s.includes('```')).map(([n])=>n),[4])
+    const html=page((zh?'zh/':'')+'notes/'+tool.note+'/index.html')
+    const ids=Array.from(html.matchAll(/<th scope="row">#(\d+)<\/th>/g),m=>Number(m[1]))
+    assert.deepEqual(ids,[3,4,8])
+    const selected=ids.map(id=>messages[id-1].content)
+    assert(!selected.join('\n').includes(room))
+    assert(selected[0].includes(zh?'同一时间':'one save at a time'))
+    assert(selected[1].includes('finally'))
+    assert(selected[2].includes(zh?'80 毫秒':'80 ms'))
+    assert(selected[2].includes(zh?'再点一次':'next click'))
+    assert(html.includes('data/turn-folio/'+file+'" download="'+file+'"'))
+    assert(html.includes('share/turn-folio'+(zh?'-zh':'')+'.png'))
+    for(const text of [room,'#5','3-4, 8',zh?'按编号添加':'Add by number',zh?'预览文件':'Preview file','captions/turn-folio.'+lang+'.vtt'])assert(html.includes(text),text)
+    const vtt=page('captions/turn-folio.'+lang+'.vtt')
+    for(const scene of tool.scenes)assert(vtt.includes(scene[zh?2:1]))
+  }
+})
 test('the ocean guide removes the right row and ships the original image set',()=>{
   const tool=tools.find(t=>t.id==='scroll-splice')
   const kit='data/scroll-splice/ocean-joins.zip'
@@ -439,7 +469,7 @@ test('the five Mondays guide opens the original, wider hours and the proposed me
 })
 test('captions cover each walkthrough continuously in both languages',()=>{
   const ms=s=>s.split(':').reduce((total,n)=>total*60+Number(n),0)
-  for(const lab of [...labs,short,fieldFilm,yearFilm,...tools.filter(t=>['meeting-drift','bead-ledger','scroll-splice'].includes(t.id))])for(const lang of ['en','zh']){
+  for(const lab of [...labs,short,fieldFilm,yearFilm,...tools.filter(t=>['meeting-drift','bead-ledger','scroll-splice','turn-folio'].includes(t.id))])for(const lang of ['en','zh']){
     const blocks=page('captions/'+(lab.clip||lab.id)+'.'+lang+'.vtt').trim().split('\n\n')
     assert.equal(blocks.shift(),'WEBVTT')
     let time=0

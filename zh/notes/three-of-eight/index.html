@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>八条对话，交接时该留哪三条？ · Turn Folio</title>
+<meta name="description" content="连点两次保存，生成了两份草稿。接手的同事需要知道保存规则、修复代码和测试结果。怎样保留原消息编号，又不带上排练室的名字？">
+<link rel="canonical" href="https://technology1521.github.io/zh/notes/three-of-eight/">
+<link rel="alternate" type="application/atom+xml" title="technology1521 · 动手实测" href="https://technology1521.github.io/zh/feed.xml">
+<link rel="alternate" hreflang="en" href="https://technology1521.github.io/notes/three-of-eight/">
+<link rel="alternate" hreflang="zh-CN" href="https://technology1521.github.io/zh/notes/three-of-eight/">
+<link rel="alternate" hreflang="x-default" href="https://technology1521.github.io/notes/three-of-eight/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="八条对话，交接时该留哪三条？ · Turn Folio">
+<meta property="og:description" content="连点两次保存，生成了两份草稿。接手的同事需要知道保存规则、修复代码和测试结果。怎样保留原消息编号，又不带上排练室的名字？">
+<meta property="og:url" content="https://technology1521.github.io/zh/notes/three-of-eight/">
+<meta property="og:image" content="https://technology1521.github.io/share/turn-folio-zh.png">
+<meta property="og:image:alt" content="八条对话中勾选了 #3、#4 和 #8，交接稿依次列出保存规则、代码和连点测试结果。">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../site.css">
+<script src="../../../site.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">跳到正文</a>
+<header>
+  <a class="brand" href="../../index.html"><img src="../../../icon.svg" alt="" width="36" height="36">technology1521</a>
+  <nav aria-label="主导航">
+    <a class="wide" href="../../experiments/index.html">实测</a>
+    <a class="wide" href="../../index.html#guides">案例</a>
+    <a class="translation" href="../../../notes/three-of-eight/index.html" lang="en" hreflang="en">EN</a>
+    <a href="https://github.com/technology1521">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </nav>
+</header>
+<main id="main"><article class="note">
+    <div class="crumb"><a href="../../index.html#guides">← 动手复现</a><span>Turn Folio</span></div>
+    <h1>八条对话，交接时该留哪三条？</h1>
+    <p class="intro">连点两次保存，生成了两份草稿。接手的同事需要知道保存规则、修复代码和测试结果。怎样保留原消息编号，又不带上排练室的名字？</p>
+    <div class="actions"><a class="open" href="https://technology1521.github.io/turn-folio/?lang=zh">打开 Turn Folio <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/technology1521/turn-folio" aria-label="Turn Folio 源码"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg> GitHub</a><a href="https://github.com/technology1521/turn-folio/releases/latest/download/turn-folio.html" aria-label="Turn Folio 离线 HTML"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg> 离线 HTML</a></div>
+    <div class="clip">
+      <video width="1920" height="1080" preload="none" controls playsinline muted data-bilingual data-end="12" poster="../../../art/turn-folio.webp" src="../../../video/turn-folio.mp4" aria-label="Turn Folio 操作演示"></video>
+      <div class="row"><span>12 秒 · 示例数据 · 静音</span>
+        <button type="button" class="copy-time" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M10 6l1.8-1.8a5.65 5.65 0 0 1 8 8L16 16a5.65 5.65 0 0 1-8 0M14 18l-1.8 1.8a5.65 5.65 0 0 1-8-8L8 8a5.65 5.65 0 0 1 8 0"/></svg><span>复制案例链接</span></button>
+        <a href="../../../captions/turn-folio.zh.vtt" download>中文字幕 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a><a href="../../../video/turn-folio.mp4" download>下载视频 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg></a>
+      </div>
+      <div class="link-result" role="status" aria-live="polite" aria-atomic="true"></div>
+      <input class="link-field" type="text" readonly hidden aria-label="公开案例链接">
+      <details class="transcript"><summary>逐步说明与分段跳转</summary><ol><li><span data-at="0">0:00</span> 8 条消息，已选 3 条。</li><li><span data-at="2">0:02</span> 勾选第 5 条，加入房间名。</li><li><span data-at="4">0:04</span> 取消勾选，去掉房间名。</li><li><span data-at="6">0:06</span> 选择 Markdown 格式。</li><li><span data-at="8">0:08</span> 预览导出文件。</li><li><span data-at="10">0:10</span> 核对第 8 条，下载文件。</li></ol></details></div>
+    <h2>先看最后一条</h2><p>打开 Turn Folio，内置示例的八条消息里已经勾选了三条。先读 <b>#8</b>。只写入一次，会不会是因为按钮一直点不了？接着看第二个测试，模拟保存失败后，再点一次仍能成功。</p><div class="scroll"><table><thead><tr><th scope="col">原编号</th><th scope="col">接手的人需要知道什么</th></tr></thead><tbody><tr><th scope="row">#3</th><td>同一时间只允许保存一次，失败后还能重试。</td></tr><tr><th scope="row">#4</th><td>写入前设置 <code>saving</code>，在 <code>finally</code> 里清除标记，让按钮恢复可用。</td></tr><tr><th scope="row">#8</th><td>相隔 80 毫秒连点两次，只写入了一次。模拟保存失败后重试成功。</td></tr></tbody></table></div><h2>多选一条，看看带进了什么</h2><p>勾选 <b>#5</b>，交接稿变成四条。提醒你省去排练室名字的那句话，恰好写出了「<b>杜松</b>」。试着筛选「含代码块」，原始对话里只看得见 #4，交接稿里却仍有四条。</p><p>切回「全部消息」，取消勾选 #5。用手机时，点「交接稿」。选择 <b>Markdown</b>，点「预览文件」，再点「下载文件」。打开下载的文件，搜索「<code>杜松</code>」，应该找不到。三个小标题的编号依然是 <b>#3、#4、#8</b>。</p><h2>从空白交接稿再做一次</h2><p><a href="../../../data/turn-folio/save-zh.json" download="save-zh.json">下载虚构对话 · save-zh.json</a>。在新标签页打开 Turn Folio，点「打开文件」导入这份 JSON。手动导入后默认一条也没选。点「按编号添加」，输入 <code>3-4, 8</code>，再点「加入交接稿」。切到 Markdown 预览，核对这三个编号。</p><p>编号按这份文件中可读消息的顺序排列。同一段对话换一种方式导出，编号可能会变。分享前请通读预览，连同标题和说明一起检查，避免带上隐私信息。</p>
+    <div class="end"><a class="open" href="https://technology1521.github.io/turn-folio/?lang=zh">打开 Turn Folio <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="../../index.html#tools">浏览全部工具 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    <p class="feedback">结果和示例不同？ <a href="https://github.com/technology1521/turn-folio/issues">反馈给 Turn Folio</a>。请写明示例名、操作步骤、预期和实际结果，只附虚构数据。</p>
+  </article></main>
+<footer><span>© technology1521</span><a href="../../experiments/index.html">动手实测</a><a href="../../feed.xml">订阅实测 · Atom</a><a href="https://github.com/technology1521/technology1521.github.io">站点源码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</body>
+</html>

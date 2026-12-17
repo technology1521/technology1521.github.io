@@ -47,6 +47,25 @@ export function note(tool, lang) {
   const block=(label,value)=>`<figure><figcaption><b>${label}</b><button hidden data-copy>${t('Copy','复制')}</button></figcaption><pre tabindex="0"><code>${escape(value)}</code></pre></figure>`
   const tryLink=(anchor,label)=>`<a href="${escape(home+tool.id+'/#'+anchor+'&lang='+lang)}">${label} ↗</a>`
   switch (tool.note) {
+    case 'three-of-eight': {
+      const file='save-'+lang+'.json'
+      const sample='<a href="'+(zh?'../../../':'../../')+'data/turn-folio/'+file+'" download="'+file+'">'+t('Download the fictional chat','下载虚构对话')+' · '+file+'</a>'
+      return [
+        h(t('Start with the last message','先看最后一条')),
+        p(t('Open Turn Folio. The built-in example has three of eight messages selected. Read <b>#8</b> first. It reports one write, but how do you know the button did not just stay disabled? The second test checks that a failed save still allows a retry.','打开 Turn Folio，内置示例的八条消息里已经勾选了三条。先读 <b>#8</b>。只写入一次，会不会是因为按钮一直点不了？接着看第二个测试，模拟保存失败后，再点一次仍能成功。')),
+        table([t('Original','原编号'),t('What the next developer needs','接手的人需要知道什么')],[
+          ['#3',t('Allow one save at a time and allow retries after failure.','同一时间只允许保存一次，失败后还能重试。')],
+          ['#4',t('The code sets <code>saving</code> before the write. The <code>finally</code> block clears the flag and enables the button.','写入前设置 <code>saving</code>，在 <code>finally</code> 里清除标记，让按钮恢复可用。')],
+          ['#8',t('Two clicks 80 ms apart produced one write. A retry after a failed save succeeded.','相隔 80 毫秒连点两次，只写入了一次。模拟保存失败后重试成功。')]
+        ]),
+        h(t('See what comes along with #5','多选一条，看看带进了什么')),
+        p(t('Check <b>#5</b>. The handoff now contains four messages. The request to omit the room name actually spells it out, <b>Juniper</b>. Try the <b>With code</b> filter. Only #4 is visible in the conversation, but all four messages remain in the handoff.','勾选 <b>#5</b>，交接稿变成四条。提醒你省去排练室名字的那句话，恰好写出了「<b>杜松</b>」。试着筛选「含代码块」，原始对话里只看得见 #4，交接稿里却仍有四条。')),
+        p(t('Switch back to <b>All messages</b> and uncheck #5. On a phone, tap <b>Handoff</b>. Choose <b>Markdown</b> and <b>Preview file</b>, then <b>Download</b>. Open the saved file and search for <code>Juniper</code>. There should be zero matches. The three headings still carry <b>#3, #4 and #8</b>.','切回「全部消息」，取消勾选 #5。用手机时，点「交接稿」。选择 <b>Markdown</b>，点「预览文件」，再点「下载文件」。打开下载的文件，搜索「<code>杜松</code>」，应该找不到。三个小标题的编号依然是 <b>#3、#4、#8</b>。')),
+        h(t('Rebuild the handoff from an empty selection','从空白交接稿再做一次')),
+        p(t(sample+'. In a fresh tab, choose <b>Open file</b> in Turn Folio and load the JSON. A manual import starts with nothing selected. Choose <b>Add by number</b>, enter <code>3-4, 8</code> and click <b>Add to handoff</b>. Check the same three numbers in the Markdown preview.',sample+'。在新标签页打开 Turn Folio，点「打开文件」导入这份 JSON。手动导入后默认一条也没选。点「按编号添加」，输入 <code>3-4, 8</code>，再点「加入交接稿」。切到 Markdown 预览，核对这三个编号。')),
+        p(t('Numbers refer to the readable messages in this file. A different export of the same chat can change them. Check the full text, title and note for private details before sharing.','编号按这份文件中可读消息的顺序排列。同一段对话换一种方式导出，编号可能会变。分享前请通读预览，连同标题和说明一起检查，避免带上隐私信息。'))
+      ].join('')
+    }
     case 'one-pixel-join': {
       const zip='<a href="'+(zh?'../../../':'../../')+'data/scroll-splice/ocean-joins.zip" download="ocean-joins.zip">'+t('Download the ocean screenshots','下载海洋图册截图')+' · ZIP · 1.2 MiB</a>'
       return [
