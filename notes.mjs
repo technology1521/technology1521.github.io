@@ -1,4 +1,5 @@
 import { home } from './catalogue.mjs'
+import { readFileSync } from 'node:fs'
 
 export const examples = {
   'repo-size-map':[
@@ -50,9 +51,11 @@ export function note(tool, lang) {
       const base=home+'bead-ledger/'
       const sample=(id,label)=>`<a href="${base}?lang=${lang}&amp;sample=${id}">${label} ↗</a>`
       const folder=zh?'../../../':'../../'
+      const source=readFileSync(new URL('./data/bead-ledger/five-orange-short.json',import.meta.url),'utf8')
       const save=`<a download="five-orange-short.json" href="${folder}data/bead-ledger/five-orange-short.json">${t('Download the saved pattern','下载橘猫存档')} · JSON</a>`
       const pdf=(name,label)=>`<a href="${base}${name}.pdf">${label} · PDF ↗</a>`
       return [
+        '<template id="tabby-project">'+escape(source)+'</template>',
         h(t('Count by color','先按颜色分一分')),
         p(t(save+'. In '+sample('cat','Bead Ledger')+', choose <b>Open project</b> and select <code>five-orange-short.json</code>. Choose <b>Check stock</b> to see the quantities you had before starting.',save+'。在'+sample('cat','拼豆工作台')+'里点「打开存档」，选中 <code>five-orange-short.json</code>。点「核对库存」，查看开工前每种颜色各有多少颗。')),
         table([t('Color','色号'),t('Need','用量'),t('On hand','开工库存'),t('Buy','补货')],[

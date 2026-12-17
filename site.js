@@ -189,6 +189,11 @@ for (const outline of document.querySelectorAll('.transcript')) {
 if (location.protocol==='file:') {
   const source=document.querySelector('.script-source pre code')
   const file=document.querySelector('.data-files a[download="check_zip.py"]')
+  const pattern=document.querySelector('#tabby-project')
+  const savePattern=document.querySelector('a[download="five-orange-short.json"]')
+  if(pattern && savePattern){
+    savePattern.href=URL.createObjectURL(new Blob([pattern.content.textContent],{type:'application/json'}))
+  }
   if(source&&file)file.href=URL.createObjectURL(new Blob([source.textContent],{type:'text/plain;charset=utf-8'}))
 }
 // Draw only the address field. The two PNGs below remain available without JS.
